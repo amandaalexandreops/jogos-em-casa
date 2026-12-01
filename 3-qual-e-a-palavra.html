@@ -5,10 +5,11 @@
 <meta name="theme-color" content="#2E86AB">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-192.png">
-<link rel="icon" href="icone-192.png">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#FFF3DE">
+<link rel="icon" href="icone-192.png">
 <title>Qual É a Palavra?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,12 +45,14 @@ svg{display:block}
              linear-gradient(178deg,var(--ceu-1) 0%,var(--ceu-2) 45%,var(--ceu-3) 100%)}
 h1,h2{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;line-height:1.06;text-wrap:balance}
 
-.topo{position:relative;z-index:20;display:flex;align-items:center;gap:9px;padding:max(9px,env(safe-area-inset-top)) 14px 3px}
+.topo{position:relative;z-index:20;display:flex;align-items:center;gap:9px;padding:max(10px,env(safe-area-inset-top)) 14px 3px}
 .mini{width:56px;height:56px;flex:none;display:grid;place-items:center;background:var(--nuvem);border-radius:50%;
   box-shadow:0 5px 0 rgba(58,43,82,.14),0 10px 20px rgba(58,43,82,.08);transition:transform .1s,box-shadow .1s}
 .mini:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(58,43,82,.14)}
 .mini.off{opacity:.42}
 .mini[hidden]{display:none}
+/* casa + voltar: sempre no canto de cima à esquerda, no mesmo lugar em todos os jogos */
+.nav{flex:none;display:flex;align-items:center;gap:8px}
 .espaco{flex:1}
 .letras{display:flex;gap:4px}
 .letras b{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(15px,3.7vw,22px);
@@ -201,17 +204,20 @@ main{position:relative;z-index:10;flex:1;display:flex;min-height:0;padding:0 10p
 <div id="app">
   <div class="ceu"></div>
   <header class="topo">
-    <button class="mini" id="btCasa" aria-label="Voltar aos níveis" hidden>
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-    </button>
+    <!-- navegação padrão dos jogos: casa = menu de jogos; seta = um nível acima (some na tela raiz) -->
+    <div class="nav">
+      <button class="mini" id="btCasa" aria-label="Ir para o menu de jogos">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      </button>
+      <button class="mini" id="btVoltar" aria-label="Voltar aos níveis" hidden>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>
+      </button>
+    </div>
     <div class="espaco"></div>
     <div class="letras" id="letras"></div>
     <div class="espaco"></div>
     <button class="mini" id="btSom" hidden aria-label="Ligar ou desligar a voz">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#3A2B52"/><path class="ondas" d="M16.5 8.5a5 5 0 010 7M19.5 6a9 9 0 010 12"/></svg>
-    </button>
-    <button class="mini" id="btHub" aria-label="Mapa dos jogos">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="15" width="7" height="5" rx="2"/><rect x="14" y="15" width="7" height="5" rx="2"/></svg>
     </button>
   </header>
   <main>
@@ -240,7 +246,7 @@ main{position:relative;z-index:10;flex:1;display:flex;min-height:0;padding:0 10p
   </footer>
   <canvas id="fx"></canvas>
 </div>
-<script src="voz-pacote.js"></script>
+<script src="voz-pacote.js?v=fr2"></script>
 <script>
 (function(){
 "use strict";
@@ -319,7 +325,7 @@ function temClipe(t){ return !!(window.VOZ && window.VOZ[t]); }
 function tocaClipe(trecho, op){
   return new Promise(res=>{
     const nome = window.VOZ[trecho];
-    const a = new Audio("voz/" + nome + ".m4a");
+    const a = new Audio("voz/" + nome + ".m4a?v=fr2");
     let pronto = false, teto = null;
     const fim = ()=>{
       if(pronto) return;
@@ -357,7 +363,7 @@ function aquece(textos){
     textos.forEach(t=>{
       partesComNome(humaniza(t)).concat([t]).forEach(c=>{
         if(!temClipe(c) || aquecidos[c]) return;
-        const a = new Audio(); a.preload = "auto"; a.src = "voz/" + window.VOZ[c] + ".m4a";
+        const a = new Audio(); a.preload = "auto"; a.src = "voz/" + window.VOZ[c] + ".m4a?v=fr2";
         aquecidos[c] = a;
       });
     });
@@ -741,7 +747,7 @@ const ULTIMAS={};   /* palavras da última vez em cada nível, para não repetir
 function tela(id){
   $$(".tela").forEach(t=>t.classList.remove("on"));
   $("#t-"+id).classList.add("on");
-  $("#btCasa").hidden = (id==="inicio"||id==="mapa");
+  $("#btVoltar").hidden = (id==="inicio"||id==="mapa");
 }
 function pintaMarco(){
   $("#letras").innerHTML = MARCO.split("").map((l,i)=>
@@ -1005,8 +1011,9 @@ $("#capa").innerHTML=figura("GATO");
 pintaMarco();
 if(PROG.some(p=>p>0)) $("#sub-inicio").textContent="Continue de onde você parou.";
 $("#btJogar").addEventListener("click",()=>{ audio(); SFX.brilho(); irMapa(); });
-$("#btCasa").addEventListener("click",()=>{SFX.toque(); calar(); irMapa();});
-$("#btHub").addEventListener("click",paraHub);
+/* casa = menu de jogos (sempre); seta = volta aos níveis */
+$("#btCasa").addEventListener("click",()=>{SFX.toque(); paraHub();});
+$("#btVoltar").addEventListener("click",()=>{SFX.toque(); calar(); irMapa();});
 aoTocar($("#btRepetir"),()=>{
   if(travado) return;
   /* no meio de uma palavra, "ouvir de novo" repete a figura e o pedido da letra */

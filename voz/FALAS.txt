@@ -1896,3 +1896,168 @@ v3282.m4a	Muito bem! Já são 2 ilhas.
 v3283.m4a	Muito bem! Já são 3 ilhas.
 v3284.m4a	Muito bem! Já são 4 ilhas.
 v3285.m4a	Muito bem! Já são 5 ilhas.
+v3286.m4a	Este é o jogo da corrida.
+v3287.m4a	Escolhe o piloto e acelera!
+v3288.m4a	Escolhe quem vai correr!
+v3289.m4a	Agora escolhe a pista!
+v3290.m4a	Preparar!
+v3291.m4a	Vai!
+v3292.m4a	Toca de um lado ou do outro para virar.
+v3293.m4a	O carrinho anda sozinho!
+v3294.m4a	Você ganhou um poder!
+v3295.m4a	Toca no botão para usar.
+v3296.m4a	Última volta!
+v3297.m4a	Novo recorde!
+v3298.m4a	Você chegou em primeiro lugar!
+v3299.m4a	Parabéns!
+v3300.m4a	Você chegou em segundo lugar!
+v3301.m4a	Você chegou em terceiro lugar!
+v3302.m4a	Boa corrida!
+v3303.m4a	Você chegou em quarto lugar!
+v3304.m4a	Vamos tentar de novo?
+v3305.m4a	Lila, a menina veloz!
+v3306.m4a	Mimi, a gatinha!
+v3307.m4a	Zuzu, o unicórnio!
+v3308.m4a	Dino, o dinossauro!
+v3309.m4a	Praia do Sol!
+v3310.m4a	Floresta Encantada!
+v3311.m4a	Vale dos Doces!
+v3312.m4a	Turbo!
+v3313.m4a	Escudo!
+v3314.m4a	Raio!
+v3315.m4a	Balão de água!
+v3316.m4a	Quem vai correr?
+v3317.m4a	Qual pista?
+v3318.m4a	O carrinho segue o seu dedo!
+v3319.m4a	Toca no poder!
+v3320.m4a	A raiva te prendeu!
+v3321.m4a	Toca na bolha e respira.
+v3322.m4a	Respira!
+v3323.m4a	Passou! A raiva foi embora.
+v3324.m4a	Você respirou e a raiva passou.
+v3325.m4a	Primeiro lugar! Você conseguiu!
+v3326.m4a	Segundo lugar! Muito bem!
+v3327.m4a	Terceiro lugar! Boa corrida!
+v3328.m4a	Quarto lugar. Você foi até o fim!
+v3329.m4a	Lila!
+v3330.m4a	Mimi!
+v3331.m4a	Zuzu!
+v3332.m4a	Dino!
+v3333.m4a	Escolhe uma brincadeira!
+v3334.m4a	Hmm, olha de novo.
+v3335.m4a	Dá para consertar.
+v3336.m4a	Toca no coração.
+v3337.m4a	Consertar é de gente corajosa.
+v3338.m4a	Você conhece as carinhas!
+v3339.m4a	Você cuidou dos amigos.
+v3340.m4a	Você é uma boa amiga!
+v3341.m4a	Escolhe o seu enfeite de coragem!
+v3342.m4a	O que você fez hoje?
+v3343.m4a	Toca em três.
+v3344.m4a	Agora fala para o espelho:
+v3345.m4a	O espelho ouviu!
+v3346.m4a	Você brilhou.
+v3347.m4a	Faz a carinha de alegria!
+v3348.m4a	Quando a gente fica alegre?
+v3349.m4a	Na minha festa.
+v3350.m4a	Quando eu me machuco.
+v3351.m4a	Isso! A alegria é gostosa de sentir.
+v3352.m4a	Faz a carinha de tristeza!
+v3353.m4a	Quando a gente fica triste?
+v3354.m4a	Quando meu balão estoura.
+v3355.m4a	Quando ganho sorvete.
+v3356.m4a	Isso! Ficar triste passa.
+v3357.m4a	Um abraço ajuda.
+v3358.m4a	Faz a carinha de raiva!
+v3359.m4a	Quando a gente fica com raiva?
+v3360.m4a	Quando derrubam minha torre.
+v3361.m4a	Quando ganho um abraço.
+v3362.m4a	Isso! Todo mundo sente raiva.
+v3363.m4a	Respirar ajuda.
+v3364.m4a	Faz a carinha de medo!
+v3365.m4a	Quando a gente fica com medo?
+v3366.m4a	Quando faz um trovão bem alto.
+v3367.m4a	Quando brinco no parque.
+v3368.m4a	Isso! O medo avisa do perigo.
+v3369.m4a	Pedir colo ajuda.
+v3370.m4a	Faz a carinha de calma!
+v3371.m4a	Quando a gente fica calma?
+v3372.m4a	Quando ouço uma história no colo.
+v3373.m4a	Quando tem muito barulho.
+v3374.m4a	Isso! A calma deixa o corpo molinho.
+v3375.m4a	O amigo caiu e está chorando.
+v3376.m4a	Ajudar a levantar.
+v3377.m4a	Rir dele.
+v3378.m4a	O amigo ficou feliz.
+v3379.m4a	Você ajudou!
+v3380.m4a	Ai. O amigo ficou mais triste.
+v3381.m4a	Só tem um ursinho.
+v3382.m4a	A amiga também quer.
+v3383.m4a	Uma vez de cada.
+v3384.m4a	Dizer: é só meu!
+v3385.m4a	As duas brincaram.
+v3386.m4a	Que legal!
+v3387.m4a	A amiga ficou triste.
+v3388.m4a	Você quebrou o copo sem querer.
+v3389.m4a	Contar a verdade.
+v3390.m4a	Esconder.
+v3391.m4a	A mamãe agradeceu.
+v3392.m4a	Falar a verdade é coragem!
+v3393.m4a	Esconder deixa o coração apertado.
+v3394.m4a	Tem uma amiga nova sozinha.
+v3395.m4a	Chamar para brincar.
+v3396.m4a	Deixar sozinha.
+v3397.m4a	Ela sorriu. Você ganhou uma amiga!
+v3398.m4a	Ela continuou sozinha e triste.
+v3399.m4a	O amigo derrubou a sua torre.
+v3400.m4a	Falar: eu não gostei.
+v3401.m4a	Bater.
+v3402.m4a	O amigo pediu desculpa.
+v3403.m4a	Bater machuca. O amigo chorou.
+v3404.m4a	Você achou um brinquedo que não é seu.
+v3405.m4a	Devolver.
+v3406.m4a	Ficar com ele.
+v3407.m4a	O dono ficou muito feliz!
+v3408.m4a	O dono ficou procurando,
+v3409.m4a	triste.
+v3410.m4a	Escovei os dentes.
+v3411.m4a	Você cuidou de você!
+v3412.m4a	Dei um abraço.
+v3413.m4a	Você deu carinho!
+v3414.m4a	Desenhei.
+v3415.m4a	Você criou uma coisa nova!
+v3416.m4a	Tentei de novo.
+v3417.m4a	Isso é coragem!
+v3418.m4a	Ajudei em casa.
+v3419.m4a	Você é uma ajudante!
+v3420.m4a	Provei uma comida.
+v3421.m4a	Você experimentou!
+v3422.m4a	Ouvi uma história.
+v3423.m4a	Você aprendeu!
+v3424.m4a	Corri e brinquei.
+v3425.m4a	Seu corpo é forte!
+v3426.m4a	Eu cuido de mim!
+v3427.m4a	Eu sei pedir ajuda!
+v3428.m4a	Eu gosto de mim!
+v3429.m4a	Carinhas!
+v3430.m4a	Eu sou assim!
+v3431.m4a	Dei um abraço. Você deu carinho!
+v3432.m4a	Desenhei. Você criou uma coisa nova!
+v3433.m4a	Tentei de novo. Isso é coragem!
+v3434.m4a	Ajudei em casa. Você é uma ajudante!
+v3435.m4a	Toca no que você fez hoje.
+v3436.m4a	Fala bem alto para o espelho:
+v3437.m4a	Fez? Toca no joinha!
+v3438.m4a	Toca no desenho certo.
+v3439.m4a	O que você faz?
+v3440.m4a	Depois toca no joinha.
+v3441.m4a	Vou tirar a sua foto!
+v3442.m4a	Olha a sua carinha!
+v3443.m4a	Gostou? Toca no joinha.
+v3444.m4a	Para tirar outra,
+v3445.m4a	toca na setinha.
+v3446.m4a	Cadê a sua carinha de alegria?
+v3447.m4a	Cadê a sua carinha de tristeza?
+v3448.m4a	Cadê a sua carinha de raiva?
+v3449.m4a	Cadê a sua carinha de medo?
+v3450.m4a	Cadê a sua carinha de calma?

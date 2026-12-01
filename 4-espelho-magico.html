@@ -1,1179 +1,529 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#2E86AB">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-192.png">
-<link rel="icon" href="icone-192.png">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#F3ECFF">
-<title>O Espelho Mágico</title>
+<meta name="theme-color" content="#D9C8FF">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icone-192.png">
+<title>Espelho Mágico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;800&display=swap">
 <style>
 /* ============================================================
-   O ESPELHO MÁGICO — jogo 4 da série
-   Autoestima por modelagem e imitação (neurônios-espelho):
-   ela vê, faz junto, e depois faz sozinha — no tempo dela.
+   ESPELHO MÁGICO — sentimentos, o que fazer com os amigos e
+   gostar de si mesma. A criança se vê no espelho (câmera da
+   frente, se o adulto deixar; nada é gravado nem enviado).
+
+   Em que se apoia (resumo para o adulto):
+   1. Dar nome ao sentimento e ligar a uma situação é o que os
+      programas de pré-escola testados fazem (PATHS, Incredible
+      Years) e melhora o conhecimento de emoções aos 4-5 anos.
+   2. Elogio exagerado e frase do tipo "eu sou a melhor" podem
+      atrapalhar criança insegura; frase de esforço ("eu tento
+      de novo") ajuda. Por isso o espelho elogia o que ela FEZ.
+   3. "Ser uma ajudante" motiva mais do que "ajudar" (3-6 anos),
+      desde que errar não vire vergonha: aqui todo erro tem
+      conserto.
+   4. Criança pequena acha que quem faz algo errado fica feliz;
+      aprende olhando o rosto de quem foi atingido. Por isso cada
+      escolha mostra como o amigo ficou.
+   5. Fazer de conta que é uma heroína aumenta a persistência aos
+      5 anos: o enfeite de coragem no espelho.
    ============================================================ */
-:root{
-  --ceu-1:#EADCFF; --ceu-2:#F6EFFF; --ceu-3:#FFF6FB;
-  --tinta:#3A2B52; --tinta-2:#6E5C90; --tinta-3:#A294BE;
-  --nuvem:#FFFFFF; --creme:#FFFBF4;
-  --ouro:#FFC93C; --ouro-esc:#E0A800;
-  --c1:#FF5A6E; --c2:#FF9A3D; --c3:#FFC93C; --c4:#3FCB8E; --c5:#3FA9F5; --c6:#9B6BF2;
-  --sombra:0 14px 34px rgba(58,43,82,.16);
-}
+:root{color-scheme:light;--tinta:#3A2B52;--tinta-2:#6E5C90;--verde:#3FCB8E;--rosa:#FF5A8A;--ouro:#F5B301}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html,body{height:100%}
-body{background:var(--ceu-2);color:var(--tinta);
-  font-family:"Nunito",ui-rounded,system-ui,-apple-system,sans-serif;
-  -webkit-font-smoothing:antialiased;overflow:hidden;-webkit-tap-highlight-color:transparent;
-  touch-action:manipulation;overscroll-behavior:none;-webkit-touch-callout:none;position:fixed;inset:0}
+body{
+  font-family:"Nunito",ui-rounded,system-ui,sans-serif;color:var(--tinta);background:#E9DEFF;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none;
+}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 svg{display:block}
-#app{position:fixed;inset:0;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;overflow:hidden}
-.ceu{position:absolute;inset:0;z-index:0;
-  background:radial-gradient(130% 80% at 50% 0%,#fff 0%,transparent 58%),
-             linear-gradient(178deg,var(--ceu-1) 0%,var(--ceu-2) 46%,var(--ceu-3) 100%)}
-.brilhos{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.6}
-h1,h2{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance}
-
-.topo{position:relative;z-index:20;display:flex;align-items:center;gap:9px;
-  padding:max(9px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 3px max(12px,env(safe-area-inset-left))}
-.mini{width:56px;height:56px;flex:none;display:grid;place-items:center;background:var(--nuvem);border-radius:50%;
-  box-shadow:0 5px 0 rgba(58,43,82,.14),0 10px 20px rgba(58,43,82,.08);transition:transform .1s,box-shadow .1s}
-.mini:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(58,43,82,.14)}
-.mini[hidden]{display:none}
-.espaco{flex:1}
-/* o pote de tesouros vai enchendo */
-.pote{width:60px;height:60px;flex:none;display:grid;place-items:center;transition:transform .1s}
-.pote:active{transform:scale(.92)}
-.pote .jarro{position:relative;display:block;width:42px;height:48px;margin-top:6px}
-.pote .vidro,.pote .cheio,.pote .tampa{display:block}
-.nega{animation:treme .35s}
-.pote .vidro{position:absolute;inset:0;border:3px solid rgba(58,43,82,.28);border-radius:8px 8px 14px 14px;background:rgba(255,255,255,.5);overflow:hidden}
-.pote .cheio{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#FFC93C,#FF7EB6);transition:height .8s cubic-bezier(.2,.8,.3,1)}
-.pote .tampa{position:absolute;top:-6px;left:4px;right:4px;height:9px;border-radius:5px;background:#C9873F}
-.pote b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-size:15px;color:#fff;text-shadow:0 2px 3px rgba(58,43,82,.5)}
-
-main{position:relative;z-index:10;flex:1;display:flex;min-height:0;padding:0 11px}
-.tela{display:none;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:780px;margin:auto;gap:clamp(8px,1.8vh,16px);min-height:0;max-height:100%}
-.tela.on{display:flex;animation:entra .22s ease-out both}
-@keyframes entra{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-.cartao{background:var(--nuvem);border-radius:32px;padding:clamp(12px,2.4vh,22px);box-shadow:var(--sombra);
-  width:100%;max-height:100%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8vh,16px)}
-
-.tit-jogo{font-size:clamp(30px,8vw,60px);text-align:center;letter-spacing:-1px}
-.tit-jogo .l1{display:block;color:var(--c6)}
-.tit-jogo .l2{display:block;color:var(--ouro-esc)}
-.sub{font-size:clamp(13.5px,3.3vw,17px);color:var(--tinta-2);text-align:center;max-width:34ch;line-height:1.45}
-.pergunta{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:clamp(18px,4.4vw,28px);text-align:center;line-height:1.15}
-
-.bt{--bg:var(--c6);--dark:#7A4CD1;display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  background:var(--bg);color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;
-  font-size:clamp(18px,4.4vw,26px);padding:15px 34px;border-radius:999px;
-  box-shadow:0 8px 0 var(--dark),0 16px 26px rgba(58,43,82,.22);transition:transform .09s,box-shadow .09s}
-.bt:active{transform:translateY(7px);box-shadow:0 1px 0 var(--dark)}
-.bt.gigante{font-size:clamp(24px,6.4vw,38px);padding:21px 50px}
-.bt.claro{--bg:#fff;--dark:rgba(58,43,82,.16);color:var(--tinta)}
-.bt.pequeno{font-size:16px;padding:10px 20px;min-height:56px}
-.bt{min-height:56px}
-.botoes{display:flex;gap:10px 12px;flex-wrap:wrap;justify-content:center;padding-bottom:9px}
-#acaoEsp{min-height:68px;display:grid;place-items:start center}
-.estrelinhas{display:flex;gap:6px}
-.pulsa{animation:pulsa 1.7s ease-in-out infinite}
-@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
-.esperando{animation:pulsa 1.3s ease-in-out infinite}
-
-/* ---------- mapa dos módulos ---------- */
-.modulos{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,2.2vw,14px);width:100%}
-.mod{position:relative;display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:24px;
-  color:#fff;background:var(--cor);text-align:left;
-  box-shadow:0 8px 0 var(--esc),0 14px 24px rgba(58,43,82,.18);transition:transform .12s,box-shadow .12s}
-.mod:active{transform:translateY(6px);box-shadow:0 2px 0 var(--esc)}
-.mod .ic{width:clamp(40px,10vw,54px);flex:none;background:rgba(255,255,255,.92);border-radius:16px;padding:4px}
-.mod b{font-family:"Baloo 2",sans-serif;font-size:clamp(14px,3.5vw,18px);display:block;line-height:1.05}
-.mod small{font-size:clamp(10.5px,2.6vw,12.5px);opacity:.94;font-weight:800;display:block;margin-top:2px}
-.mod .ok{position:absolute;top:5px;right:8px;font-size:15px}
-
-/* ---------- ritual do espelho ---------- */
-.ritual{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.passo{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.7);border-radius:999px;padding:5px 12px;
-  opacity:.36;transition:.3s;font-weight:800;font-size:clamp(10.5px,2.7vw,13px);color:var(--tinta)}
-.passo.on{opacity:1;background:#fff;box-shadow:0 5px 0 rgba(58,43,82,.12);transform:scale(1.06)}
-.passo.feito{opacity:.78}
-.moldura{position:relative;width:min(196px,44vw);padding:9px;border-radius:32px;
-  background:linear-gradient(135deg,#FFC93C,#FF7EB6,#9B6BF2,#3FA9F5);
-  box-shadow:0 12px 28px rgba(58,43,82,.24)}
-.moldura .dentro{background:#FFFDF8;border-radius:24px;padding:6px}
-.moldura.brilha{animation:brilhaM 1.5s ease-in-out infinite}
-@keyframes brilhaM{0%,100%{filter:brightness(1)}50%{filter:brightness(1.15) saturate(1.15)}}
-.fazGesto{animation:gestoAnim .7s cubic-bezier(.3,1.4,.4,1)}
-@keyframes gestoAnim{0%{transform:scale(.86) translateY(8px)}60%{transform:scale(1.06)}100%{transform:none}}
-.frase-espelho{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(19px,5.2vw,32px);
-  color:var(--c6);text-align:center;line-height:1.14}
-.gesto-dica{font-weight:800;color:var(--tinta-2);font-size:clamp(13px,3.3vw,17px);text-align:center;line-height:1.3}
-.pensamento{background:#fff;border-radius:24px;padding:9px 17px;box-shadow:0 6px 0 rgba(58,43,82,.09);
-  font-family:"Baloo 2",sans-serif;font-weight:700;font-size:clamp(16px,4vw,24px);color:var(--tinta-2);text-align:center}
-.pensamento .ainda{color:var(--c6);opacity:0;transition:opacity .5s}
-.pensamento .ainda.on{opacity:1}
-.aindabt{position:relative;display:grid;place-items:center;width:min(160px,42vw);aspect-ratio:1}
-.aindabt .txt{position:absolute;font-family:"Baloo 2",sans-serif;font-weight:800;
-  font-size:clamp(22px,6vw,36px);color:#fff;letter-spacing:1px;text-shadow:0 3px 0 rgba(0,0,0,.18)}
-.gira{animation:gira 9s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-
-/* ---------- eu já sei fazer ---------- */
-.conquistas{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.8vw,11px);width:100%}
-.conq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border-radius:20px;min-height:76px;
-  background:var(--creme);box-shadow:0 6px 0 rgba(58,43,82,.09);transition:.2s}
-.conq svg{width:clamp(34px,9vw,50px);height:auto}
-.conq span{font-size:clamp(9.5px,2.4vw,12px);font-weight:800;color:var(--tinta-2);text-align:center;line-height:1.1}
-.conq:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(58,43,82,.09)}
-.conq.feita{background:#DFF7EA;box-shadow:0 6px 0 #9EDCC0;animation:comemora .55s}
-@keyframes comemora{0%{transform:scale(1)}45%{transform:scale(1.16) rotate(-4deg)}100%{transform:scale(1)}}
-
-/* ---------- nuvem chatinha ---------- */
-.nuvem-ruim{position:relative;width:min(230px,58vw);transition:transform .5s,opacity .5s}
-.nuvem-ruim.encolhe{transform:scale(.3) translateY(-30px);opacity:0}
-.nuvem-ruim.cresce{transform:scale(1.12)}
-.nuvem-ruim .diz{position:absolute;inset:0;display:grid;place-items:center;padding:38% 15% 22%;
-  font-family:"Baloo 2",sans-serif;font-weight:700;font-size:clamp(13px,3.4vw,19px);color:#fff;text-shadow:0 1px 2px rgba(58,43,82,.45);text-align:center;line-height:1.1}
-.escudos{display:flex;flex-direction:column;gap:10px;width:100%;padding-bottom:7px;transition:opacity .2s}
-/* enquanto a nuvem fala, as respostas esperam (e mostram que estão esperando) */
-.escudos.dormindo{opacity:.45;pointer-events:none}
-.escudo{display:flex;align-items:center;gap:11px;background:#fff;border:4px solid rgba(58,43,82,.09);
-  border-radius:22px;padding:10px 14px;min-height:60px;text-align:left;box-shadow:0 6px 0 rgba(58,43,82,.10);transition:.15s}
-.escudo:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(58,43,82,.10)}
-.escudo b{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(15px,3.9vw,20px);color:var(--tinta);flex:1}
-.escudo .em{font-size:clamp(22px,5.6vw,30px)}
-.escudo.certa{border-color:var(--c4);animation:comemora .6s}
-.escudo.fraca{opacity:.42;animation:treme .4s}
-@keyframes treme{0%,100%{transform:none}20%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
-
-/* ---------- pote de tesouros ---------- */
-.tesouros{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
-.tesouro{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 16px;min-height:56px;text-align:left;
-  box-shadow:0 5px 0 rgba(58,43,82,.10);font-family:"Baloo 2",sans-serif;font-weight:800;
-  font-size:clamp(13px,3.4vw,17px);color:var(--c6);transition:.15s}
-.tesouro:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(58,43,82,.10)}
-.tesouro.toca{animation:comemora .5s}
-.tesouros{padding-bottom:6px}
-
-.guia{position:relative;z-index:20;display:flex;align-items:center;gap:8px;
-  padding:4px max(12px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-.uni{width:clamp(58px,13.5vw,86px);flex:none;animation:flutua 3.4s ease-in-out infinite}
-@keyframes flutua{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
-.balao{flex:1;min-height:48px;background:var(--nuvem);border-radius:22px 22px 22px 6px;padding:10px 14px;
-  box-shadow:var(--sombra);display:flex;align-items:center;font-weight:800;font-size:clamp(13px,3.3vw,17.5px);line-height:1.28}
-.balao.vazio{opacity:0}
-.diploma{background:var(--creme);border:6px dashed var(--c6);border-radius:28px;padding:clamp(14px,3vh,26px) 20px;text-align:center;width:100%}
-.diploma .grande{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(26px,7.4vw,50px);color:var(--c6);line-height:1.05}
-.diploma .nomezao{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(20px,5.4vw,32px);color:var(--ouro-esc);margin-top:6px}
-#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
-@media (prefers-reduced-motion:reduce){ .uni,.pulsa,.gira,.brilhos{animation:none!important} *{transition-duration:.01ms!important} }
-@media (max-height:620px){ .uni{width:54px} .balao{min-height:40px;padding:7px 11px} }
-/* ---------- celular deitado: botões nas laterais, palco no meio, em duas colunas ---------- */
-@media (orientation:landscape) and (max-height:520px){
-  #app{flex-direction:row}
-  .topo{flex-direction:column;gap:6px;
-    padding:max(8px,env(safe-area-inset-top)) 4px max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
-  .guia{flex-direction:column;justify-content:flex-end;gap:8px;
-    padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 4px}
-  .balao{display:none}
-  .uni{width:56px}
-  main{padding:max(8px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom))}
-  .tela{gap:8px}
-  .cartao{padding:10px 14px 12px;gap:6px;border-radius:26px}
-  .moldura{width:calc((100vh - 118px)*.56)!important;padding:7px;border-radius:26px}
-  .moldura .dentro{border-radius:20px;padding:4px}
-  #t-inicio.on{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:30px;row-gap:8px}
-  #t-inicio .moldura{grid-row:1 / span 3}
-  #t-inicio .tit-jogo{font-size:clamp(30px,11vh,46px);align-self:end}
-  #t-inicio .sub{max-width:26ch}
-  #t-inicio .bt{align-self:start;justify-self:center;padding:14px 44px;font-size:28px}
-  .palco-ritual,#palco-festa{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;row-gap:6px;
-    align-items:center;justify-items:center;align-content:center}
-  .palco-ritual .moldura,#palco-festa .moldura{grid-column:1;grid-row:1 / span 7}
-  .palco-ritual>:not(.moldura),#palco-festa>:not(.moldura){grid-column:2}
-  .frase-espelho{font-size:clamp(20px,7.4vh,30px)}
-  #acaoEsp{min-height:64px}
-  .palco-conq .conquistas{gap:8px}
-  .conq{min-height:0;height:calc((100vh - 128px)/2);max-height:104px}
-  .conq svg{width:clamp(30px,11vh,46px)}
-  .palco-nuvem{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:16px;row-gap:4px;
-    align-items:center;justify-items:center;align-content:center}
-  .palco-nuvem>*{grid-column:1}
-  .palco-nuvem .escudos{grid-column:2;grid-row:1 / span 3;gap:9px;padding-bottom:7px}
-  .nuvem-ruim{width:min(200px,46vh)}
-  .escudo{min-height:56px;padding:7px 14px}
-  .diploma{padding:8px 16px;border-width:4px}
+.emoji{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;line-height:1.1}
+#app{
+  position:fixed;inset:0;display:flex;flex-direction:column;
+  padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right))
+          max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:linear-gradient(170deg,#CDBBFF 0%,#F0E6FF 48%,#FFE9F1 100%);
 }
+.topo{flex:none;display:flex;align-items:center;gap:10px;min-height:60px;position:relative;z-index:5}
+.mini{
+  flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;
+  box-shadow:0 4px 0 rgba(58,43,82,.14),0 8px 16px rgba(58,43,82,.14);transition:transform .1s;
+}
+.mini:active{transform:translateY(3px) scale(.95)}
+.nav{flex:none;display:flex;align-items:center;gap:8px;margin-left:2px}
+#trilha{flex:1;display:flex;justify-content:center;gap:9px}
+#trilha i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 2px rgba(58,43,82,.12)}
+#trilha i.on{background:var(--rosa);transform:scale(1.25)}
+#trilha i.ja{background:var(--verde)}
+.vago{flex:none;width:120px}
+
+#palco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,48px)}
+/* ---------- o espelho ---------- */
+#ladoEspelho{flex:none;position:relative}
+#espelho{
+  position:relative;width:min(40vw,56vh);aspect-ratio:4/5;border-radius:50%;padding:clamp(8px,1.6vmin,16px);
+  background:conic-gradient(from 20deg,#FFE28A,#F5B301,#FFF3C4,#E79A00,#FFE28A,#F5B301,#FFF3C4,#E79A00,#FFE28A);
+  box-shadow:0 10px 0 rgba(58,43,82,.12),0 22px 40px rgba(98,56,191,.28);
+}
+#vidro{
+  position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 28%,#FFFFFF 0%,#DDF1FF 38%,#B9CCFF 100%);
+}
+#vidro::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 70%,rgba(255,255,255,.22) 100%)}
+#video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+#espelho.cam #video{display:block}
+#euzinha{font-size:min(22vw,30vh)}
+#espelho.cam #euzinha{display:none}
+#foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+#clarao{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:2}
+#clarao.on{animation:clarao .5s}
+@keyframes clarao{0%{opacity:1}100%{opacity:0}}
+.conta{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;font-size:clamp(80px,22vmin,170px);line-height:1;color:#6238BF}
+.cartao img{width:78%;aspect-ratio:4/5;object-fit:cover;border-radius:50%;border:4px solid #F5B301}
+.dupla{display:flex;align-items:flex-start;gap:clamp(18px,5vmin,44px)}
+.ok.denovo{background:linear-gradient(180deg,#B9A5FF,#8E6BF2);box-shadow:0 7px 0 #6238BF,0 14px 24px rgba(98,56,191,.3);animation:none}
+#enfeite{position:absolute;left:50%;top:-6%;transform:translateX(-50%);font-size:min(11vw,15vh);pointer-events:none;filter:drop-shadow(0 4px 4px rgba(58,43,82,.25));z-index:3}
+#alvo{
+  position:absolute;left:-10%;bottom:-2%;width:44%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;
+  font-size:min(13vw,18vh);box-shadow:0 6px 0 rgba(58,43,82,.14),0 12px 22px rgba(58,43,82,.2);z-index:3;animation:pula 1.4s ease-in-out infinite;
+}
+#btCam{position:absolute;right:-4%;bottom:4%;z-index:4}
+#btCam.on{background:#DDF8EA}
+#espelho.brilha{animation:brilho .9s}
+@keyframes brilho{0%{filter:none}40%{filter:brightness(1.25) drop-shadow(0 0 26px #FFE98A)}100%{filter:none}}
+@keyframes pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes cresce{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes treme{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+/* ---------- o painel das brincadeiras ---------- */
+#painel{flex:1;min-width:0;max-width:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vmin,22px)}
+#painel > *{animation:cresce .28s ease-out}
+.menu{display:flex;flex-direction:column;gap:clamp(10px,2.2vmin,18px);width:100%}
+.ativ{
+  display:flex;align-items:center;gap:16px;width:100%;padding:clamp(10px,2vmin,18px) 22px;border-radius:28px;background:#fff;
+  box-shadow:0 6px 0 rgba(58,43,82,.13),0 12px 22px rgba(58,43,82,.12);transition:transform .1s;text-align:left;
+}
+.ativ:active{transform:translateY(4px)}
+.ativ .emoji{font-size:clamp(44px,10vmin,76px)}
+.ativ b{flex:1;font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;font-size:clamp(20px,4.4vmin,32px);line-height:1.05}
+.ativ i{font-style:normal;font-size:clamp(14px,2.6vmin,20px);letter-spacing:1px}
+.grande{font-size:clamp(96px,26vmin,200px)}
+.pulsa{animation:pulsa 1.3s ease-in-out infinite}
+.ops{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2.4vmin,22px);width:100%}
+.cartao{
+  flex:1 1 0;min-width:112px;max-width:260px;aspect-ratio:1/1;border-radius:30px;background:#fff;display:grid;place-items:center;
+  border:5px solid transparent;box-shadow:0 6px 0 rgba(58,43,82,.13),0 12px 22px rgba(58,43,82,.12);transition:transform .12s,opacity .2s;
+}
+.cartao{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px}
+.cartao .emoji{font-size:clamp(48px,12vmin,96px);white-space:nowrap}
+.cartao small{font-weight:800;font-size:clamp(11px,2.1vmin,15px);line-height:1.1;text-align:center;color:var(--tinta-2)}
+.dedo{position:relative}
+.dedo::after{content:"👆";position:absolute;left:50%;top:94%;font-size:clamp(34px,7vmin,52px);font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;animation:dedo .9s ease-in-out infinite;pointer-events:none}
+@keyframes dedo{0%,100%{transform:translate(-50%,6px)}50%{transform:translate(-50%,-6px)}}
+.ok.joia{font-size:clamp(44px,10vmin,66px);margin-bottom:clamp(30px,7vmin,50px)}
+.tres{display:flex;gap:10px;font-size:clamp(26px,5.4vmin,40px)}
+.tres i{font-style:normal;opacity:.3;filter:grayscale(1);transition:all .25s}
+.tres i.on{opacity:1;filter:none;transform:scale(1.2)}
+#btOuvir.fala{background:#FFF3C4}
+.cartao:active{transform:translateY(4px)}
+.cartao.lendo{border-color:#9B6BF2;transform:translateY(-6px) scale(1.05)}
+.cartao.certa{border-color:var(--verde);background:#EAFBF2}
+.cartao.errada{opacity:.35;animation:treme .4s}
+.cartao:disabled{cursor:default;pointer-events:none}
+.grade3 .cartao{flex:0 0 30%;min-width:92px;max-width:170px}
+.grade3 .cartao .emoji{font-size:clamp(44px,10vmin,80px)}
+.cena{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vmin,26px)}
+.cena .emoji{font-size:clamp(70px,17vmin,130px);white-space:nowrap}
+.cena .seta{font-size:clamp(28px,6vmin,44px);color:var(--tinta-2);font-weight:800}
+#rosto{transition:transform .25s}
+#rosto.muda{transform:scale(1.25)}
+.ok{
+  width:clamp(84px,18vmin,124px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(180deg,#58DFA4,#2FB57C);box-shadow:0 7px 0 #238F60,0 14px 24px rgba(35,143,96,.35);animation:pulsa 1.1s ease-in-out infinite;
+}
+.ok svg{width:54%;height:54%}
+.ok.coracao{background:linear-gradient(180deg,#FFD35A,#F5A400);box-shadow:0 7px 0 #C98300,0 14px 24px rgba(201,131,0,.35);font-size:clamp(40px,9vmin,60px)}
+.frase{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,7.4vmin,58px);line-height:1.05;text-align:center;color:#6238BF}
+#legenda{flex:none;min-height:1.5em;text-align:center;font-weight:800;font-size:clamp(13px,2.4vmin,17px);color:var(--tinta-2);padding:4px 10px}
+
+@media (orientation:portrait){
+  #palco{flex-direction:column}
+  #espelho{width:min(54vw,34vh)}
+  #euzinha{font-size:min(30vw,19vh)} #enfeite{font-size:min(15vw,9vh)} #alvo{font-size:min(17vw,11vh)}
+  #painel{width:100%;flex:1}
+  .menu{max-width:520px}
+}
+@media (max-height:480px){ .topo{min-height:50px} .mini{width:46px;height:46px} #legenda{display:none} }
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="ceu"></div>
-  <header class="topo">
-    <button class="mini" id="btCasa" aria-label="Voltar" hidden>
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-    </button>
-    <div class="espaco"></div>
-    <button class="pote" id="pote" aria-label="Abrir o pote de tesouros">
-      <span class="jarro"><span class="vidro"><span class="cheio" id="poteCheio" style="height:0%"></span></span>
-      <span class="tampa"></span><b id="poteN"></b></span>
-    </button>
-    <div class="espaco"></div>
-    <button class="mini" id="btSom" hidden aria-label="voz"><svg width="1" height="1"><path class="ondas"/></svg></button>
-    <button class="mini" id="btHub" aria-label="Mapa dos jogos">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="15" width="7" height="5" rx="2"/><rect x="14" y="15" width="7" height="5" rx="2"/></svg>
-    </button>
-  </header>
-  <main>
-    <section class="tela on" id="t-inicio">
-      <div class="moldura brilha" style="width:min(170px,38vw)"><div class="dentro" id="capa"></div></div>
-      <h1 class="tit-jogo"><span class="l1">O Espelho</span><span class="l2">Mágico</span></h1>
-      <p class="sub" id="sub-inicio">Olha, fala junto e depois fala sozinha. Cada frase vira um tesouro no pote.</p>
-      <button class="bt gigante pulsa" id="btJogar">JOGAR</button>
-    </section>
-    <section class="tela" id="t-mapa">
-      <div class="cartao">
-        <p class="pergunta">O que a gente vai fazer?</p>
-        <div class="modulos" id="modulos"></div>
+  <div class="topo">
+    <div class="nav">
+      <button class="mini" id="btCasa" aria-label="Ir para o menu de jogos">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      </button>
+      <button class="mini" id="btVoltar" aria-label="Voltar para o espelho" hidden>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>
+      </button>
+    </div>
+    <div id="trilha"></div>
+    <div class="vago" style="display:flex;justify-content:flex-end">
+      <button class="mini" id="btOuvir" aria-label="Ouvir de novo o que é para fazer">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="#3A2B52"/><path d="M15.500 9a4 4 0 0 1 0 6"/><path d="M18 6.500a7.500 7.500 0 0 1 0 11"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="palco">
+    <div id="ladoEspelho">
+      <div id="espelho">
+        <div id="vidro">
+          <video id="video" playsinline muted></video>
+          <span class="emoji" id="euzinha">🙂</span>
+          <img id="foto" alt="" hidden>
+          <div id="clarao"></div>
+        </div>
+        <span class="emoji" id="enfeite" hidden></span>
+        <span class="emoji" id="alvo" hidden></span>
+        <button class="mini" id="btCam" aria-label="Ligar ou desligar a câmera para se ver no espelho">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.500 6h1.700l1.300-2h7l1.300 2h1.700A2.500 2.500 0 0 1 21 8.500v9a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 17.500z"/><circle cx="12" cy="13" r="3.600"/></svg>
+        </button>
       </div>
-    </section>
-    <section class="tela" id="t-jogo"><div class="cartao" id="palco"></div></section>
-    <section class="tela" id="t-festa"><div class="cartao" id="palco-festa"></div></section>
-    <section class="tela" id="t-final"><div class="cartao" id="palco-final"></div></section>
-  </main>
-  <footer class="guia">
-    <div class="uni" id="uni"></div>
-    <div class="balao vazio" id="balao"><p id="fala"></p></div>
-    <button class="mini" id="btRepetir" aria-label="Ouvir de novo">
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
-    </button>
-  </footer>
-  <canvas id="fx"></canvas>
+    </div>
+    <div id="painel"></div>
+  </div>
+  <div id="legenda"></div>
 </div>
-<script src="voz-pacote.js"></script>
+
+<script src="voz-pacote.js?v=fr2"></script>
+<script src="comum.js?v=fr2"></script>
 <script>
-(function(){
 "use strict";
-const PADRAO={nome:"Nina",vestido:"#FF5A6E",pele:"#F5C9A6",cabelo:"#3B2418",voz:true};
-let S=Object.assign({},PADRAO);
-let PROG=[0,0,0,0], TESOUROS=[];
-try{
-  const b=localStorage.getItem("vulcao-arcoiris");
-  if(b){ const o=JSON.parse(b); ["nome","vestido","pele","cabelo","voz"].forEach(k=>{ if(o[k]!==undefined) S[k]=o[k]; }); }
-  const q=localStorage.getItem("espelho-prog");
-  if(q){ const a=JSON.parse(q); if(Array.isArray(a)&&a.length===4) PROG=a; }
-  const t=localStorage.getItem("espelho-tesouros");
-  if(t){ const a=JSON.parse(t); if(Array.isArray(a)) TESOUROS=a; }
-}catch(e){}
-function salvar(){
-  try{
-    localStorage.setItem("espelho-prog",JSON.stringify(PROG));
-    localStorage.setItem("espelho-tesouros",JSON.stringify(TESOUROS));
-  }catch(e){}
-}
-const $=s=>document.querySelector(s);
-const $$=s=>Array.from(document.querySelectorAll(s));
-const espera=ms=>new Promise(r=>setTimeout(r,ms));
-const CORES=["#FF5A6E","#FF9A3D","#FFC93C","#3FCB8E","#3FA9F5","#9B6BF2"];
-const reduzir=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const sorteia=a=>a[(Math.random()*a.length)|0];
-function embaralha(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
-try{
-  const b=localStorage.getItem("vulcao-arcoiris");
-  const o=b?JSON.parse(b):{};
-  if(!o.vozRestaurada){ o.voz=true; o.vozRestaurada=true;
-    localStorage.setItem("vulcao-arcoiris",JSON.stringify(o)); S.voz=true; }
-}catch(e){}
-let AC = null;
-function audio(){
-  if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
-  if(AC.state === "suspended") AC.resume();
-  return AC;
-}
-function nota(f, t0, dur, tipo, vol, f2){
-  const ac = audio(); if(!ac) return;
-  const o = ac.createOscillator(), g = ac.createGain();
-  o.type = tipo || "sine";
-  o.frequency.setValueAtTime(f, ac.currentTime + t0);
-  if(f2) o.frequency.exponentialRampToValueAtTime(f2, ac.currentTime + t0 + dur);
-  g.gain.setValueAtTime(0.0001, ac.currentTime + t0);
-  g.gain.exponentialRampToValueAtTime(vol||.22, ac.currentTime + t0 + .02);
-  g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + t0 + dur);
-  o.connect(g); g.connect(ac.destination);
-  o.start(ac.currentTime + t0); o.stop(ac.currentTime + t0 + dur + .05);
-}
-function ruido(dur, vol, filtro){
-  const ac = audio(); if(!ac) return null;
-  const n = Math.floor(ac.sampleRate * dur);
-  const buf = ac.createBuffer(1, n, ac.sampleRate);
-  const d = buf.getChannelData(0);
-  for(let i=0;i<n;i++) d[i] = (Math.random()*2-1) * (1 - i/n);
-  const src = ac.createBufferSource(); src.buffer = buf;
-  const f = ac.createBiquadFilter(); f.type="lowpass"; f.frequency.value = filtro||900;
-  const g = ac.createGain(); g.gain.value = vol||.14;
-  src.connect(f); f.connect(g); g.connect(ac.destination);
-  src.start(); return src;
-}
-const SFX = {
-  toque(){ nota(660,0,.09,"triangle",.16); },
-  acerto(){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>nota(f,i*.075,.34,"triangle",.2)); },
-  brilho(){ for(let i=0;i<7;i++) nota(900+Math.random()*1200, i*.045, .28, "sine", .09); },
-  tentar(){ nota(392,0,.16,"sine",.16); nota(330,.13,.26,"sine",.14); },
-  estrela(){ nota(1046,0,.16,"triangle",.16,2093); },
-  nivel(){ [523,587,659,784,880,1046].forEach((f,i)=>nota(f,i*.09,.42,"triangle",.19));
-           setTimeout(()=>{for(let i=0;i<12;i++) nota(1200+Math.random()*1600,i*.05,.3,"sine",.07);},520); },
-  fanfarra(){ [523,659,784,1046,784,1046,1318].forEach((f,i)=>nota(f,i*.13,.55,"triangle",.2)); },
-  inspira(){ nota(220,0,3.9,"sine",.10,520); },
-  expira(){ nota(520,0,4.2,"sine",.10,180); ruido(2.2,.10,700); },
-  pum(){ nota(120,0,.35,"sine",.2,60); },
-  coracao(){ nota(150,0,.12,"sine",.25); nota(120,.18,.16,"sine",.22); }
+const {$, $$, le, grava, SFX, falar, calar, prepara, confete, embaralha, sorteia, espera} = Nina;
+
+/* ---------- conteúdo ---------- */
+const FALA = {
+  mapa:"Escolhe uma brincadeira!",
+  deNovo:"Hmm, olha de novo.",
+  consertar:"Dá para consertar. Toca no coração.",
+  coragem:"Consertar é de gente corajosa.",
+  fimCaras:"Você conhece as carinhas!",
+  fimFaco:"Você cuidou dos amigos. Você é uma boa amiga!",
+  enfeite:"Escolhe o seu enfeite de coragem!",
+  hoje:"Toca no que você fez hoje.",
+  falaEspelho:"Fala bem alto para o espelho:",
+  foto:"Vou tirar a sua foto!",
+  olha:"Olha a sua carinha!",
+  gostou:"Gostou? Toca no joinha. Para tirar outra, toca na setinha.",
+  cade:["Cadê a sua carinha de alegria?","Cadê a sua carinha de tristeza?","Cadê a sua carinha de raiva?","Cadê a sua carinha de medo?","Cadê a sua carinha de calma?"],
+  toca:"Toca no desenho certo.",
+  oque:"O que você faz?",
+  depois:"Depois toca no joinha.",
+  fimEu:"O espelho ouviu! Você brilhou."
 };
-let rumor = null, rumorG = null;
-function rumorLiga(){
-  const ac = audio(); if(!ac || rumor) return;
-  const n = Math.floor(ac.sampleRate*2), buf = ac.createBuffer(1,n,ac.sampleRate), d = buf.getChannelData(0);
-  for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
-  rumor = ac.createBufferSource(); rumor.buffer = buf; rumor.loop = true;
-  const f = ac.createBiquadFilter(); f.type="lowpass"; f.frequency.value=170;
-  rumorG = ac.createGain(); rumorG.gain.value=.0001;
-  rumorG.gain.exponentialRampToValueAtTime(.3, ac.currentTime+1.2);
-  rumor.connect(f); f.connect(rumorG); rumorG.connect(ac.destination); rumor.start();
-}
-function rumorDesliga(){
-  if(!rumor) return;
-  try{ rumorG.gain.exponentialRampToValueAtTime(.0001, AC.currentTime+.8); rumor.stop(AC.currentTime+1); }catch(e){}
-  rumor = null;
-}
+const EMO = [
+  {e:"😄", faz:"Faz a carinha de alegria!", perg:"Quando a gente fica alegre?",
+   certo:{e:"🎂", t:"Na minha festa."}, errado:{e:"🤕", t:"Quando eu me machuco."}, ok:"Isso! A alegria é gostosa de sentir."},
+  {e:"😢", faz:"Faz a carinha de tristeza!", perg:"Quando a gente fica triste?",
+   certo:{e:"🎈💥", t:"Quando meu balão estoura."}, errado:{e:"🍦", t:"Quando ganho sorvete."}, ok:"Isso! Ficar triste passa. Um abraço ajuda."},
+  {e:"😡", faz:"Faz a carinha de raiva!", perg:"Quando a gente fica com raiva?",
+   certo:{e:"🧱💥", t:"Quando derrubam minha torre."}, errado:{e:"🤗", t:"Quando ganho um abraço."}, ok:"Isso! Todo mundo sente raiva. Respirar ajuda."},
+  {e:"😨", faz:"Faz a carinha de medo!", perg:"Quando a gente fica com medo?",
+   certo:{e:"⛈️", t:"Quando faz um trovão bem alto."}, errado:{e:"🛝", t:"Quando brinco no parque."}, ok:"Isso! O medo avisa do perigo. Pedir colo ajuda."},
+  {e:"😌", faz:"Faz a carinha de calma!", perg:"Quando a gente fica calma?",
+   certo:{e:"📖", t:"Quando ouço uma história no colo."}, errado:{e:"📢", t:"Quando tem muito barulho."}, ok:"Isso! A calma deixa o corpo molinho."}
+];
+/* cada cena mostra o rosto de quem foi atingido: é olhando para ele que a criança aprende */
+const CENAS = [
+  {cena:"🤸", rosto:"😭", conta:"O amigo caiu e está chorando.",
+   bom:{e:"🤝", t:"Ajudar a levantar."}, ruim:{e:"😆", t:"Rir dele."}, fimBom:"O amigo ficou feliz. Você ajudou!", fimRuim:"Ai. O amigo ficou mais triste."},
+  {cena:"🧸", rosto:"🥺", conta:"Só tem um ursinho. A amiga também quer.",
+   bom:{e:"🔄", t:"Uma vez de cada."}, ruim:{e:"🙅", t:"Dizer: é só meu!"}, fimBom:"As duas brincaram. Que legal!", fimRuim:"A amiga ficou triste."},
+  {cena:"🥛💥", rosto:"😯", conta:"Você quebrou o copo sem querer.",
+   bom:{e:"🗣️", t:"Contar a verdade."}, ruim:{e:"🙈", t:"Esconder."}, fimBom:"A mamãe agradeceu. Falar a verdade é coragem!", fimRuim:"Esconder deixa o coração apertado."},
+  {cena:"🧍‍♀️", rosto:"😔", conta:"Tem uma amiga nova sozinha.",
+   bom:{e:"👋", t:"Chamar para brincar."}, ruim:{e:"🚶", t:"Deixar sozinha."}, fimBom:"Ela sorriu. Você ganhou uma amiga!", fimRuim:"Ela continuou sozinha e triste."},
+  {cena:"🧱💥", rosto:"😬", conta:"O amigo derrubou a sua torre.",
+   bom:{e:"🗣️", t:"Falar: eu não gostei."}, ruim:{e:"👊", t:"Bater."}, fimBom:"O amigo pediu desculpa.", fimRuim:"Bater machuca. O amigo chorou."},
+  {cena:"🎒🪀", rosto:"😟", conta:"Você achou um brinquedo que não é seu.",
+   bom:{e:"🎁", t:"Devolver."}, ruim:{e:"🤫", t:"Ficar com ele."}, fimBom:"O dono ficou muito feliz!", fimRuim:"O dono ficou procurando, triste."}
+];
+const ENFEITES = ["👑","🎀","🌟","🌈"];
+/* elogio do que ela FEZ (esforço e cuidado), nunca "você é a melhor" */
+const FEITOS = [
+  {e:"🪥", t:"Escovei os dentes.", el:"Você cuidou de você!"},
+  {e:"🤗", t:"Dei um abraço.", el:"Você deu carinho!"},
+  {e:"🎨", t:"Desenhei.", el:"Você criou uma coisa nova!"},
+  {e:"🧩", t:"Tentei de novo.", el:"Isso é coragem!"},
+  {e:"🧹", t:"Ajudei em casa.", el:"Você é uma ajudante!"},
+  {e:"🥦", t:"Provei uma comida.", el:"Você experimentou!"},
+  {e:"📚", t:"Ouvi uma história.", el:"Você aprendeu!"},
+  {e:"🏃", t:"Corri e brinquei.", el:"Seu corpo é forte!"}
+];
+const FRASES = ["Eu tento de novo!","Eu cuido de mim!","Eu sei pedir ajuda!","Eu gosto de mim!"];
+const ATIV = [
+  {k:"caras", e:"😄", nome:"Carinhas", fala:"Carinhas!", vai:()=>caras()},
+  {k:"faco",  e:"🤝", nome:"O que eu faço?", fala:"O que eu faço?", vai:()=>faco()},
+  {k:"eu",    e:"⭐", nome:"Eu sou assim", fala:"Eu sou assim!", vai:()=>eu()}
+];
+window.TODAS_FALAS = ()=>({
+  pt:Object.values(FALA).flat().concat(
+    EMO.flatMap(m=>[m.faz, m.perg, m.certo.t, m.errado.t, m.ok]),
+    CENAS.flatMap(c=>[c.conta, c.bom.t, c.ruim.t, c.fimBom, c.fimRuim]),
+    FEITOS.map(f=>f.t + " " + f.el), FRASES, ATIV.map(a=>a.fala)),
+  en:[]
+});
 
+/* ---------- estado ---------- */
+let P = Object.assign({cam:false, enfeite:-1, fotos:{}, est:{caras:0, faco:0, eu:0}}, le("espelho2", {}));
+P.est = Object.assign({caras:0, faco:0, eu:0}, P.est);
+const salva = ()=>grava("espelho2", P);
+let sessao = 0;                     /* muda a cada troca de tela: cancela o que estava esperando */
+Nina.aoFalar = t=>{ $("#legenda").textContent = t || ""; };
 
-/* ---- TOCADOR DE VOZ GRAVADA -------------------------------------
-   As falas foram gravadas em arquivo com a voz do próprio Mac
-   (pasta "voz/"). Isso não depende da síntese do navegador, que
-   estava muda aqui. Se faltar algum clipe, cai na voz do navegador.
-   ------------------------------------------------------------------ */
-let clipeAtual = null;
-function temClipe(t){ return !!(window.VOZ && window.VOZ[t]); }
-function tocaClipe(trecho, op){
-  return new Promise(res=>{
-    const nome = window.VOZ[trecho];
-    const a = new Audio("voz/" + nome + ".m4a");
-    let pronto = false, teto = null;
-    const fim = ()=>{ if(!pronto){ pronto = true; clearTimeout(teto); if(clipeAtual===a) clipeAtual=null; res(); } };
-    /* quem interrompe o clipe também solta quem estava esperando ele acabar */
-    a._fim = fim;
-    a.onended = fim;
-    a.onerror = fim;
-    try{
-      a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
-      const r = (op && op.rate) ? op.rate/0.87 : 1;
-      a.playbackRate = Math.max(.55, Math.min(1.5, r));
-    }catch(e){}
-    pararClipe();
-    clipeAtual = a;
-    const pr = a.play();
-    if(pr && pr.catch) pr.catch(()=>fim());
-    teto = setTimeout(fim, 16000);
+const painel = html=>{ $("#painel").innerHTML = html; };
+function alvo(e){ const a = $("#alvo"); a.hidden = !e; a.textContent = e || ""; }
+function enfeite(){ const f = $("#enfeite"); f.hidden = P.enfeite < 0; f.textContent = ENFEITES[P.enfeite] || ""; }
+function brilha(){ const m = $("#espelho"); m.classList.remove("brilha"); void m.offsetWidth; m.classList.add("brilha"); }
+function trilha(i, n){ $("#trilha").innerHTML = n ? Array.from({length:n}, (_,k)=>`<i class="${k < i ? "ja" : k === i ? "on" : ""}"></i>`).join("") : ""; }
+/* espera um toque em qualquer elemento do seletor; devolve o data-k dele */
+function toque(sel){
+  return new Promise(r=>{ const els = $$(sel); els.forEach(b=>b.addEventListener("click", function h(){ els.forEach(x=>x.removeEventListener("click", h)); r(+b.dataset.k || 0); })); });
+}
+const JOIA = '<button class="ok joia emoji dedo" id="btOk" aria-label="Pronto">👍</button>';
+/* a instrução da vez: fala agora, repete no botão de ouvir e sozinha se ela ficar parada */
+let repete = null, parada = 0;
+function instr(fn){ repete = fn; parada = 0; fn(); }
+async function emFila(lista){ for(const t of lista){ if(!await falar(t)) return false; } return true; }
+$("#btOuvir").addEventListener("click", ()=>{ SFX.toque(); parada = 0; if(repete) repete(); });
+document.addEventListener("pointerdown", ()=>{ parada = 0; }, true);
+setInterval(()=>{ if(document.hidden || !repete) return; if(Nina.falando()){ parada = 0; return; } if(++parada >= 9){ parada = 0; repete(); } }, 1000);
+/* lê a pergunta e cada opção em voz alta (com destaque), mas o toque já vale desde o começo */
+let leitura = 0;
+async function escolhe(intro, ops, meu){
+  const cs = $$("#painel .cartao");
+  instr(async ()=>{
+    const id = ++leitura; cs.forEach(c=>c.classList.remove("lendo"));
+    if(!await emFila(intro) || id !== leitura) return;
+    for(let k=0;k<ops.length;k++){
+      if(cs[k].classList.contains("errada")) continue;
+      cs[k].classList.add("lendo"); const ok = await falar(ops[k].t); cs[k].classList.remove("lendo");
+      if(!ok || id !== leitura) return;
+    }
   });
+  const k = await toque("#painel .cartao:not(.errada)");
+  leitura++; cs.forEach(c=>c.classList.remove("lendo"));
+  return k;
 }
-/* pause() não dispara "ended": sem chamar o _fim, a fala interrompida ficava
-   presa até 16 s e só então a sequência antiga continuava, na tela errada */
-function pararClipe(){
-  const a = clipeAtual;
-  if(a){ clipeAtual = null; try{ a.pause(); }catch(e){} if(a._fim) a._fim(); }
+const cartoes = ops=>`<div class="ops">${ops.map((o,k)=>`<button class="cartao" data-k="${k}"><span class="emoji">${o.e}</span><small>${o.t}</small></button>`).join("")}</div>`;
+
+/* ---------- o espelho (mapa) ---------- */
+function mapa(fala){
+  ++sessao; $("#btVoltar").hidden = true; alvo(""); congela(""); $("#ladoEspelho").hidden = false; trilha(0,0); enfeite(); repete = ()=>falar(FALA.mapa); parada = 0;
+  painel(`<div class="menu">${ATIV.map((a,k)=>`<button class="ativ" data-k="${k}"><span class="emoji">${a.e}</span><b>${a.nome}</b><i>${"⭐".repeat(Math.min(P.est[a.k],5))}</i></button>`).join("")}</div>`);
+  $$("#painel .ativ").forEach((b,k)=>b.addEventListener("click", async ()=>{
+    const meu = ++sessao; SFX.pop(); $("#btVoltar").hidden = false; repete = null;
+    await falar(ATIV[k].fala); if(meu !== sessao) return;
+    ATIV[k].vai();
+  }));
+  if(fala) falar(FALA.mapa);
+}
+async function fim(k, fala, meu){
+  P.est[k]++; salva(); alvo(""); trilha(0,0); repete = null;
+  SFX.fanfarra(); confete(120); brilha();
+  painel(`<div class="emoji grande pulsa">⭐</div>`);
+  await falar(fala); if(meu !== sessao) return;
+  await espera(700); if(meu !== sessao) return;
+  mapa(false);
 }
 
-/* ---- DESTRAVA DA VOZ ------------------------------------------
-   Safari e Chrome só liberam a síntese se speak() for chamado
-   DENTRO do gesto do usuário, de forma síncrona. Por isso isto
-   roda no primeiro pointerdown da página, antes de qualquer await.
-   Texto curto e volume zero: silencioso, e sem travar a fila. --- */
-let vozDestravada = false;
-function destravaVoz(){
-  if(vozDestravada || !("speechSynthesis" in window)) return;
-  vozDestravada = true;
+/* ---------- 1. carinhas: fazer a cara no espelho e ligar o sentimento a uma situação ---------- */
+/* a foto fica só neste aparelho (pequena, guardada junto com o progresso) */
+function tiraFoto(){
+  const v = $("#video"), c = document.createElement("canvas"); c.width = 240; c.height = 300;
+  const x = c.getContext("2d"), s = Math.max(240/v.videoWidth, 300/v.videoHeight), w = v.videoWidth*s, h = v.videoHeight*s;
+  x.translate(240,0); x.scale(-1,1); x.drawImage(v, (240-w)/2, (300-h)/2, w, h);
+  return c.toDataURL("image/jpeg", .72);
+}
+function congela(src){ const f = $("#foto"); f.hidden = !src; if(src) f.src = src; else f.removeAttribute("src"); }
+function clarao(){ const c = $("#clarao"); c.classList.remove("on"); void c.offsetWidth; c.classList.add("on"); Nina.nota(1400,0,.06,"square",.12); Nina.nota(700,.06,.1,"square",.1); }
+
+/* com a câmera: ela faz a cara, o espelho tira a foto e guarda; depois acha a própria carinha.
+   sem a câmera: não pede cara nenhuma, vai direto para a pergunta. */
+async function fotoDaCara(m, id, meu){
+  for(;;){
+    congela(""); alvo(m.e);
+    painel(`<div class="emoji grande pulsa">${m.e}</div>`);
+    await emFila([m.faz, FALA.foto]); if(meu !== sessao) return false;
+    for(let n=3;n>=1;n--){ painel(`<div class="conta">${n}</div>`); SFX.toque(); await espera(800); if(meu !== sessao) return false; }
+    if(!fluxo) return true;
+    const src = tiraFoto(); clarao(); congela(src);
+    painel(`<div class="dupla">${JOIA}<button class="ok denovo" id="btDeNovo" aria-label="Tirar outra foto"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.600-5.900"/><path d="M20 4v5h-5"/></svg></button></div>`);
+    $("#btOk").dataset.k = 1; $("#btDeNovo").dataset.k = 2;
+    const tq = toque("#btOk, #btDeNovo");
+    instr(()=>emFila([FALA.olha, FALA.gostou]));
+    const r = await tq; if(meu !== sessao) return false;
+    repete = null;
+    if(r === 1){ P.fotos[id] = src; salva(); SFX.estrela(); brilha(); congela(""); return true; }
+    SFX.vira();
+  }
+}
+async function caras(){
+  const meu = ++sessao;
+  if(!fluxo && temCam) await ligaCam();
+  if(meu !== sessao) return;
+  const lista = embaralha(EMO.map((m,id)=>({m, id}))).slice(0,3);
+  for(let i=0;i<lista.length;i++){
+    const {m, id} = lista[i]; trilha(i, lista.length + 1); alvo(m.e);
+    if(fluxo && !await fotoDaCara(m, id, meu)) return;
+    if(meu !== sessao) return;
+    const ops = embaralha([Object.assign({ok:true}, m.certo), m.errado]);
+    painel(cartoes(ops));
+    if(!await acerta([m.perg, FALA.toca], ops, meu)) return;
+    await falar(m.ok); if(meu !== sessao) return;
+  }
+  /* rodada final: achar a própria carinha (ou o emoji, se não houver fotos) */
+  trilha(lista.length, lista.length + 1); alvo("");
+  const ids = Object.keys(P.fotos).map(Number);
+  let ops, certo;
+  if(ids.length >= 2){
+    const tres = embaralha(ids).slice(0,3); certo = tres[0];
+    ops = embaralha(tres.map(id=>({id, ok:id === certo})));
+    painel(`<div class="ops">${ops.map((o,k)=>`<button class="cartao" data-k="${k}"><img src="${P.fotos[o.id]}" alt=""></button>`).join("")}</div>`);
+  }else{
+    const tres = embaralha(EMO.map((m,id)=>id)).slice(0,3); certo = tres[0];
+    ops = embaralha(tres.map(id=>({id, ok:id === certo})));
+    painel(`<div class="ops">${ops.map((o,k)=>`<button class="cartao" data-k="${k}"><span class="emoji">${EMO[o.id].e}</span></button>`).join("")}</div>`);
+  }
+  alvo(EMO[certo].e);
+  if(!await acerta([FALA.cade[certo]], ops, meu, true)) return;
+  fim("caras", FALA.fimCaras, meu);
+}
+/* espera até ela achar a opção certa; errar só apaga aquela opção */
+async function acerta(intro, ops, meu, semLer){
+  const cs = $$("#painel .cartao");
+  let k;
+  if(semLer){ const tq = toque("#painel .cartao"); instr(()=>emFila(intro)); k = await tq; }
+  else k = await escolhe(intro, ops, meu);
+  for(;;){
+    if(meu !== sessao) return false;
+    if(ops[k].ok){ repete = null; cs[k].classList.add("certa"); SFX.acerto(); confete(30); return true; }
+    cs[k].classList.add("errada"); cs[k].disabled = true; SFX.tentar(); falar(FALA.deNovo);
+    k = await toque("#painel .cartao:not(.errada)");
+  }
+}
+
+/* ---------- 2. o que eu faço? a escolha muda o rosto do amigo; todo erro tem conserto ---------- */
+async function faco(){
+  const meu = ++sessao, lista = embaralha(CENAS).slice(0,3);
+  alvo(""); $("#ladoEspelho").hidden = true;      /* aqui o espelho não tem função: a cena fica grande */
+  for(let i=0;i<lista.length;i++){
+    const c = lista[i]; trilha(i, lista.length);
+    const ops = embaralha([Object.assign({ok:true}, c.bom), c.ruim]);
+    const cena = `<div class="cena"><span class="emoji">${c.cena}</span><span class="emoji" id="rosto">${c.rosto}</span></div>`;
+    painel(cena + cartoes(ops));
+    const k = await escolhe([c.conta, FALA.oque], ops, meu); if(meu !== sessao) return;
+    repete = null;
+    const cs = $$("#painel .cartao"), rosto = $("#rosto");
+    cs.forEach(x=>x.disabled = true);
+    const muda = e=>{ rosto.textContent = e; rosto.classList.add("muda"); setTimeout(()=>rosto.classList.remove("muda"), 300); };
+    if(ops[k].ok){
+      cs[k].classList.add("certa"); muda("😊"); SFX.acerto(); confete(30);
+      await falar(c.fimBom); if(meu !== sessao) return;
+    }else{
+      cs[k].classList.add("errada"); muda("😭"); SFX.tentar();
+      await falar(c.fimRuim); if(meu !== sessao) return;
+      painel(`<div class="cena"><span class="emoji">${c.cena}</span><span class="emoji" id="rosto">😭</span></div><button class="ok coracao emoji dedo" id="btOk" aria-label="Consertar">💛</button>`);
+      const tq = toque("#btOk"); instr(()=>falar(FALA.consertar));      /* o toque vale mesmo com a voz ainda falando */
+      await tq; if(meu !== sessao) return;
+      repete = null; $("#rosto").textContent = "😊"; $("#btOk").hidden = true; SFX.acerto(); confete(30);
+      await falar(FALA.coragem); if(meu !== sessao) return;
+    }
+    await espera(350); if(meu !== sessao) return;
+  }
+  fim("faco", FALA.fimFaco, meu);
+}
+
+/* ---------- 3. eu sou assim: enfeite de coragem, o que eu fiz hoje, frase de esforço ---------- */
+async function eu(){
+  const meu = ++sessao; alvo(""); trilha(0,3);
+  painel(`<div class="ops">${ENFEITES.map((e,k)=>`<button class="cartao enf" data-k="${k}"><span class="emoji">${e}</span></button>`).join("")}</div>`);
+  const te = toque("#painel .enf"); instr(()=>falar(FALA.enfeite));
+  P.enfeite = await te; if(meu !== sessao) return;
+  repete = null; salva(); enfeite(); SFX.estrela(); brilha();
+
+  trilha(1,3);
+  const lista = embaralha(FEITOS).slice(0,6);
+  painel(`<div class="ops grade3">${lista.map((f,k)=>`<button class="cartao" data-k="${k}"><span class="emoji">${f.e}</span><small>${f.t}</small></button>`).join("")}</div><div class="tres emoji"><i>⭐</i><i>⭐</i><i>⭐</i></div>`);
+  instr(()=>falar(FALA.hoje));
+  let ultima = null;
+  for(let n=0;n<3;n++){
+    const k = await toque("#painel .cartao:not(.certa)"); if(meu !== sessao) return;
+    $$("#painel .cartao")[k].classList.add("certa"); $$("#painel .tres i")[n].classList.add("on"); SFX.estrela(); brilha(); repete = null;
+    ultima = falar(lista[k].t + " " + lista[k].el);          /* não trava: ela pode tocar no próximo já */
+  }
+  await ultima; if(meu !== sessao) return;
+  await espera(300); if(meu !== sessao) return;
+
+  trilha(2,3);
+  const frase = sorteia(FRASES);
+  painel(`<p class="frase">${frase}</p>${JOIA}`);
+  const tf = toque("#btOk");
+  instr(()=>emFila([FALA.falaEspelho, frase, FALA.depois]));
+  await tf; if(meu !== sessao) return;
+  fim("eu", FALA.fimEu, meu);
+}
+
+/* ---------- câmera da frente: só mostra, não grava nem envia nada ---------- */
+let fluxo = null;
+const temCam = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+async function ligaCam(){
+  if(fluxo || !temCam) return;
   try{
-    const u = new SpeechSynthesisUtterance("oi");
-    u.volume = 0; u.rate = 2; u.lang = "pt-BR";
-    speechSynthesis.speak(u);
-  }catch(e){}
-  try{ speechSynthesis.getVoices(); }catch(e){}
-  try{ const a=new Audio(); a.muted=true; const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){}
+    fluxo = await navigator.mediaDevices.getUserMedia({video:{facingMode:"user", width:{ideal:480}, height:{ideal:480}}, audio:false});
+    const v = $("#video"); v.srcObject = fluxo; await v.play();
+    $("#espelho").classList.add("cam"); $("#btCam").classList.add("on"); P.cam = true;
+  }catch(e){ desligaCam(); P.cam = false; }
+  salva();
 }
-document.addEventListener("pointerdown", destravaVoz, true);
-document.addEventListener("keydown", destravaVoz, true);
+function desligaCam(){
+  if(fluxo){ fluxo.getTracks().forEach(t=>t.stop()); fluxo = null; }
+  $("#video").srcObject = null; $("#espelho").classList.remove("cam"); $("#btCam").classList.remove("on");
+}
+$("#btCam").hidden = !temCam;
+$("#btCam").addEventListener("click", ()=>{ SFX.toque(); if(fluxo){ desligaCam(); P.cam = false; salva(); } else ligaCam(); });
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden) desligaCam(); else if(P.cam) ligaCam(); });
+addEventListener("pagehide", desligaCam);
 
-/* se mesmo assim a voz não sair, o adulto precisa saber */
-function avisaVozMuda(){
-  if(document.getElementById("aviso-voz")) return;
-  const d=document.createElement("div");
-  d.id="aviso-voz";
-  d.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;z-index:999;background:#FFF3F4;"+
-    "border:3px solid #FF5A6E;border-radius:18px;padding:11px 14px;font:800 13px/1.35 Nunito,system-ui,sans-serif;"+
-    "color:#3A2B52;box-shadow:0 10px 26px rgba(58,43,82,.25)";
-  d.innerHTML='A voz do sistema não está respondendo neste navegador. '+
-    'Abra <b>0-testar-voz.html</b> (mesma pasta) para verificar, ou tente abrir o jogo no Chrome. '+
-    '<button style="margin-left:8px;border:0;background:#FF5A6E;color:#fff;border-radius:999px;padding:5px 12px;font:inherit;cursor:pointer">ok</button>';
-  d.querySelector("button").onclick=()=>d.remove();
-  document.body.appendChild(d);
-}
+/* ---------- navegação padrão ---------- */
+$("#btCasa").addEventListener("click", ()=>{ SFX.toque(); sessao++; calar(); desligaCam(); location.href = "index.html"; });
+$("#btVoltar").addEventListener("click", ()=>{ SFX.toque(); calar(); leitura++; mapa(false); });
 
-/* --- motor de fala robusto ---------------------------------
-   Três defesas: espera as vozes carregarem; se a fala não
-   COMEÇAR, tenta de novo e depois desiste (em vez de travar o
-   jogo esperando); e mantém o Chrome acordado, que corta a voz
-   sozinho depois de alguns segundos.
-   ----------------------------------------------------------- */
-let vozPT = null, vozesOk = false, vozQuebrada = false, batida = null;
-function pegaVoz(){
-  if(!("speechSynthesis" in window)) return;
-  const vs = speechSynthesis.getVoices();
-  if(!vs || !vs.length) return;
-  vozesOk = true;
-  const br = vs.filter(v=>/pt[-_]BR/i.test(v.lang));
-  const boa = /aprimorad|enhanced|premium|neural|natural|siri/i;
-  /* ordem de preferência: Premium > vozes novas e expressivas > Luciana */
-  const naturais = /^(Flo|Sandy|Shelley|Grandma)\b/i;
-  vozPT = br.find(v=>boa.test(v.name))
-       || br.find(v=>naturais.test(v.name))
-       || br.find(v=>/Luciana|Joana|Francisca|Camila|Vit[oó]ria/i.test(v.name))
-       || br[0]
-       || vs.find(v=>/^pt/i.test(v.lang)) || null;
-}
-if("speechSynthesis" in window){
-  pegaVoz();
-  speechSynthesis.onvoiceschanged = pegaVoz;
-  /* Chrome interrompe a fala sozinho por volta dos 15 s */
-  batida = setInterval(()=>{
-    try{ if(speechSynthesis.speaking && !speechSynthesis.paused) speechSynthesis.resume(); }catch(e){}
-  }, 5000);
-}
-async function esperaVozes(){
-  if(vozesOk || !("speechSynthesis" in window)) return;
-  for(let i=0;i<14 && !vozesOk;i++){ pegaVoz(); if(vozesOk) break; await espera(100); }
-  vozesOk = true;
-}
+/* para o teste automático espiar */
+window.__espelho = ()=>({P, sessao, cam:!!fluxo});
 
-/* CAIXA ALTA sai robótica na síntese — só o balão mostra maiúscula */
-function humaniza(t){
-  return String(t)
-    /* \b não enxerga letra acentuada ("JÁ" passava direto e ficava sem clipe) */
-    .replace(/(?<![A-Za-zÀ-ÿ])[A-ZÁÂÃÀÉÊÍÓÔÕÚÜÇ]{2,}(?![A-Za-zÀ-ÿ])/g, m => m.charAt(0)+m.slice(1).toLowerCase())
-    .replace(/\s+/g, " ").trim();
-}
-function pedacos(t){
-  const bruto = []; let buf = "";
-  for(const ch of t){ buf += ch; if(".!?…:;,".indexOf(ch) >= 0){ bruto.push(buf.trim()); buf = ""; } }
-  if(buf.trim()) bruto.push(buf.trim());
-  const j = [];
-  for(const pe of bruto){
-    if(j.length && j[j.length-1].length < 16) j[j.length-1] += " " + pe; else j.push(pe);
-  }
-  return j.length ? j : [t];
-}
-/* ---- O NOME DA CRIANÇA É UM CLIPE À PARTE ----------------------
-   Assim o jogo serve a qualquer família: a fala é quebrada no nome
-   e o nome vira um áudio separado, escolhido pelo cadastro. -------- */
-function partesComNome(t){
-  const nome=(S.nome||"").trim();
-  if(!nome || t.indexOf(nome)<0) return pedacos(t);
-  const saida=[];
-  t.split(nome).forEach((frag,i)=>{
-    if(i) saida.push(nome);
-    frag=frag.trim().replace(/^[,;]\s*/,"");
-    /* sobra só de pontuação (o "." depois do nome) não é fala */
-    if(frag && /[A-Za-zÀ-ÿ0-9]/.test(frag)) pedacos(frag).forEach(c=>saida.push(c));
-  });
-  return saida.length?saida:pedacos(t);
-}
-
-
-let ultimaFala = "";
-function mostraBalao(txt){
-  ultimaFala = txt;
-  const b = $("#balao");
-  if(!b) return;
-  $("#fala").textContent = txt;
-  b.classList.toggle("vazio", !txt);
-}
-
-function novaFala(trecho, op){
-  const u = new SpeechSynthesisUtterance(trecho);
-  if(vozPT) u.voice = vozPT;
-  u.lang  = "pt-BR";
-  u.rate  = op.rate  || .87;
-  u.pitch = op.pitch || 1.06;
-  u.volume = 1;
-  return u;
-}
-function dizNavegador(trecho, op){
-  return new Promise(res=>{
-    if(vozQuebrada) return setTimeout(res, Math.min(1600, 300+trecho.length*35));
-    let pronto = false, comecou = false, tGuarda = null, tTeto = null;
-    const fim = ()=>{
-      if(pronto) return;
-      pronto = true; clearTimeout(tGuarda); clearTimeout(tTeto); res();
-    };
-    const u = novaFala(trecho, op);
-    u.onstart = ()=>{ comecou = true; };
-    u.onend = fim; u.onerror = fim;
-    /* não começou em 700 ms? limpa a fila e tenta uma segunda vez */
-    tGuarda = setTimeout(()=>{
-      if(comecou) return;
-      try{ speechSynthesis.cancel(); }catch(e){}
-      const u2 = novaFala(trecho, op);
-      u2.onstart = ()=>{ comecou = true; };
-      u2.onend = fim; u2.onerror = fim;
-      try{ speechSynthesis.speak(u2); }catch(e){}
-      /* nem na segunda? a voz não funciona aqui: segue sem travar o jogo */
-      setTimeout(()=>{ if(!comecou){ vozQuebrada = true; avisaVozMuda(); fim(); } }, 1000);
-    }, 700);
-    tTeto = setTimeout(fim, 900 + trecho.length*95);
-    try{ speechSynthesis.speak(u); }catch(e){ fim(); }
-  });
-}
-
-function diz(trecho, op){
-  op = op || {};
-  if(temClipe(trecho)) return tocaClipe(trecho, op);
-  if(!temSintese) return espera(300);
-  return dizNavegador(trecho, op);
-}
-
-let falaId = 0;
-const temSintese = "speechSynthesis" in window;
-/* devolve true se falou até o fim, false se foi interrompida.
-   Fala nova corta a anterior na hora (nunca enfileira). */
-async function falar(txt, opts){
-  opts = opts || {};
-  const meu = ++falaId;
-  pararClipe();
-  if(opts.balao !== false) mostraBalao(txt);
-  const limpo = humaniza(txt);
-  const chunks = limpo ? partesComNome(limpo) : [];
-  const tudoGravado = chunks.every(temClipe);
-  /* com clipe gravado não precisa da síntese do navegador para falar */
-  if(!S.voz || !limpo || (!tudoGravado && !temSintese)){
-    await espera(opts.pausa === undefined ? 600 : opts.pausa);
-    return meu === falaId;
-  }
-  if(!tudoGravado) await esperaVozes();
-  if(meu !== falaId) return false;
-  try{
-    if(temSintese && (speechSynthesis.speaking || speechSynthesis.pending)){
-      speechSynthesis.cancel();
-      if(!tudoGravado) await espera(140);
-    }
-  }catch(e){}
-  for(let i=0;i<chunks.length;i++){
-    if(meu !== falaId) return false;
-    await diz(chunks[i], opts);
-    if(meu !== falaId) return false;
-    if(i < chunks.length-1) await espera(opts.gap === undefined ? 90 : opts.gap);
-  }
-  await espera(opts.pausa === undefined ? 160 : opts.pausa);
-  return meu === falaId;
-}
-function calar(){ falaId++; pararClipe(); try{ speechSynthesis.cancel(); }catch(e){} }
-
-/* --- rosto paramétrico --- */
-function rosto(emo){
-  const T = "#3A2B52";
-  const olhoBrilho = (x,y)=>`<circle cx="${x+3}" cy="${y-3.5}" r="2.6" fill="#fff"/>`;
-  let sobr="", olhos="", boca="", extra="", bochecha=`<ellipse cx="66" cy="86" rx="9" ry="6" fill="#FF9CB4" opacity=".62"/><ellipse cx="134" cy="86" rx="9" ry="6" fill="#FF9CB4" opacity=".62"/>`;
-
-  if(emo==="alegria"){
-    sobr = `<path d="M62,54 q14,-9 28,-2" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <path d="M110,52 q14,-7 28,2" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    olhos = `<path d="M62,76 q13,-16 26,0" stroke="${T}" stroke-width="6.5" fill="none" stroke-linecap="round"/>
-             <path d="M112,76 q13,-16 26,0" stroke="${T}" stroke-width="6.5" fill="none" stroke-linecap="round"/>`;
-    boca = `<path d="M72,96 q28,34 56,0 z" fill="#7A2540"/><path d="M86,112 q14,12 28,0 q-14,-4 -28,0 z" fill="#FF7E9B"/>`;
-  }
-  else if(emo==="raiva"){
-    sobr = `<path d="M58,50 L92,66" stroke="${T}" stroke-width="8" stroke-linecap="round"/>
-            <path d="M142,50 L108,66" stroke="${T}" stroke-width="8" stroke-linecap="round"/>`;
-    olhos = `<ellipse cx="76" cy="80" rx="8.5" ry="7.5" fill="${T}"/>${olhoBrilho(76,80)}
-             <ellipse cx="124" cy="80" rx="8.5" ry="7.5" fill="${T}"/>${olhoBrilho(124,80)}`;
-    boca = `<path d="M70,112 q30,-26 60,0 q-30,16 -60,0 z" fill="#7A2540"/>
-            <path d="M76,110 l10,7 l10,-7 l10,7 l10,-7 l10,7" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/>`;
-    bochecha = `<ellipse cx="62" cy="90" rx="12" ry="8" fill="#FF6B6B" opacity=".55"/><ellipse cx="138" cy="90" rx="12" ry="8" fill="#FF6B6B" opacity=".55"/>`;
-    extra = `<g opacity=".85">
-      <ellipse cx="42" cy="26" rx="11" ry="8" fill="#fff" opacity=".9"><animate attributeName="cy" values="26;10;26" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;.9" dur="2s" repeatCount="indefinite"/></ellipse>
-      <ellipse cx="158" cy="30" rx="9" ry="7" fill="#fff" opacity=".8"><animate attributeName="cy" values="30;14;30" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="2.4s" repeatCount="indefinite"/></ellipse>
-    </g>`;
-  }
-  else if(emo==="tristeza"){
-    sobr = `<path d="M58,64 L92,50" stroke="${T}" stroke-width="7" stroke-linecap="round"/>
-            <path d="M142,64 L108,50" stroke="${T}" stroke-width="7" stroke-linecap="round"/>`;
-    olhos = `<ellipse cx="76" cy="80" rx="9" ry="11" fill="${T}"/>${olhoBrilho(76,80)}
-             <ellipse cx="124" cy="80" rx="9" ry="11" fill="${T}"/>${olhoBrilho(124,80)}`;
-    boca = `<path d="M78,118 q22,-20 44,0" stroke="${T}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
-    extra = `<path d="M68,92 q-5,14 0,20 q6,-6 0,-20z" fill="#5FC2F5"><animate attributeName="opacity" values="1;.3;1" dur="2.6s" repeatCount="indefinite"/></path>`;
-  }
-  else if(emo==="medo"){
-    sobr = `<path d="M58,46 q16,-12 32,0" stroke="${T}" stroke-width="6" fill="none" stroke-linecap="round"/>
-            <path d="M110,46 q16,-12 32,0" stroke="${T}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
-    olhos = `<ellipse cx="76" cy="80" rx="13" ry="15" fill="#fff" stroke="${T}" stroke-width="3"/><circle cx="76" cy="82" r="7" fill="${T}"/>
-             <ellipse cx="124" cy="80" rx="13" ry="15" fill="#fff" stroke="${T}" stroke-width="3"/><circle cx="124" cy="82" r="7" fill="${T}"/>`;
-    boca = `<ellipse cx="100" cy="112" rx="13" ry="16" fill="#7A2540"/>`;
-    bochecha = "";
-    extra = `<path d="M150,58 q7,12 0,17 q-7,-5 0,-17z" fill="#7ED0FF"/>`;
-  }
-  else { /* calma */
-    sobr = `<path d="M62,52 q14,-6 28,-1" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <path d="M110,51 q14,-5 28,1" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    olhos = `<path d="M62,78 q13,12 26,0" stroke="${T}" stroke-width="6.5" fill="none" stroke-linecap="round"/>
-             <path d="M112,78 q13,12 26,0" stroke="${T}" stroke-width="6.5" fill="none" stroke-linecap="round"/>`;
-    boca = `<path d="M80,104 q20,16 40,0" stroke="${T}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
-  }
-  return {sobr, olhos, boca, extra, bochecha};
-}
-
-/* --- braços em poses, para a criança imitar --- */
-const POSES = {
-  normal:  [[44,244],[156,244]],
-  forte:   [[64,152],[136,152]],
-  cima:    [[36,110],[164,110]],
-  coracao: [[86,218],[114,218]],
-  mao:     [[44,244],[188,190]],
-  ombros:  [[26,208],[174,208]]
-};
-function bracos(pose){
-  const P = POSES[pose] || POSES.normal;
-  const braco = (x2,y2,x1)=>`<line x1="${x1}" y1="188" x2="${x2}" y2="${y2}" stroke="${S.pele}" stroke-width="17" stroke-linecap="round"/>`;
-  let ex = "";
-  if(pose === "forte")   ex = `<circle cx="${P[0][0]}" cy="${P[0][1]}" r="13" fill="${S.pele}"/><circle cx="${P[1][0]}" cy="${P[1][1]}" r="13" fill="${S.pele}"/>`;
-  if(pose === "coracao") ex = `<path d="M100,226 l-15,-15 a10.6,10.6 0 0115,-14 a10.6,10.6 0 0115,14z" fill="#FF5A6E"/>`;
-  if(pose === "cima")    ex = `<g fill="#FFC93C"><circle cx="24" cy="92" r="7"/><circle cx="176" cy="92" r="7"/></g>`;
-  return braco(P[0][0],P[0][1],62) + braco(P[1][0],P[1][1],138) + ex;
-}
-
-/* --- boneca inteira --- */
-function boneca(emo, extra, pose){
-  const f = rosto(emo);
-  return `<svg viewBox="0 0 200 330" style="width:100%">
-    <g id="corpo-g">
-      <rect x="82" y="252" width="14" height="34" rx="7" fill="${S.pele}"/>
-      <rect x="104" y="252" width="14" height="34" rx="7" fill="${S.pele}"/>
-      <ellipse cx="86" cy="292" rx="16" ry="10" fill="#6B4BB0"/>
-      <ellipse cx="114" cy="292" rx="16" ry="10" fill="#6B4BB0"/>
-      <path d="M100,168 L54,258 Q100,274 146,258 z" fill="${S.vestido}"/>
-      <path d="M54,258 Q100,274 146,258 L143,268 Q100,284 57,268 z" fill="#fff" opacity=".55"/>
-      ${bracos(pose)}
-      <rect x="92" y="146" width="16" height="26" fill="${S.pele}"/>
-      <g transform="translate(0,-6)">
-        <path d="M100,18 C48,18 26,58 26,102 C26,150 60,182 100,182 C140,182 174,150 174,102 C174,58 152,18 100,18z" fill="${S.cabelo}"/>
-        <circle cx="100" cy="102" r="66" fill="${S.pele}"/>
-        <path d="M34,80 C40,34 74,20 100,20 C126,20 160,34 166,80 C150,52 124,44 100,44 C76,44 50,52 34,80z" fill="${S.cabelo}"/>
-        <circle cx="30" cy="112" r="20" fill="${S.cabelo}"/><circle cx="170" cy="112" r="20" fill="${S.cabelo}"/>
-        <circle cx="30" cy="112" r="9" fill="${S.vestido}"/><circle cx="170" cy="112" r="9" fill="${S.vestido}"/>
-        ${f.bochecha}${f.sobr}${f.olhos}${f.boca}${f.extra}
-      </g>
-      ${extra||""}
-    </g></svg>`;
-}
-
-function unicornio(){
-  return `<svg viewBox="0 0 200 200">
-    <defs><linearGradient id="chifre" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#FFC93C"/><stop offset=".5" stop-color="#FF7EB6"/><stop offset="1" stop-color="#9B6BF2"/>
-    </linearGradient></defs>
-    <ellipse cx="96" cy="132" rx="52" ry="38" fill="#fff"/>
-    <ellipse cx="96" cy="132" rx="52" ry="38" fill="#F3E9FF" opacity=".6"/>
-    <rect x="62" y="158" width="15" height="30" rx="7" fill="#fff"/>
-    <rect x="112" y="158" width="15" height="30" rx="7" fill="#fff"/>
-    <path d="M140,110 q30,-6 34,26 q-16,-16 -34,-4z" fill="#FF7EB6"/>
-    <path d="M146,116 q22,0 26,18" stroke="#FFC93C" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M62,110 q-14,-30 8,-46 q26,-18 46,4 q14,16 4,38z" fill="#fff"/>
-    <circle cx="74" cy="78" r="30" fill="#fff"/>
-    <path d="M66,52 L76,20 L88,54z" fill="url(#chifre)"/>
-    <path d="M88,58 q26,-14 34,10 q-12,-4 -20,4 q-10,-12 -14,-14z" fill="#9B6BF2"/>
-    <path d="M92,66 q22,-8 28,12" stroke="#FF7EB6" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <path d="M96,78 q20,-4 24,14" stroke="#3FA9F5" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <path d="M98,90 q18,0 22,14" stroke="#3FCB8E" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <ellipse cx="54" cy="96" rx="20" ry="15" fill="#fff"/>
-    <circle cx="66" cy="80" r="6" fill="#3A2B52"/><circle cx="68" cy="78" r="2" fill="#fff"/>
-    <path d="M60,60 q8,-6 14,-1" stroke="#3A2B52" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <ellipse cx="46" cy="98" rx="3.5" ry="2.6" fill="#C79BE0"/>
-    <path d="M44,104 q8,7 16,1" stroke="#C79BE0" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <ellipse cx="52" cy="112" rx="9" ry="6" fill="#FFB8D2" opacity=".7"/>
-  </svg>`;
-}
-
-const cv = $("#fx"), ctx = cv.getContext("2d");
-let parts = [], animando = false;
-function ajustaCanvas(){
-  const d = Math.min(window.devicePixelRatio||1, 2);
-  cv.width = innerWidth*d; cv.height = innerHeight*d;
-  ctx.setTransform(d,0,0,d,0,0);
-}
-addEventListener("resize", ajustaCanvas); ajustaCanvas();
-
-function confete(n, x, y){
-  if(reduzir) n = Math.min(n, 20);
-  for(let i=0;i<n;i++){
-    parts.push({
-      x: x!==undefined ? x : Math.random()*innerWidth,
-      y: y!==undefined ? y : -20 - Math.random()*innerHeight*.3,
-      vx:(Math.random()-.5)*7, vy: y!==undefined ? -Math.random()*11-3 : Math.random()*2+1.5,
-      g:.19, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.28,
-      w:7+Math.random()*10, h:5+Math.random()*8,
-      c: CORES[(Math.random()*CORES.length)|0], vida:1
-    });
-  }
-  if(!animando){ animando = true; requestAnimationFrame(laco); }
-}
-function laco(){
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-  parts = parts.filter(p=>{
-    p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.vx *= .995;
-    if(p.y > innerHeight+40) return false;
-    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
-    ctx.fillStyle = p.c; ctx.globalAlpha = .95;
-    ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
-    return true;
-  });
-  if(parts.length) requestAnimationFrame(laco);
-  else { animando = false; ctx.clearRect(0,0,innerWidth,innerHeight); }
-}
-
-
-/* ==========================================================
-   CONTEÚDO
-   ========================================================== */
-const N = ()=>S.nome;
-const primeiraLetra = ()=> (S.nome.trim()[0]||"A").toUpperCase();
-
-/* --- 1. frases de coragem (mesmo ritual do espelho) ---
-   Trocamos o "AINDA" por frases de primeira pessoa que a criança
-   usa de verdade. "Ainda" é abstrato demais aos 5 anos; imitar
-   gesto + frase curta é o que pega. --- */
-const CORAGEM=[
- {f:"Eu tento de novo!", pose:"forte",  gesto:"Faz os bracinhos bem fortes!",
-  cena:()=>`A torre de ${N()} caiu no chão.`},
- {f:"Eu peço ajuda!",    pose:"mao",    gesto:"Estende a mãozinha pra frente!",
-  cena:()=>`${N()} não conseguiu abrir o pote.`},
- {f:"Eu vou devagar!",   pose:"ombros", gesto:"Levanta os ombros e respira!",
-  cena:()=>`O desenho não saiu como ela queria.`},
- {f:"Eu não desisto!",   pose:"cima",   gesto:"Levanta os dois braços bem alto!",
-  cena:()=>`${N()} caiu da bicicleta.`}
-];
-
-/* --- 2. o espelho de imitar --- */
-const AFIRMACOES=[
- {f:"Eu sou corajosa!",             pose:"forte",   gesto:"Faz os bracinhos bem fortes, igual a ela!"},
- {f:"Eu consigo tentar de novo!",   pose:"cima",    gesto:"Levanta os dois braços bem alto!"},
- {f:"Eu sou muito amada!",          pose:"coracao", gesto:"Põe as duas mãos no coração!"},
- {f:"Eu sou uma boa amiga!",        pose:"mao",     gesto:"Estende a mãozinha pra frente!"},
- {f:"Errar faz parte de aprender!", pose:"ombros",  gesto:"Levanta os ombros e dá um sorriso!"},
- {f:"Eu sou do jeitinho certo!",    pose:"coracao", gesto:"Abraça você mesma bem apertado!"}
-];
-const PARABENS=[
- "Isso! Eu ouvi daqui.",
- "Que voz forte!",
- "Você falou com o corpo todo!",
- "Perfeito!"
-];
-
-/* --- 3. eu já sei fazer --- */
-const IC={
- correr:`<svg viewBox="0 0 60 60"><circle cx="34" cy="12" r="7" fill="#3A2B52"/><path d="M32,22 l-8,14 6,8 -4,12" stroke="#FF5A6E" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M32,26 l12,6M24,36 l-10,4" stroke="#FF5A6E" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6,50 h12M4,42 h8" stroke="#9B6BF2" stroke-width="4" stroke-linecap="round"/></svg>`,
- pular:`<svg viewBox="0 0 60 60"><circle cx="30" cy="14" r="8" fill="#3A2B52"/><path d="M30,24 v14M30,28 l-12,-8M30,28 l12,-8M30,38 l-8,12M30,38 l8,12" stroke="#3FCB8E" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M12,52 q18,-8 36,0" stroke="#9B6BF2" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="3 5"/></svg>`,
- abraco:`<svg viewBox="0 0 60 60"><path d="M30,50 L12,32 a11,11 0 0118,-14 a11,11 0 0118,14z" fill="#FF5A6E"/><path d="M30,44 L20,34 a6,6 0 0110,-8 a6,6 0 0110,8z" fill="#FF9CB4"/></svg>`,
- dentes:`<svg viewBox="0 0 60 60"><rect x="26" y="8" width="9" height="30" rx="4" fill="#3FA9F5" transform="rotate(18 30 24)"/><path d="M20,36 q10,-6 18,4 l-4,8 q-10,-6 -18,-4z" fill="#fff" stroke="#C9BEDD" stroke-width="3"/><path d="M12,48 q8,-8 20,-4" stroke="#7FD4FF" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
- comer:`<svg viewBox="0 0 60 60"><ellipse cx="30" cy="36" rx="20" ry="12" fill="#fff" stroke="#C9BEDD" stroke-width="3"/><ellipse cx="30" cy="34" rx="11" ry="6" fill="#FFC93C"/><path d="M10,10 v14M14,10 v14M10,24 h4 v20" stroke="#8E8A9C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48,10 q5,10 0,16 v18" stroke="#8E8A9C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
- contar:`<svg viewBox="0 0 60 60"><g font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#9B6BF2"><text x="8" y="26">1</text><text x="24" y="26">2</text><text x="40" y="26">3</text></g><path d="M8,36 q14,-6 24,0 q12,6 20,0" stroke="#FFC93C" stroke-width="4" fill="none" stroke-linecap="round"/><g font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#3FCB8E"><text x="16" y="54">4</text><text x="32" y="54">5</text></g></svg>`,
- cores:`<svg viewBox="0 0 60 60"><circle cx="20" cy="20" r="10" fill="#FF5A6E"/><circle cx="40" cy="20" r="10" fill="#FFC93C"/><circle cx="20" cy="40" r="10" fill="#3FA9F5"/><circle cx="40" cy="40" r="10" fill="#3FCB8E"/></svg>`,
- letra:()=>`<svg viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="44" rx="12" fill="#9B6BF2"/><text x="30" y="45" font-family="Baloo 2,sans-serif" font-weight="800" font-size="34" fill="#fff" text-anchor="middle">${primeiraLetra()}</text></svg>`
-};
-const CONQUISTAS=[
- {id:"correr", ic:IC.correr,  nome:"Correr",        fala:"Eu já sei correr!"},
- {id:"pular",  ic:IC.pular,   nome:"Pular",         fala:"Eu já sei pular bem alto!"},
- {id:"abraco", ic:IC.abraco,  nome:"Dar abraço",    fala:"Eu já sei dar abraço apertado!"},
- {id:"dentes", ic:IC.dentes,  nome:"Escovar os dentes", fala:"Eu já sei escovar os meus dentes!"},
- {id:"comer",  ic:IC.comer,   nome:"Comer sozinha", fala:"Eu já sei comer sozinha!"},
- {id:"contar", ic:IC.contar,  nome:"Contar",        fala:"Eu já sei contar até cinco!"},
- {id:"cores",  ic:IC.cores,   nome:"As cores",      fala:"Eu já sei o nome das cores!"},
- {id:"letra",  ic:null,       nome:"A letra do meu nome", fala:()=>`Eu já sei a letra ${primeiraLetra()}, do meu nome!`}
-];
-
-/* --- 4. o pensamento chatinho --- */
-const NUVENS=[
- {diz:"Você não consegue.", certa:"Eu consigo tentar!",
-  ops:[{t:"Eu consigo tentar!",em:"💪",ok:1},{t:"Tá bom, eu paro.",em:"😞"},{t:"Fico quietinha.",em:"🤐"}],
-  depois:"Isso! A nuvem some quando a gente fala uma coisa forte pra ela."},
- {diz:"Você errou, que feio.", certa:"Errar faz parte de aprender!",
-  ops:[{t:"Vou esconder o erro.",em:"🙈"},{t:"Errar faz parte de aprender!",em:"🌱",ok:1},{t:"Sou ruim nisso.",em:"☁️"}],
-  depois:"Exatamente! Quem nunca erra é porque não está aprendendo nada."},
- {diz:"Ninguém gosta de você.", certa:"Eu sou muito amada!",
-  ops:[{t:"Vou brincar sozinha.",em:"🚪"},{t:"Deve ser verdade.",em:"😔"},{t:"Eu sou muito amada!",em:"❤️",ok:1}],
-  depois:"Isso mesmo. Tem gente que te ama muito, e você sabe o nome dessas pessoas."},
- {diz:"Você é lenta demais.", certa:"Cada um aprende no seu tempo!",
-  ops:[{t:"Cada um aprende no seu tempo!",em:"🐢",ok:1},{t:"Vou correr atrás.",em:"😰"},{t:"Desisto.",em:"😶"}],
-  depois:"Perfeito. A tartaruga chega, e chega inteira."}
-];
-
-const MODULOS=[
- {nome:"Eu consigo!", desc:"Frases de coragem", cor:"#FFC93C", esc:"#DEA612",
-  ic:`<svg viewBox="0 0 60 60"><path d="M30,4 l7,17 18,1 -14,12 5,18 -16,-10 -16,10 5,-18 -14,-12 18,-1z" fill="#FFC93C" stroke="#DEA612" stroke-width="3" stroke-linejoin="round"/></svg>`},
- {nome:"O espelho", desc:"Falar junto", cor:"#9B6BF2", esc:"#7A4CD1",
-  ic:`<svg viewBox="0 0 60 60"><ellipse cx="30" cy="28" rx="20" ry="24" fill="#EADCFF" stroke="#9B6BF2" stroke-width="4"/><path d="M20,16 q6,-4 12,0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="26" y="50" width="8" height="8" rx="3" fill="#9B6BF2"/></svg>`},
- {nome:"Eu já sei", desc:"O que eu consigo", cor:"#3FCB8E", esc:"#2AA372",
-  ic:`<svg viewBox="0 0 60 60"><path d="M14,32 l10,10 22,-24" stroke="#3FCB8E" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`},
- {nome:"A nuvem chatinha", desc:"Responder pra ela", cor:"#3FA9F5", esc:"#2585C9",
-  ic:`<svg viewBox="0 0 60 60"><ellipse cx="30" cy="26" rx="20" ry="13" fill="#8E8A9C"/><ellipse cx="18" cy="30" rx="11" ry="9" fill="#8E8A9C"/><ellipse cx="42" cy="30" rx="11" ry="9" fill="#8E8A9C"/><path d="M32,38 l-8,12h7l-4,10 14,-16h-8z" fill="#FFC93C"/></svg>`}
-];
-
-/* ==========================================================
-   NAVEGAÇÃO
-   ========================================================== */
-let mod=0, idx=0, tinhaTudoAoEntrar=false;
-/* "vez": cada tela ou etapa nova ganha um número. Toda sequência
-   com espera (fala, pausa) guarda o seu e desiste se o número já
-   mudou — assim nenhuma fala atrasada toca na tela errada.
-   "refaz": o que o botão de ouvir de novo (e a volta ao app) refaz. */
-let vez=0, refaz=null;
-function novaVez(){ refaz=null; return ++vez; }
-function tela(id){
-  $$(".tela").forEach(t=>t.classList.remove("on"));
-  const t=$("#t-"+id); t.classList.add("on");
-  const c=t.querySelector(".cartao"); if(c) c.scrollTop=0;
-  $("#app").dataset.tela=id;
-  $("#btCasa").hidden=(id==="inicio"||id==="mapa");
-}
-/* duas frases aparecem em dois módulos; o pote enche contando sem repetir */
-function totalTesouros(){
-  const s=new Set();
-  CORAGEM.forEach(a=>s.add(a.f)); AFIRMACOES.forEach(a=>s.add(a.f));
-  CONQUISTAS.forEach(c=>s.add(typeof c.fala==="function"?c.fala():c.fala));
-  NUVENS.forEach(n=>s.add(n.certa));
-  return s.size;
-}
-function pintaPote(){
-  const n=TESOUROS.length, alvo=totalTesouros();
-  $("#poteCheio").style.height=Math.min(100, n/alvo*100)+"%";
-  $("#poteN").textContent=n||"";
-}
-function guardaTesouro(t){
-  if(TESOUROS.indexOf(t)<0){ TESOUROS.push(t); salvar(); pintaPote(); }
-}
-/* o progresso só sobe: brincar de novo não apaga a estrela nem tranca o módulo seguinte */
-function marcaProg(m,v){ if(!(PROG[m]>=v)){ PROG[m]=v; salvar(); } }
-const tudoFeito=()=>PROG.every(p=>p>=1);
-function liberados(){ let n=1; for(let i=0;i<4;i++){ if(PROG[i]>=1) n=i+2; } return Math.min(n,4); }
-function montaMapa(){
-  const lib=liberados();
-  $("#modulos").innerHTML=MODULOS.map((m,i)=>{
-    const trava=i>=lib, feito=PROG[i]>=1;
-    return `<button class="mod ${trava?"travada":""}" data-i="${i}"
-      style="--cor:${trava?"#C8C3D4":m.cor};--esc:${trava?"#A9A5B8":m.esc}">
-      ${feito?`<span class="ok">⭐</span>`:""}
-      <span class="ic">${trava?`<svg viewBox="0 0 40 40"><rect x="10" y="18" width="20" height="15" rx="4" fill="#8E8A9C"/><path d="M15,18 v-4 a5,5 0 0110,0 v4" stroke="#8E8A9C" stroke-width="3.4" fill="none"/></svg>`:m.ic}</span>
-      <span><b>${m.nome}</b><small>${m.desc}</small></span>
-    </button>`;
-  }).join("");
-  $$("#modulos .mod").forEach(b=>b.addEventListener("click",()=>{
-    const i=+b.dataset.i; SFX.toque();
-    if(i>=liberados()){
-      b.classList.remove("nega"); void b.offsetWidth; b.classList.add("nega");
-      return falar("Esse ainda está fechado. Termina o de antes que ele abre!");
-    }
-    abreModulo(i);
-  }));
-}
-function irMapa(){
-  novaVez(); calar(); montaMapa(); pintaPote(); tela("mapa");
-  falar(tudoFeito() ? "Você já fez tudo! Pode brincar de novo no que quiser." : "O que a gente vai fazer?");
-}
-function abreModulo(i){
-  novaVez(); calar();
-  mod=i; idx=0; tinhaTudoAoEntrar=tudoFeito(); tela("jogo");
-  if(i===0 || i===1) telaAfirmacao();
-  else if(i===2) telaConquistas();
-  else telaNuvem();
-}
-
-/* ---------- MÓDULOS 1 e 2: o ritual do espelho ----------
-   olha  ->  nós duas  ->  só você.  Fala curta: criança
-   de cinco anos perde o fio em frase comprida. */
-let ritual=0;
-const listaAtual = ()=> (mod===0 ? CORAGEM : AFIRMACOES);
-
-function telaAfirmacao(){
-  const L=listaAtual();
-  if(idx>=L.length) return festa();
-  ritual=0; desenhaRitual();
-}
-function desenhaRitual(){
-  const L=listaAtual(), a=L[idx];
-  const passos=[["👀","Olha"],["🤝","Juntas"],["⭐","Só você"]];
-  $("#palco").className="cartao palco-ritual";
-  $("#palco").innerHTML=
-    `<div class="ritual">${passos.map((pp,i)=>
-       `<div class="passo ${i===ritual?"on":""} ${i<ritual?"feito":""}"><span>${pp[0]}</span>${pp[1]}</div>`).join("")}</div>
-     ${(a.cena&&ritual===0)?`<p class="gesto-dica cena">${a.cena()}</p>`:""}
-     <div class="moldura ${ritual>0?"brilha":""}"><div class="dentro" id="molduraFig">${boneca("alegria","",ritual===0?"normal":a.pose)}</div></div>
-     <p class="frase-espelho">${a.f}</p>
-     <p class="gesto-dica">${a.gesto}</p>
-     <div id="acaoEsp"></div>
-     <div class="estrelinhas">${L.map((_,i)=>
-       `<svg style="width:22px" viewBox="0 0 100 100"><path d="M50,5 l12,29 31,2 -24,20 8,30 -27,-17 -27,17 8,-30 -24,-20 31,-2z" fill="${i<idx?CORES[i%6]:"rgba(58,43,82,.14)"}"/></svg>`).join("")}</div>`;
-  rodaRitual();
-}
-function fazGesto(pose){
-  const d=$("#molduraFig"); if(!d) return;
-  d.innerHTML=boneca("alegria","",pose);
-  d.classList.remove("fazGesto"); void d.offsetWidth; d.classList.add("fazGesto");
-}
-/* narra a etapa atual; o botão só aparece no fim da fala (ela ouve antes
-   de repetir) e depois o jogo espera o toque — nunca avança por tempo */
-async function rodaRitual(){
-  const v=novaVez(); refaz=rodaRitual;
-  const a=listaAtual()[idx];
-  if(ritual===0){
-    await falar(a.cena ? a.cena() : "Olha só a " + N() + ".");
-    if(v!==vez) return;
-    fazGesto(a.pose); SFX.brilho();
-    await espera(200); if(v!==vez) return;
-    await falar(a.f,{rate:.78}); if(v!==vez) return;
-    botaoRitual("AGORA NÓS DUAS","#9B6BF2","#7A4CD1");
-  } else if(ritual===1){
-    fazGesto(a.pose);
-    await falar("Agora nós duas juntas!"); if(v!==vez) return;
-    await falar(a.f,{rate:.6}); if(v!==vez) return;
-    botaoRitual("AGORA SÓ EU","#FF9A3D","#DB7620");
-  } else {
-    fazGesto(a.pose);
-    await falar("Agora só você! Eu espero."); if(v!==vez) return;
-    botaoRitual("EU FALEI!","#3FCB8E","#2AA372",true);
-  }
-}
-function botaoRitual(txt,bg,dark,esperando){
-  const el=$("#acaoEsp"); if(!el || $("#btRit")) return;
-  el.innerHTML=`<button class="bt ${esperando?"esperando":""}" id="btRit" style="--bg:${bg};--dark:${dark}">${txt}</button>`;
-  $("#btRit").addEventListener("click",()=>{
-    SFX.toque();
-    if(ritual<2){ ritual++; desenhaRitual(); return; }
-    concluiFrase();
-  },{once:true});
-}
-async function concluiFrase(){
-  const v=novaVez(); refaz=telaAfirmacao;
-  const L=listaAtual();
-  /* grava primeiro: sair no meio do parabéns não perde o tesouro */
-  guardaTesouro(L[idx].f);
-  idx++; marcaProg(mod, idx/L.length);
-  const el=$("#acaoEsp"); if(el) el.innerHTML="";
-  SFX.estrela(); SFX.acerto(); confete(44,innerWidth/2,innerHeight*.55);
-  await falar(sorteia(PARABENS)); if(v!==vez) return;
-  telaAfirmacao();
-}
-
-/* ---------- MÓDULO 3: EU JÁ SEI FAZER ---------- */
-function telaConquistas(){
-  const feitas=new Set();
-  const falaDe=c=>typeof c.fala==="function"?c.fala():c.fala;
-  $("#palco").className="cartao palco-conq";
-  $("#palco").innerHTML=
-    `<p class="pergunta">Aperta tudo o que você <b style="color:var(--c4)">já sabe</b> fazer!</p>
-     <div class="conquistas" id="conqs">
-       ${CONQUISTAS.map((c,i)=>`<button class="conq" data-i="${i}">
-          ${typeof c.ic==="function"?c.ic():(c.ic||IC.letra())}<span>${c.nome}</span></button>`).join("")}
-     </div>`;
-  const fecha=async ()=>{
-    const v=novaVez(); refaz=fecha;
-    await falar(`Olha quanta coisa você já sabe fazer, ${N()}! Tudo isso você não sabia antes e aprendeu.`);
-    if(v!==vez) return;
-    festa();
-  };
-  const abre=async ()=>{
-    const v=novaVez(); refaz=abre;
-    await falar("Agora o melhor de todos: a lista do que você JÁ sabe fazer."); if(v!==vez) return;
-    await falar("Aperta cada figurinha e fala comigo: eu já sei!");
-  };
-  $$("#conqs .conq").forEach(b=>b.addEventListener("click",async ()=>{
-    const i=+b.dataset.i, c=CONQUISTAS[i], f=falaDe(c);
-    const completo=()=>feitas.size>=CONQUISTAS.length;
-    if(feitas.has(i)){
-      /* já marcada: só ouve de novo (menos no fecho, para não cortar a festa) */
-      if(completo()) return;
-      novaVez(); SFX.toque(); falar(f,{rate:.85}); return;
-    }
-    feitas.add(i);
-    const v=novaVez(); if(completo()) refaz=fecha;
-    SFX.acerto(); SFX.brilho();
-    b.classList.add("feita");
-    confete(16,innerWidth/2,innerHeight*.5);
-    guardaTesouro(f);
-    marcaProg(2, feitas.size/CONQUISTAS.length);
-    await falar(f,{rate:.85}); if(v!==vez) return;
-    if(completo()) fecha();
-  }));
-  abre();
-}
-
-/* ---------- MÓDULO 4: A NUVEM CHATINHA ---------- */
-function nuvemSVG(){
-  return `<svg viewBox="0 0 240 150"><g fill="#9E99AE">
-    <ellipse cx="120" cy="72" rx="82" ry="46"/><ellipse cx="62" cy="82" rx="46" ry="34"/>
-    <ellipse cx="178" cy="82" rx="46" ry="34"/><ellipse cx="120" cy="46" rx="52" ry="34"/></g>
-    <g fill="#3A2B52"><circle cx="102" cy="34" r="5.5"/><circle cx="138" cy="34" r="5.5"/></g>
-    <path d="M108,54 q12,-9 24,0" stroke="#3A2B52" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-    <g stroke="#5B8FD6" stroke-width="6" stroke-linecap="round" opacity=".8">
-      <path d="M74,118 l-5,16"/><path d="M120,120 l-5,20"/><path d="M166,118 l-5,16"/></g></svg>`;
-}
-function telaNuvem(){
-  if(idx>=NUVENS.length) return festa();
-  const n=NUVENS[idx];
-  let resolvida=false, comIntro=(idx===0);
-  $("#palco").className="cartao palco-nuvem";
-  $("#palco").innerHTML=
-    `<p class="pergunta">A nuvem chatinha voltou…</p>
-     <div class="nuvem-ruim" id="nuvem">${nuvemSVG()}<div class="diz">${n.diz}</div></div>
-     <p class="gesto-dica">O que você responde pra ela?</p>
-     <div class="escudos dormindo" id="escudos">
-       ${n.ops.map((o,i)=>`<button class="escudo" data-i="${i}"><span class="em">${o.em}</span><b>${o.t}</b></button>`).join("")}
-     </div>`;
-  const esc=$("#escudos"), nv=$("#nuvem");
-  /* as respostas acordam assim que a nuvem termina de falar */
-  const conta=async ()=>{
-    const v=novaVez(); refaz=conta;
-    if(comIntro){
-      await falar("Às vezes vem um pensamento chatinho, que fala coisa ruim pra gente."); if(v!==vez) return;
-      await falar("Ele não manda em você. A gente pode responder!"); if(v!==vez) return;
-      comIntro=false;
-    }
-    await falar(`A nuvem disse: ${n.diz}`,{rate:.8}); if(v!==vez) return;
-    esc.classList.remove("dormindo");
-    await falar("O que você responde pra ela?");
-  };
-  $$("#escudos .escudo").forEach(b=>b.addEventListener("click",async ()=>{
-    if(resolvida || esc.classList.contains("dormindo")) return;
-    const o=n.ops[+b.dataset.i];
-    SFX.toque();
-    if(o.ok){
-      resolvida=true;
-      const v=novaVez(); refaz=telaNuvem;
-      /* grava primeiro: sair no meio da comemoração não perde o tesouro */
-      guardaTesouro(n.certa);
-      idx++; marcaProg(3, idx/NUVENS.length);
-      b.classList.add("certa");
-      await falar(o.t,{rate:.82}); if(v!==vez) return;
-      nv.classList.add("encolhe");
-      SFX.pum(); SFX.brilho(); confete(40,innerWidth/2,innerHeight*.45);
-      await falar(n.depois); if(v!==vez) return;
-      telaNuvem();
-    } else {
-      novaVez(); refaz=conta;
-      b.classList.add("fraca");
-      nv.classList.remove("cresce"); void nv.offsetWidth; nv.classList.add("cresce");
-      setTimeout(()=>nv.classList.remove("cresce"),600);
-      SFX.tentar();
-      falar("Hmm… a nuvem continua aí. Que tal falar uma coisa bem forte pra ela?");
-    }
-  }));
-  conta();
-}
-
-/* ==========================================================
-   FESTA E O POTE
-   ========================================================== */
-const FESTA_FALA=[
- "Agora você tem quatro frases fortes pra usar quando ficar difícil!",
- "Você olhou, falou junto e falou sozinha. Essas frases agora são suas.",
- "Olha o tanto de coisa que você já sabe fazer!",
- "Você aprendeu a responder pro pensamento chatinho. Ele não manda em você."
-];
-async function festa(){
-  const v=novaVez();
-  const i=mod;
-  marcaProg(i,1); pintaPote();
-  tela("festa"); SFX.nivel(); confete(90);
-  $("#palco-festa").innerHTML=
-    `<div class="moldura brilha" style="width:min(150px,36vw)"><div class="dentro">${boneca("alegria","","cima")}</div></div>
-     <p class="pergunta" style="color:${MODULOS[i].cor}">Você conseguiu!</p>
-     <div class="botoes">
-       <button class="bt claro pequeno" id="btDeNovo">Fazer de novo</button>
-       <button class="bt" id="btSeguir" style="--bg:${MODULOS[i].cor};--dark:${MODULOS[i].esc}">Continuar</button>
-     </div>`;
-  $("#btDeNovo").addEventListener("click",()=>{SFX.toque(); abreModulo(i);});
-  $("#btSeguir").addEventListener("click",()=>{SFX.toque(); tudoFeito()?oPote():irMapa();});
-  await falar(FESTA_FALA[i]); if(v!==vez) return;
-  /* o pote só abre sozinho na vez em que ela completa os quatro */
-  if(!tinhaTudoAoEntrar && tudoFeito()){ tinhaTudoAoEntrar=true; oPote(); }
-}
-async function oPote(){
-  const v=novaVez(); calar();
-  tela("final"); SFX.fanfarra(); confete(160);
-  $("#palco-final").innerHTML=
-    `<div class="diploma">
-       <p style="font-weight:800;letter-spacing:.14em;font-size:12px;color:var(--ouro-esc)">O POTE DE TESOUROS DE</p>
-       <p class="nomezao">${S.nome}</p>
-       <p class="grande" style="font-size:clamp(18px,4.4vw,26px);margin-top:8px;color:var(--tinta-2)">Aperta cada um para ouvir de novo</p>
-     </div>
-     <div class="tesouros" id="tesouros"></div>
-     <div class="botoes">
-       <button class="bt claro pequeno" id="btVoltarMapa">Brincar de novo</button>
-       <button class="bt pequeno" id="btHub4">Mapa dos jogos</button>
-     </div>`;
-  /* textContent: o que vem do armazenamento nunca vira HTML */
-  TESOUROS.forEach(t=>{
-    const b=document.createElement("button");
-    b.className="tesouro"; b.textContent="✨ "+t;
-    b.addEventListener("click",()=>{
-      novaVez(); SFX.estrela();
-      b.classList.remove("toca"); void b.offsetWidth; b.classList.add("toca");
-      falar(t,{rate:.85});
-    });
-    $("#tesouros").appendChild(b);
-  });
-  $("#btVoltarMapa").addEventListener("click",()=>{SFX.toque(); irMapa();});
-  $("#btHub4").addEventListener("click",paraHub);
-  await falar(`Olha o seu pote, ${S.nome}! Cada frase aí dentro é sua.`); if(v!==vez) return;
-  await falar("Quando você estiver tristinha, pode voltar aqui e ouvir todas de novo.");
-}
-
-/* ==========================================================
-   CONTROLES
-   ========================================================== */
-const paraHub=()=>{ novaVez(); calar(); location.href="index.html"; };
-$("#uni").innerHTML=unicornio();
-$("#capa").innerHTML=boneca("alegria","","cima");
-pintaPote();
-if(TESOUROS.length) $("#sub-inicio").textContent=`Você já tem ${TESOUROS.length} tesouros no pote.`;
-$("#btJogar").addEventListener("click",()=>{ audio(); SFX.brilho(); irMapa(); });
-$("#btCasa").addEventListener("click",()=>{SFX.toque(); irMapa();});
-$("#btHub").addEventListener("click",paraHub);
-/* o pote lá em cima abre os tesouros já guardados, a qualquer hora */
-$("#pote").addEventListener("click",()=>{
-  audio();
-  if(!TESOUROS.length || $("#t-final").classList.contains("on")){
-    SFX.toque();
-    const p=$("#pote"); p.classList.remove("nega"); void p.offsetWidth; p.classList.add("nega");
-    return;
-  }
-  oPote();
-});
-$("#btRepetir").addEventListener("click",()=>{
-  SFX.toque();
-  if(refaz) refaz(); else if(ultimaFala) falar(ultimaFala);
-});
-/* saiu do app: cala e para a sequência; voltou: refaz a etapa em que estava */
-document.addEventListener("visibilitychange",()=>{
-  if(document.hidden){ vez++; calar(); }
-  else if(refaz) refaz();
-});
-/* dedo parado no botão não abre menu de contexto no Android */
-document.addEventListener("contextmenu",e=>e.preventDefault());
-})();
+mapa(false);
+prepara([FALA.mapa].concat(ATIV.map(a=>a.fala)));
+if(P.cam) ligaCam();
+/* a primeira fala precisa de um toque antes (regra do navegador) */
+document.addEventListener("pointerdown", function ola(e){
+  document.removeEventListener("pointerdown", ola, true);
+  if(!e.target.closest("button") && !Nina.falando()) falar(FALA.mapa);
+}, true);
 </script>
 </body>
 </html>

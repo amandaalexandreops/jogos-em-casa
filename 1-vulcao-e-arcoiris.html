@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#2E86AB">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-192.png">
-<link rel="icon" href="icone-192.png">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#BFE9FF">
@@ -18,6 +18,7 @@
   img{max-width:100%}
   [hidden]{display:none!important}
 </style>
+<link rel="icon" href="icone-192.png">
 <title>O Vulcão e o Arco-Íris</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,6 +109,9 @@ input{user-select:text;-webkit-user-select:text}
   transition:transform .1s, box-shadow .1s;
 }
 .mini:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(58,43,82,.14)}
+.mini[hidden]{display:none}
+/* casa + voltar: sempre no canto de cima à esquerda, no mesmo lugar em todos os jogos */
+.nav{position:relative;z-index:20;flex:none;display:flex;align-items:center;gap:8px}
 #btAdulto{touch-action:none}   /* segurar sem o dedo "virar rolagem" e cancelar */
 .espaco{flex:1}
 .trilha{display:flex;gap:7px;align-items:center}
@@ -187,6 +191,7 @@ h1,h2,h3,.tit{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:
 }
 .op:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(58,43,82,.10)}
 .op svg{width:100%;height:auto}
+.op .emoji{display:block;font-size:clamp(64px,17vmin,128px);line-height:1.15;text-align:center;font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif}
 .op .rot{font-size:clamp(11px,2.6vw,14px);font-weight:800;color:var(--tinta-2);text-align:center;line-height:1.2}
 .op.falando{border-color:var(--c3);transform:translateY(-6px) scale(1.04);box-shadow:0 12px 0 rgba(58,43,82,.10)}
 .op.certa{border-color:var(--c4);animation:comemora .6s}
@@ -426,7 +431,7 @@ h1,h2,h3,.tit{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:
   }
   .topo,.guia{display:contents}
   .espaco,.trilha,.balao{display:none}
-  #btCasa{grid-column:1;grid-row:1}
+  .nav{grid-column:1;grid-row:1;flex-direction:column}
   #uni{grid-column:1;grid-row:2;align-self:end;width:56px;position:relative;z-index:20}
   #btRepetir{grid-column:1;grid-row:3}
   #btFlor{grid-column:3;grid-row:1}
@@ -499,9 +504,15 @@ h1,h2,h3,.tit{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:
   <svg class="arcoiris" id="arcoiris" viewBox="0 0 1060 560" aria-hidden="true"></svg>
 
   <header class="topo">
-    <button class="mini" id="btCasa" aria-label="Voltar para a escolha de jogos">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-    </button>
+    <!-- navegação padrão dos jogos: casa = menu de jogos; seta = um nível acima (some na tela raiz) -->
+    <div class="nav">
+      <button class="mini" id="btCasa" aria-label="Ir para o menu de jogos">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      </button>
+      <button class="mini" id="btVoltar" aria-label="Voltar para o mapa" hidden>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>
+      </button>
+    </div>
     <div class="espaco"></div>
     <div class="trilha" id="trilha"></div>
     <div class="espaco"></div>
@@ -569,7 +580,7 @@ h1,h2,h3,.tit{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:
   </div>
 </div>
 
-<script src="voz-pacote.js"></script>
+<script src="voz-pacote.js?v=fr2"></script>
 <script>
 (function(){
 "use strict";
@@ -704,7 +715,7 @@ function pegaAudio(nome){
   let a = PRE.get(nome);
   if(a && a.error) a = null;                 // falhou antes (sem rede): tenta de novo
   PRE.delete(nome);
-  if(!a){ a = new Audio("voz/" + nome + ".m4a"); try{ a.preload = "auto"; }catch(e){} }
+  if(!a){ a = new Audio("voz/" + nome + ".m4a?v=fr2"); try{ a.preload = "auto"; }catch(e){} }
   PRE.set(nome, a);
   if(PRE.size > 60) PRE.delete(PRE.keys().next().value);
   return a;
@@ -1381,8 +1392,8 @@ function tela(id){
   $$(".tela").forEach(t=>t.classList.remove("on"));
   $("#t-"+id).classList.add("on");
   travaToque = performance.now() + 320;
-  const fora = (id === "inicio" || id === "mapa");
-  $("#btCasa").setAttribute("aria-label", fora ? "Voltar para a escolha de jogos" : "Voltar para o mapa");
+  /* a seta só existe quando há um nível acima dentro do jogo (o mapa) */
+  $("#btVoltar").hidden = (id === "inicio" || id === "mapa");
 }
 $("#app").addEventListener("click", e=>{
   if(performance.now() < travaToque){ e.stopPropagation(); e.preventDefault(); }
@@ -1524,6 +1535,7 @@ function preRodada(){
 }
 
 /* ---------- ETAPA 1: reconhecer emoções ---------- */
+const EMOJI_EMO = {alegria:"😄", raiva:"😡", tristeza:"😢", medo:"😨", calma:"😌"};
 const NOMES_EMO = {alegria:"ALEGRIA", raiva:"RAIVA", tristeza:"TRISTEZA", medo:"MEDO", calma:"CALMA"};
 async function rodadaCaras(){
   const tk = novaCena(rodadaCaras);
@@ -1531,7 +1543,7 @@ async function rodadaCaras(){
   const cor = CORES[0];
   $("#palco").innerHTML =
     `<p class="pergunta">Cadê a carinha de <em style="background:${cor}">${NOMES_EMO[r.alvo]}</em>?</p>
-     <div class="ops">${r.ops.map(e=>`<button class="op" data-e="${e}">${cabeca(e)}</button>`).join("")}</div>`;
+     <div class="ops">${r.ops.map(e=>`<button class="op" data-e="${e}"><span class="emoji" aria-hidden="true">${EMOJI_EMO[e]}</span></button>`).join("")}</div>`;
   const pergunta = `Cadê a carinha de ${NOMES_EMO[r.alvo]}?`;
   const tom = {pitch: r.alvo==="raiva"?.95:1.25};
   repete = ()=>falar(pergunta, tom);
@@ -2426,12 +2438,11 @@ $("#btJogar").addEventListener("click", ()=>{
 });
 $("#btCasa").addEventListener("click", ()=>{
   SFX.toque();
-  /* sobe um nível: dentro de uma etapa volta ao mapa; do mapa e da capa vai para o menu de jogos */
-  if($("#t-mapa").classList.contains("on") || $("#t-inicio").classList.contains("on")){
-    pausaCena();
-    location.href = MENU;
-  } else irMapa();
+  /* a casa sempre vai para o menu de jogos; pausaCena cala a voz e para a cena */
+  pausaCena();
+  location.href = MENU;
 });
+$("#btVoltar").addEventListener("click", ()=>{ SFX.toque(); irMapa(); });
 $("#btRepetir").addEventListener("click", ()=>{
   if(falaViva) return;                     // já está falando: não recomeça por cima
   if($("#ov-respiro").classList.contains("on")){ if(ultimaFala) falar(ultimaFala); return; }

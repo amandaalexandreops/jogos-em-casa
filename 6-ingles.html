@@ -52,6 +52,8 @@ img{display:block;-webkit-user-drag:none}
   box-shadow:0 4px 0 rgba(58,43,82,.14),0 8px 16px rgba(58,43,82,.14);transition:transform .1s;
 }
 .mini:active{transform:translateY(3px) scale(.95)}
+/* casa + voltar: sempre no canto de cima à esquerda, no mesmo lugar em todos os jogos */
+.nav{flex:none;display:flex;align-items:center;gap:8px;margin-left:2px}
 #trilha{flex:1;display:flex;justify-content:center;gap:7px}
 #trilha i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 2px rgba(58,43,82,.12)}
 #trilha i.on{background:var(--azul);transform:scale(1.25)}
@@ -176,21 +178,31 @@ h1{
 #bolha.vazio{opacity:0}
 #bolha.pt{font-family:"Nunito",system-ui,sans-serif;font-size:clamp(14px,4vw,18px);color:var(--tinta)}
 #btOuvir{margin-left:auto;margin-bottom:10px}
-.urso .bd, .urso .be{transform-box:fill-box;transform-origin:50% 12%}
-.urso.jump{animation:u-pula .6s ease-in-out 3}
-.urso.turn{animation:u-gira 1.1s ease-in-out 2}
-.urso.clap .be{animation:u-palma-e .32s ease-in-out 6 alternate}
-.urso.clap .bd{animation:u-palma-d .32s ease-in-out 6 alternate}
-.urso.wave .bd{animation:u-tchau .34s ease-in-out 6 alternate}
-.urso.nose .bd{animation:u-nariz .7s ease-in-out forwards}
-.urso.fala{animation:u-fala .3s ease-in-out 2}
-@keyframes u-pula{50%{transform:translateY(-22%)}}
-@keyframes u-gira{to{transform:rotateY(360deg)}}
-@keyframes u-palma-e{to{transform:rotate(-78deg)}}
-@keyframes u-palma-d{to{transform:rotate(78deg)}}
-@keyframes u-tchau{from{transform:rotate(-150deg)}to{transform:rotate(-112deg)}}
-@keyframes u-nariz{to{transform:rotate(152deg)}}
-@keyframes u-fala{50%{transform:scale(1.07)}}
+.urso .bd, .urso .be{transform-box:fill-box;transform-origin:50% 14%}
+.urso .corpo, .urso .sombra, .urso .nariz{transform-box:fill-box;transform-origin:50% 50%}
+.urso .palmas, .urso .verso{opacity:0}
+.urso.jump .corpo{animation:u-pula .62s ease-in-out 3}
+.urso.jump .sombra{animation:u-sombra .62s ease-in-out 3}
+.urso.turn .corpo{animation:u-gira 1.8s ease-in-out 2}
+.urso.turn .verso{animation:u-verso 1.8s linear 2}
+.urso.clap .be{animation:u-palma-e .3s ease-in-out 8 alternate}
+.urso.clap .bd{animation:u-palma-d .3s ease-in-out 8 alternate}
+.urso.clap .palmas{animation:u-estala .6s ease-in-out 4}
+.urso.wave .bd{animation:u-tchau .34s ease-in-out 8 alternate}
+.urso.nose .bd{animation:u-nariz 2.2s ease-in-out forwards}
+.urso.nose .nariz{animation:u-pisca .5s ease-in-out .7s 3;fill:#E0303F}
+.urso.fala .corpo{animation:u-fala .3s ease-in-out 2}
+@keyframes u-pula{0%,100%{transform:translateY(0) scale(1.06,.92)}50%{transform:translateY(-24%) scale(.96,1.05)}}
+@keyframes u-sombra{50%{transform:scale(.55);opacity:.5}}
+@keyframes u-gira{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.04)}}
+@keyframes u-verso{0%,24.9%{opacity:0}25%,74.9%{opacity:1}75%,100%{opacity:0}}
+@keyframes u-palma-e{from{transform:rotate(-40deg)}to{transform:rotate(-100deg)}}
+@keyframes u-palma-d{from{transform:rotate(40deg)}to{transform:rotate(100deg)}}
+@keyframes u-estala{0%,40%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}90%,100%{opacity:0}}
+@keyframes u-tchau{from{transform:rotate(-165deg) scaleY(1.15)}to{transform:rotate(-120deg) scaleY(1.15)}}
+@keyframes u-nariz{0%{transform:rotate(0)}22%,82%{transform:rotate(152deg) scaleY(1.3)}100%{transform:rotate(0)}}
+@keyframes u-pisca{50%{transform:scale(1.5)}}
+@keyframes u-fala{50%{transform:scale(1.06)}}
 
 /* fim */
 .estrelas{font-size:clamp(44px,13vw,72px);letter-spacing:6px;color:#F2B01E;text-shadow:0 4px 0 #C98A12}
@@ -210,9 +222,15 @@ h1{
 <body>
 <div id="app">
   <div class="topo">
-    <button class="mini" id="btCasa" aria-label="Voltar">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-    </button>
+    <!-- navegação padrão dos jogos: casa = menu de jogos; seta = um nível acima (some na tela raiz) -->
+    <div class="nav">
+      <button class="mini" id="btCasa" aria-label="Ir para o menu de jogos">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      </button>
+      <button class="mini" id="btVoltar" aria-label="Voltar para as ilhas" hidden>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>
+      </button>
+    </div>
     <h1 id="titulo">Inglês com o Teddy</h1>
     <div id="trilha" hidden></div>
     <button class="mini" id="btAdulto" aria-label="Para o adulto: segure para abrir" style="width:44px;height:44px;opacity:.75">
@@ -247,8 +265,8 @@ h1{
   </div></div>
 </div>
 
-<script src="voz-pacote.js"></script>
-<script src="comum.js"></script>
+<script src="voz-pacote.js?v=fr2"></script>
+<script src="comum.js?v=fr2"></script>
 <script>
 (function(){
 "use strict";
@@ -351,22 +369,53 @@ function antigas(menosIlha, quantas){
 }
 
 /* ---------- Teddy ---------- */
-const URSO = `<svg class="urso" viewBox="0 0 200 200" style="width:100%;height:100%;overflow:visible">
-  <defs><radialGradient id="pelo" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#E8B27A"/><stop offset=".6" stop-color="#C58648"/><stop offset="1" stop-color="#8E5A2A"/></radialGradient>
-  <radialGradient id="foc" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF4E2"/><stop offset="1" stop-color="#E9CBA0"/></radialGradient></defs>
-  <ellipse cx="78" cy="186" rx="15" ry="10" fill="#8E5A2A"/><ellipse cx="122" cy="186" rx="15" ry="10" fill="#8E5A2A"/>
-  <ellipse cx="100" cy="150" rx="40" ry="38" fill="url(#pelo)"/><ellipse cx="100" cy="156" rx="22" ry="22" fill="url(#foc)"/>
-  <g class="be"><rect x="50" y="118" width="20" height="50" rx="10" fill="#B87A40"/></g>
-  <g class="bd"><rect x="130" y="118" width="20" height="50" rx="10" fill="#B87A40"/></g>
-  <circle cx="62" cy="42" r="17" fill="url(#pelo)"/><circle cx="62" cy="42" r="8" fill="#F0C7A0"/>
-  <circle cx="138" cy="42" r="17" fill="url(#pelo)"/><circle cx="138" cy="42" r="8" fill="#F0C7A0"/>
-  <ellipse cx="100" cy="76" rx="46" ry="42" fill="url(#pelo)"/>
-  <ellipse cx="100" cy="92" rx="22" ry="17" fill="url(#foc)"/>
-  <ellipse cx="100" cy="84" rx="8" ry="6" fill="#2A2038"/>
-  <path d="M100,90 v5 M90,98 q10,8 20,0" stroke="#2A2038" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <circle cx="82" cy="68" r="6" fill="#2A2038"/><circle cx="118" cy="68" r="6" fill="#2A2038"/>
-  <circle cx="84" cy="66" r="2" fill="#fff"/><circle cx="120" cy="66" r="2" fill="#fff"/>
-  <ellipse cx="72" cy="88" rx="7" ry="4.5" fill="#FF9CB4" opacity=".7"/><ellipse cx="128" cy="88" rx="7" ry="4.5" fill="#FF9CB4" opacity=".7"/>
+const URSO = `<svg class="urso" viewBox="0 0 200 210" style="width:100%;height:100%;overflow:visible">
+  <defs>
+    <radialGradient id="pelo" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#EFBD86"/><stop offset=".6" stop-color="#CC8D4E"/><stop offset="1" stop-color="#99622E"/></radialGradient>
+    <radialGradient id="foc" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF6E6"/><stop offset="1" stop-color="#EBCDA2"/></radialGradient>
+    <linearGradient id="braco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CC8D4E"/><stop offset="1" stop-color="#B27639"/></linearGradient>
+  </defs>
+  <ellipse class="sombra" cx="100" cy="203" rx="52" ry="6" fill="rgba(58,43,82,.18)"/>
+  <g class="corpo">
+    <!-- pernas com a sola da pata -->
+    <ellipse cx="72" cy="184" rx="20" ry="17" fill="url(#pelo)"/><ellipse cx="128" cy="184" rx="20" ry="17" fill="url(#pelo)"/>
+    <ellipse cx="70" cy="188" rx="11" ry="9" fill="#F3D2AC"/><ellipse cx="130" cy="188" rx="11" ry="9" fill="#F3D2AC"/>
+    <!-- barriga -->
+    <ellipse cx="100" cy="150" rx="42" ry="40" fill="url(#pelo)"/><ellipse cx="100" cy="156" rx="25" ry="25" fill="url(#foc)"/>
+    <!-- braços gordinhos, com a mãozinha -->
+    <g transform="rotate(24 62 122)"><g class="be">
+      <rect x="49" y="114" width="26" height="54" rx="13" fill="url(#braco)"/><circle cx="62" cy="162" r="14" fill="#CC8D4E"/><ellipse cx="62" cy="164" rx="7" ry="6" fill="#F3D2AC"/>
+    </g></g>
+    <g transform="rotate(-24 138 122)"><g class="bd">
+      <rect x="125" y="114" width="26" height="54" rx="13" fill="url(#braco)"/><circle cx="138" cy="162" r="14" fill="#CC8D4E"/><ellipse cx="138" cy="164" rx="7" ry="6" fill="#F3D2AC"/>
+    </g></g>
+    <!-- estrelinhas da palma -->
+    <g class="palmas" fill="#FFC93C"><path d="M100,96 l4,9 9,1 -7,6 2,9 -8,-5 -8,5 2,-9 -7,-6 9,-1z"/><circle cx="78" cy="104" r="4"/><circle cx="123" cy="102" r="4"/><circle cx="100" cy="84" r="3"/></g>
+    <!-- cabeça -->
+    <circle cx="60" cy="40" r="19" fill="url(#pelo)"/><circle cx="60" cy="41" r="9.500" fill="#F3C9A6"/>
+    <circle cx="140" cy="40" r="19" fill="url(#pelo)"/><circle cx="140" cy="41" r="9.500" fill="#F3C9A6"/>
+    <ellipse cx="100" cy="74" rx="50" ry="45" fill="url(#pelo)"/>
+    <g class="rosto">
+      <ellipse cx="100" cy="92" rx="25" ry="19" fill="url(#foc)"/>
+      <ellipse class="nariz" cx="100" cy="83" rx="9" ry="6.500" fill="#2A2038"/><ellipse cx="97" cy="81" rx="3" ry="1.800" fill="rgba(255,255,255,.55)"/>
+      <path d="M100,89 v5 M88,96 q12,11 24,0" stroke="#2A2038" stroke-width="3.200" fill="none" stroke-linecap="round"/>
+      <path d="M94,100 q6,7 12,0 z" fill="#FF7A9C"/>
+      <circle cx="80" cy="66" r="7.500" fill="#2A2038"/><circle cx="120" cy="66" r="7.500" fill="#2A2038"/>
+      <circle cx="82.500" cy="63.500" r="2.800" fill="#fff"/><circle cx="122.500" cy="63.500" r="2.800" fill="#fff"/>
+      <path d="M70,52 q9,-6 18,-2 M112,50 q9,-4 18,2" stroke="#7A4A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="68" cy="88" rx="8" ry="5" fill="#FF9CB4" opacity=".75"/><ellipse cx="132" cy="88" rx="8" ry="5" fill="#FF9CB4" opacity=".75"/>
+    </g>
+    <!-- gravata-borboleta -->
+    <path d="M100,118 l-20,-10 v20z M100,118 l20,-10 v20z" fill="#FF5A6E"/><circle cx="100" cy="118" r="6" fill="#E0303F"/>
+    <!-- de costas (só aparece no "turn around") -->
+    <g class="verso">
+      <ellipse cx="100" cy="74" rx="50" ry="45" fill="url(#pelo)"/>
+      <circle cx="60" cy="40" r="19" fill="url(#pelo)"/><circle cx="140" cy="40" r="19" fill="url(#pelo)"/>
+      <ellipse cx="100" cy="150" rx="42" ry="40" fill="url(#pelo)"/>
+      <rect x="45" y="116" width="26" height="54" rx="13" fill="url(#braco)" transform="rotate(24 58 122)"/><rect x="129" y="116" width="26" height="54" rx="13" fill="url(#braco)" transform="rotate(-24 142 122)"/>
+      <circle cx="100" cy="172" r="12" fill="#F3D2AC"/>
+    </g>
+  </g>
 </svg>`;
 $("#teddy").innerHTML = URSO;
 const elTeddy = $("#teddy"), urso = $("#teddy .urso");
@@ -391,7 +440,10 @@ async function teddy(frase, op){
 function figura(w){
   return `<span class="fig">${w.img.charAt(0) === "<" ? w.img : `<img src="${w.img}" alt="" draggable="false" decoding="async">`}</span>`;
 }
-function tela(id){ $$(".tela").forEach(t=>t.classList.toggle("on", t.id === "t-"+id)); }
+function tela(id){
+  $$(".tela").forEach(t=>t.classList.toggle("on", t.id === "t-"+id));
+  $("#btVoltar").hidden = (id === "mapa");   /* a seta só aparece dentro de uma ilha */
+}
 let sessao = 0, repetir = null;
 const palco = $("#palco");
 /* espera um toque em algum elemento do seletor; devolve o elemento */
@@ -745,10 +797,12 @@ async function festa(pal, vivo){
 
 /* ---------- controles ---------- */
 $("#btCasa").addEventListener("click", ()=>{
+  /* a casa sempre vai para o menu de jogos; antes, para a brincadeira e cala a voz */
   SFX.toque();
-  if($("#t-mapa").classList.contains("on")){ calar(); location.href = "index.html"; }
-  else irMapa(false);
+  sessao++; calar(); if(toqueEm.cancela) toqueEm.cancela();
+  location.href = "index.html";
 });
+$("#btVoltar").addEventListener("click", ()=>{ SFX.toque(); irMapa(false); });
 $("#btOuvir").addEventListener("click", ()=>{ SFX.toque(); if(repetir) repetir(); });
 $("#teddy").addEventListener("click", ()=>{ if(repetir) repetir(); });
 let tG = null;

@@ -45,6 +45,10 @@ svg{display:block}
   box-shadow:0 4px 0 rgba(58,43,82,.14),0 8px 16px rgba(58,43,82,.14);transition:transform .1s;
 }
 .mini:active{transform:translateY(3px) scale(.95)}
+/* casa + voltar: sempre no canto de cima à esquerda, no mesmo lugar em todos os jogos.
+   Ficam por cima das telas; cada tela guarda o lugar deles (.nav-vaga no menu, folga no #palco). */
+.nav{position:absolute;z-index:6;top:max(10px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px}
+.nav-vaga{flex:none;width:60px;height:56px}
 .mini.ligado{background:#DCEBFF;box-shadow:0 4px 0 #9CC2F2,0 8px 16px rgba(58,43,82,.14)}
 
 /* ---------- menu de aulas ---------- */
@@ -75,7 +79,7 @@ svg{display:block}
 
 /* ---------- aula: modelo + folha ---------- */
 #t-aula{gap:8px}
-#palco{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}
+#palco{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding-top:60px}
 .painel{flex:1 1 0;min-width:0;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
 .folha{
   position:relative;background:#fff;border-radius:22px;overflow:hidden;
@@ -126,6 +130,7 @@ svg{display:block}
 @media (orientation:landscape){
   #t-aula{flex-direction:row}
   #palco{flex-direction:row}
+  #t-aula.livre #palco{padding-top:0;padding-left:130px}   /* folha sozinha: a folga vai para o lado */
   #lado{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:6px;width:clamp(120px,17vw,190px)}
   #passos{flex-wrap:wrap;gap:8px}
   #btProx{min-width:0;width:100%}
@@ -174,12 +179,20 @@ svg{display:block}
 <body>
 <div id="app">
 
+  <!-- navegação padrão dos jogos: casa = menu de jogos; seta = um nível acima (some na tela raiz) -->
+  <div class="nav">
+    <button class="mini" id="btCasa" aria-label="Ir para o menu de jogos">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+    </button>
+    <button class="mini" id="btVoltar" aria-label="Escolher outro desenho" hidden>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>
+    </button>
+  </div>
+
   <!-- MENU -->
   <section class="tela on" id="t-menu">
     <div class="topo">
-      <button class="mini" id="btSair" aria-label="Voltar para os jogos">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-      </button>
+      <span class="nav-vaga"></span>
       <h1>Vamos Desenhar</h1>
       <button class="mini" id="btOuvirMenu" aria-label="Ouvir">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="#3A2B52"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7" fill="none" stroke="#3A2B52" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -209,9 +222,6 @@ svg{display:block}
     </div>
     <div id="lado">
       <div id="passos">
-        <button class="mini" id="btCasa" aria-label="Escolher outro desenho">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-        </button>
         <button class="mini" id="btVolta" aria-label="Passo anterior">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
@@ -258,8 +268,8 @@ svg{display:block}
   <div id="ver"><img alt=""></div>
 </div>
 
-<script src="voz-pacote.js"></script>
-<script src="comum.js"></script>
+<script src="voz-pacote.js?v=fr2"></script>
+<script src="comum.js?v=fr2"></script>
 <script>
 (function(){
 "use strict";
@@ -374,6 +384,7 @@ let guiaLigada = le("desenhar-guia", true) !== false;
 
 function tela(id){
   $$(".tela").forEach(t=>t.classList.toggle("on", t.id === "t-"+id));
+  $("#btVoltar").hidden = (id === "menu");   /* a seta só aparece dentro de um desenho */
 }
 
 /* ---------- menu ---------- */
@@ -523,6 +534,7 @@ function mostraGuia(){
 const SETA = `<path d="M5 12h14M13 6l6 6-6 6"/>`, CERTO = `<path d="M5 12.5l5 5L19 7"/>`;
 function abre(i){
   calar();
+  $("#t-aula").classList.toggle("livre", i < 0);
   riscos = []; atual = null; dedo = null;
   cor = CORES[0]; grossuraLapis = 4; grossura = 4;
   $$("#cores .cor").forEach((x,k)=>x.classList.toggle("sel", k===0));
@@ -616,8 +628,9 @@ $("#btOuvir").addEventListener("click", ()=>{
   else if(fase === "pintar") falar(FALAS.pintar);
   else falar(FALAS.livre);
 });
-$("#btCasa").addEventListener("click", ()=>{ SFX.toque(); irMenu(false); });
-$("#btSair").addEventListener("click", ()=>{ SFX.toque(); calar(); location.href = "index.html"; });
+/* casa = menu de jogos (sempre); seta = volta para a escolha dos desenhos */
+$("#btCasa").addEventListener("click", ()=>{ SFX.toque(); calar(); location.href = "index.html"; });
+$("#btVoltar").addEventListener("click", ()=>{ SFX.toque(); irMenu(false); });
 $("#btOuvirMenu").addEventListener("click", ()=>{ SFX.toque(); falar(FALAS.menu); });
 $("#btMais").addEventListener("click", ()=>{
   /* continua pintando o mesmo desenho; a cópia guardada sai para não duplicar */

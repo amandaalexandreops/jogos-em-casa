@@ -115,7 +115,7 @@ function pega(arq){
   if(!a){
     a = new Audio();
     a.preload = "auto";
-    a.src = "voz/" + arq + ".m4a";
+    a.src = "voz/" + arq + ".m4a?v=fr2";
     cache.set(arq, a);
     /* tablet com pouca memória: guarda só os últimos clipes */
     if(cache.size > 14){
