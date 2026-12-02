@@ -170,6 +170,15 @@ h1{
 #rodape{flex:none;display:flex;align-items:flex-end;gap:8px;min-height:84px;position:relative;z-index:4}
 #teddy{width:84px;height:84px;flex:none}
 #teddy.grande{flex:none;width:min(60vw,46vh,420px);height:min(60vw,46vh,420px)}
+.dar-cena{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,20px)}
+.dar-teddy #teddy.grande{width:min(46vw,30vh,300px);height:min(46vw,30vh,300px)}
+.dar-ops{flex:none}
+.voando{border-radius:22px;overflow:hidden;box-shadow:0 14px 30px rgba(58,43,82,.3)}
+@media (orientation:landscape){
+  .dar-cena{flex-direction:row}
+  .dar-teddy #teddy.grande{width:min(30vw,52vh,360px);height:min(30vw,52vh,360px)}
+  .dar-ops.ops.n3{--l:min(19vw,40vh,260px);flex:none;width:auto}
+}
 #bolha{
   flex:0 1 auto;min-width:0;background:#fff;border-radius:22px 22px 22px 6px;padding:9px 18px;margin-bottom:14px;
   font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;font-size:clamp(18px,5.4vw,28px);line-height:1.15;color:var(--azul);
@@ -265,8 +274,8 @@ h1{
   </div></div>
 </div>
 
-<script src="voz-pacote.js?v=fr2"></script>
-<script src="comum.js?v=fr2"></script>
+<script src="voz-pacote.js?v=fr3"></script>
+<script src="comum.js?v=fr3"></script>
 <script>
 (function(){
 "use strict";
@@ -315,6 +324,7 @@ ILHAS.forEach(il=>il.pal.forEach(w=>{
   w.fr = il.frame ? il.frame.txt + " " + w.ch + "." : null;
   w.toque = "Touch " + w.np + "!";
   w.acha = "Find " + w.np + "!";
+  w.dar = "Give me " + w.np + "!";
 }));
 const TODAS = [].concat(...ILHAS.map(i=>i.pal));
 
@@ -323,25 +333,26 @@ const TPR = [
   {en:"Wave hello!", cls:"wave"}, {en:"Touch your nose!", cls:"nose"}
 ];
 const ELOGIOS = ["Yes!", "Good job!", "Great!", "Very good!", "Wow!"];
-const EN_FIXAS = ["Hello!", "Bye-bye!", "Try again!", "Your turn!", "Listen!"];
+const EN_FIXAS = ["Hello!", "Bye-bye!", "Try again!", "Your turn!", "Listen!", "Thank you!", "Yummy!"];
 const PT = {
-  mapa:"Escolhe uma ilha pra aprender inglês!",
-  travada:"Essa ilha ainda está dormindo. Termina a de antes que ela acorda!",
-  tpr:"O Teddy só fala inglês. Faz igual a ele, e aperta o botão verde!",
-  conhecer:"Escuta a palavra nova. Depois fala bem alto, e aperta o botão verde!",
-  toque:"Agora escuta, e toca na figura certa.",
-  memoria:"Jogo da memória! Acha os pares.",
-  balao:"Estoura o balão que o Teddy pedir!",
-  frase:"Agora uma frase inteira. Escuta, e toca na figura certa.",
-  monta:"Monta a frase! Toca nos pedaços, na ordem que você ouviu.",
-  fim:"Você aprendeu palavras novas em inglês! Que orgulho!",
-  revisao:"Vamos lembrar as palavras que você já sabe."
+  mapa:"Escolhe uma ilha!",
+  travada:"Essa ilha está dormindo.",
+  tpr:"Faz igual ao Teddy!",
+  conhecer:"Escuta e repete!",
+  toque:"Toca na figura certa!",
+  dar:"O Teddy quer uma coisa. Dá pra ele!",
+  memoria:"Acha os pares!",
+  balao:"Estoura o balão certo!",
+  frase:"Escuta a frase!",
+  monta:"Monta a frase!",
+  fim:"Você aprendeu palavras novas!",
+  revisao:"Vamos lembrar!"
 };
 window.TODAS_FALAS = ()=>{
   const en = ELOGIOS.concat(EN_FIXAS, TPR.map(t=>t.en));
   ILHAS.forEach(il=>{
     if(il.frame) en.push(il.frame.txt);
-    il.pal.forEach(w=>{ en.push(w.en, w.toque, w.acha); if(w.fr){ en.push(w.fr, w.ch); } });
+    il.pal.forEach(w=>{ en.push(w.en, w.toque, w.acha, w.dar); if(w.fr){ en.push(w.fr, w.ch); } });
   });
   return {pt:Object.values(PT), en:[...new Set(en)]};
 };
@@ -505,7 +516,7 @@ async function brincaTPR(vivo){
   try{
     repetir = ()=>falar(PT.tpr);
     if(!await falar(PT.tpr) && !vivo()) return;
-    const comandos = embaralha(TPR).slice(0,3);
+    const comandos = embaralha(TPR).slice(0,2);
     prepara(comandos.map(c=>c.en), "en");
     for(const c of comandos){
       if(!vivo()) return;
@@ -546,10 +557,8 @@ async function brincaConhecer(il, vivo){
     repetir = ()=>diz(false);
     $("#cartaz").addEventListener("click", ()=>diz(false));
     await diz(false); if(!vivo()) return;
-    await espera(350); if(!vivo()) return;
+    await espera(300); if(!vivo()) return;
     await diz(true); if(!vivo()) return;
-    await espera(250); if(!vivo()) return;
-    await diz(false); if(!vivo()) return;
     await teddy("Your turn!"); if(!vivo()) return;
     bolha(w.en);
     const bt = $("#btFalei"); if(bt) bt.disabled = false;
@@ -574,7 +583,7 @@ async function escolha(alvo, opcoes, frase, vivo){
     if(w === alvo){
       b.classList.remove("dica"); b.classList.add("certa");
       $$("#palco .op").forEach(o=>{ if(o !== b) o.classList.add("apagada"); });
-      SFX.acerto(); confete(16, innerWidth/2, innerHeight*.5);
+      SFX.acerto(); confete(16, innerWidth/2, innerHeight*.5); anima("jump");
       anota(alvo, erros === 0);
       await teddy(sorteia(ELOGIOS)); if(!vivo()) return -1;
       await teddy(alvo.fr && frase === alvo.fr ? alvo.fr : alvo.en); if(!vivo()) return -1;
@@ -611,6 +620,66 @@ async function brincaToque(il, vivo, lista){
     const ops = embaralha([r.w].concat(distratores(r.w, r.base, r.n-1)));
     prepara([r.w.toque, r.w.en], "en");
     if(await escolha(r.w, ops, r.w.toque, vivo) < 0) return;
+  }
+}
+
+/* ---------- brincadeira nova: dá para o Teddy ----------
+   Ele pede ("Give me the apple!"), ela toca na figura e a figura voa até
+   ele. Entender o pedido é o que treina; a recompensa é ver o Teddy feliz. */
+function voaAte(origem, destino){
+  const a = origem.getBoundingClientRect(), d = destino.getBoundingClientRect();
+  const c = origem.cloneNode(true);
+  c.classList.add("voando");
+  Object.assign(c.style, {position:"fixed", left:a.left + "px", top:a.top + "px", width:a.width + "px", height:a.height + "px", margin:0, zIndex:70, pointerEvents:"none"});
+  document.body.appendChild(c);
+  const dx = d.left + d.width/2 - (a.left + a.width/2), dy = d.top + d.height*.55 - (a.top + a.height/2);
+  const anim = c.animate([{transform:"translate(0,0) scale(1) rotate(0)"},
+                          {transform:`translate(${dx*.5}px,${dy*.5 - 120}px) scale(.7) rotate(-12deg)`},
+                          {transform:`translate(${dx}px,${dy}px) scale(.18) rotate(10deg)`, opacity:.2}],
+                         {duration:720, easing:"cubic-bezier(.4,.1,.3,1)"});
+  return anim.finished.then(()=>c.remove(), ()=>c.remove());
+}
+async function brincaDar(il, vivo){
+  repetir = ()=>falar(PT.dar);
+  try{
+    for(const [k, w] of embaralha(il.pal).entries()){
+      if(!vivo()) return;
+      prepara([w.dar, w.en], "en");
+      const ops = embaralha([w].concat(distratores(w, il.pal, 2)));
+      palco.innerHTML = `<div class="dar-cena"><div class="dar-teddy" id="darTeddy"></div>
+        <div class="ops n3 dar-ops">${ops.map((o,i)=>`<button class="op dar" data-k="${i}" aria-label="figura">${figura(o)}</button>`).join("")}</div></div>`;
+      elTeddy.classList.add("grande"); $("#darTeddy").appendChild(elTeddy);
+      if(k === 0){ await falar(PT.dar); if(!vivo()) return; }
+      const pede = ()=>{ anima("wave"); return teddy(w.dar); };
+      repetir = pede;
+      pede();
+      let erros = 0;
+      for(;;){
+        const b = await toqueEm(".op.dar");
+        if(!b || !vivo()) return;
+        if(b.classList.contains("apagada")) continue;
+        const o = ops[+b.dataset.k];
+        if(o === w){
+          calar();
+          $$("#palco .op.dar").forEach(x=>{ if(x !== b) x.classList.add("apagada"); });
+          SFX.pop();
+          await voaAte(b, elTeddy); if(!vivo()) return;
+          b.classList.add("apagada");
+          anima("jump"); SFX.acerto(); confete(22, innerWidth*.3, innerHeight*.4);
+          anota(w, erros === 0);
+          await teddy(il.id === "comida" ? "Yummy!" : "Thank you!"); if(!vivo()) return;
+          await teddy(w.en); if(!vivo()) return;
+          break;
+        }
+        erros++;
+        SFX.tentar(); b.classList.add("errada","apagada"); setTimeout(()=>b.classList.remove("errada"), 420);
+        if(erros >= 2){ const c = $$("#palco .op.dar")[ops.indexOf(w)]; if(c) c.classList.add("dica"); }
+        await teddy("Try again!"); if(!vivo()) return;
+        pede();
+      }
+    }
+  } finally {
+    teddyNoCanto(); anima(null);
   }
 }
 
@@ -654,7 +723,7 @@ async function brincaBalao(il, vivo){
   repetir = ()=>falar(PT.balao);
   palco.innerHTML = `<div id="ceu"></div>`;
   await falar(PT.balao); if(!vivo()) return;
-  const alvos = embaralha(il.pal).concat(embaralha(il.pal).slice(0,1));
+  const alvos = embaralha(il.pal).slice(0,3);
   for(const alvo of alvos){
     if(!vivo()) return;
     prepara([alvo.acha, alvo.en], "en");
@@ -709,7 +778,7 @@ async function brincaFrase(il, vivo){
   repetir = ()=>falar(PT.frase);
   palco.innerHTML = "";
   await falar(PT.frase); if(!vivo()) return;
-  for(const w of embaralha(il.pal).slice(0,3)){
+  for(const w of embaralha(il.pal).slice(0,2)){
     if(!vivo()) return;
     prepara([w.fr], "en");
     const ops = embaralha([w].concat(distratores(w, il.pal, 2)));
@@ -719,7 +788,7 @@ async function brincaFrase(il, vivo){
   repetir = ()=>falar(PT.monta);
   palco.innerHTML = "";
   await falar(PT.monta); if(!vivo()) return;
-  for(const w of embaralha(il.pal).slice(0,3)){
+  for(const w of embaralha(il.pal).slice(0,2)){
     if(!vivo()) return;
     prepara([w.fr, il.frame.txt, w.ch], "en");
     const outro = distratores(w, il.pal, 1)[0];
@@ -762,7 +831,7 @@ async function joga(il){
   const meu = ++sessao, vivo = ()=>meu === sessao;
   calar(); tela("jogo");
   const etapas = [
-    ()=>brincaTPR(vivo), ()=>brincaConhecer(il, vivo), ()=>brincaToque(il, vivo),
+    ()=>brincaTPR(vivo), ()=>brincaConhecer(il, vivo), ()=>brincaDar(il, vivo),
     ()=>brincaMemoria(il, vivo), ()=>brincaBalao(il, vivo)
   ];
   if(il.frame) etapas.push(()=>brincaFrase(il, vivo));

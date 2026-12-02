@@ -246,7 +246,7 @@ main{position:relative;z-index:10;flex:1;display:flex;min-height:0;padding:0 10p
   </footer>
   <canvas id="fx"></canvas>
 </div>
-<script src="voz-pacote.js?v=fr2"></script>
+<script src="voz-pacote.js?v=fr3"></script>
 <script>
 (function(){
 "use strict";
@@ -325,7 +325,7 @@ function temClipe(t){ return !!(window.VOZ && window.VOZ[t]); }
 function tocaClipe(trecho, op){
   return new Promise(res=>{
     const nome = window.VOZ[trecho];
-    const a = new Audio("voz/" + nome + ".m4a?v=fr2");
+    const a = new Audio("voz/" + nome + ".m4a?v=fr3");
     let pronto = false, teto = null;
     const fim = ()=>{
       if(pronto) return;
@@ -363,7 +363,7 @@ function aquece(textos){
     textos.forEach(t=>{
       partesComNome(humaniza(t)).concat([t]).forEach(c=>{
         if(!temClipe(c) || aquecidos[c]) return;
-        const a = new Audio(); a.preload = "auto"; a.src = "voz/" + window.VOZ[c] + ".m4a?v=fr2";
+        const a = new Audio(); a.preload = "auto"; a.src = "voz/" + window.VOZ[c] + ".m4a?v=fr3";
         aquecidos[c] = a;
       });
     });

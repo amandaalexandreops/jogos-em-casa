@@ -244,11 +244,7 @@ h1,h2,h3,.tit{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:
 /* ---------- corpo (etapa 2) ---------- */
 .corpo-wrap{position:relative;width:min(300px,68vw,42vh)}
 .zona{position:absolute;border:0;background:rgba(255,255,255,.001);border-radius:50%}
-.zona::after{
-  content:"";position:absolute;inset:0;border-radius:50%;
-  border:5px dashed rgba(58,43,82,.28);
-  animation:pisca 2.2s ease-in-out infinite;
-}
+.zona::after{content:"";position:absolute;inset:0;border-radius:50%}
 @keyframes pisca{0%,100%{transform:scale(.94);opacity:.5}50%{transform:scale(1.05);opacity:.95}}
 .zona.acertou::after{border:6px solid var(--c4);animation:none}
 
@@ -415,6 +411,38 @@ h1,h2,h3,.tit{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:
 .gesto-dica{font-weight:800;color:var(--tinta-2);font-size:clamp(13px,3.3vw,17px);text-align:center;line-height:1.3}
 .esperando{animation:pulsa 1.3s ease-in-out infinite}
 
+/* ---------- redesenho 01/12: tudo maior e com movimento ---------- */
+.boneca-wrap{position:relative;container-type:inline-size;width:100%}
+.boneca-rosto{position:absolute;left:0;right:0;top:38.4%;transform:translateY(-50%);text-align:center;
+  font-size:44cqw;line-height:1;pointer-events:none;font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif}
+.tela{max-width:1100px}
+.op{width:clamp(120px,calc(33% - 12px),250px);animation:boing 2.6s ease-in-out infinite}
+.op:nth-child(2){animation-delay:.4s}.op:nth-child(3){animation-delay:.8s}
+@keyframes boing{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.op .emoji{font-size:clamp(72px,19vmin,150px)}
+.op .emoji.duplo{font-size:clamp(46px,12vmin,96px);letter-spacing:-.08em;white-space:nowrap}
+.op .rot,.op .frase{font-size:clamp(13px,2.8vw,19px)}
+.pergunta{font-size:clamp(22px,5.4vw,40px)}
+.ceu-baloes{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,4vw,48px);width:100%;min-height:min(46vh,380px)}
+.balao-bt{position:relative;width:clamp(110px,24vw,200px);animation:flutuaB var(--t) ease-in-out infinite;animation-delay:var(--d);transform-origin:50% 90%}
+.balao-bt .balao-svg{width:100%;display:block;filter:drop-shadow(0 10px 14px rgba(58,43,82,.22))}
+.emoji-balao{position:absolute;left:0;right:0;top:12%;text-align:center;font-size:clamp(50px,11vw,94px);line-height:1;font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;pointer-events:none}
+@keyframes flutuaB{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-22px) rotate(3deg)}}
+.balao-bt.estoura{animation:estoura .32s ease-out forwards}
+@keyframes estoura{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1.5);opacity:0}}
+.balao-bt.balanca-no{animation:treme .45s}
+.bolha{width:clamp(76px,17vw,128px)}
+.ic-emo{font-size:clamp(40px,9vw,72px);line-height:1;font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif}
+.ilha .nome{font-size:clamp(13px,3vw,20px)}
+.corpo-wrap{width:min(320px,70vw,50vh)}
+.vulcao-cena{width:min(460px,86vw,46vh)}
+.resp-linha .mini-v{width:min(260px,56vw,28vh)}
+.fig-ainda{width:min(190px,36vw,30vh)}
+.boneca-calma{width:min(170px,36vw,22vh)}
+.capa-fig{width:min(190px,40vw,28vh)}
+.moldura{width:min(230px,48vw,30vh)}
+.pensamento.magica{color:var(--c6);background:#FFF7D6;font-size:clamp(22px,5.6vw,38px);animation:comemora .7s}
+
 @media (prefers-reduced-motion:reduce){
   .nuvem-bg,.uni,.pulsa,.gira,.zona::after{animation:none!important}
   *{transition-duration:.01ms!important}
@@ -434,6 +462,7 @@ h1,h2,h3,.tit{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:
   .nav{grid-column:1;grid-row:1;flex-direction:column}
   #uni{grid-column:1;grid-row:2;align-self:end;width:56px;position:relative;z-index:20}
   #btRepetir{grid-column:1;grid-row:3}
+  #btPular{grid-column:3;grid-row:2;align-self:center}
   #btFlor{grid-column:3;grid-row:1}
   #btAdulto{grid-column:3;grid-row:3}
   main{grid-column:2;grid-row:1 / 4;padding:0}
@@ -562,6 +591,9 @@ h1,h2,h3,.tit{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:
   <footer class="guia">
     <div class="uni" id="uni"></div>
     <div class="balao vazio" id="balao"><p id="fala"></p></div>
+    <button class="mini" id="btPular" aria-label="Pular a fala">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#3A2B52"><path d="M4 5l8 7-8 7zM12 5l8 7-8 7z"/></svg>
+    </button>
     <button class="mini" id="btRepetir" aria-label="Ouvir de novo">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
     </button>
@@ -580,7 +612,7 @@ h1,h2,h3,.tit{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:
   </div>
 </div>
 
-<script src="voz-pacote.js?v=fr2"></script>
+<script src="voz-pacote.js?v=fr3"></script>
 <script>
 (function(){
 "use strict";
@@ -715,7 +747,7 @@ function pegaAudio(nome){
   let a = PRE.get(nome);
   if(a && a.error) a = null;                 // falhou antes (sem rede): tenta de novo
   PRE.delete(nome);
-  if(!a){ a = new Audio("voz/" + nome + ".m4a?v=fr2"); try{ a.preload = "auto"; }catch(e){} }
+  if(!a){ a = new Audio("voz/" + nome + ".m4a?v=fr3"); try{ a.preload = "auto"; }catch(e){} }
   PRE.set(nome, a);
   if(PRE.size > 60) PRE.delete(PRE.keys().next().value);
   return a;
@@ -728,6 +760,7 @@ function preCarrega(){
     partesComNome(humaniza(t)).forEach(c=>{ if(temClipe(c)) pegaAudio(window.VOZ[c]); });
   }
 }
+const VELOCIDADE = 1.22;
 function tocaClipe(trecho, op){
   return new Promise(res=>{
     pararClipe();
@@ -746,8 +779,9 @@ function tocaClipe(trecho, op){
     try{
       if(a.currentTime) a.currentTime = 0;
       a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
-      const r = (op && op.rate) ? op.rate/0.87 : 1;
-      a.playbackRate = Math.max(.55, Math.min(1.5, r));
+      /* fala mais ligeira (pedido: a espera cansava a Nina) */
+      const r = ((op && op.rate) ? op.rate/0.87 : 1) * VELOCIDADE;
+      a.playbackRate = Math.max(.7, Math.min(1.6, r));
     }catch(e){}
     clipeAtual = a; soltaClipe = fim;
     const pr = a.play();
@@ -995,13 +1029,13 @@ async function falar(txt, opts){
       }
     }catch(e){}
   }
-  const gap = opts.gap === undefined ? 60 : opts.gap;
+  const gap = opts.gap === undefined ? 20 : opts.gap;
   for(let i=0;i<chunks.length;i++){
     await diz(chunks[i], opts);
     if(meu !== falaId) return false;
     if(i < chunks.length-1){ await espera(gap); if(meu !== falaId) return false; }
   }
-  await espera(opts.pausa === undefined ? 160 : opts.pausa);
+  await espera(opts.pausa === undefined ? 40 : opts.pausa);
   return terminou();
 }
 function calar(){ falaId++; falaViva = 0; pararClipe(); if(temSintese){ try{ speechSynthesis.cancel(); }catch(e){} } }
@@ -1076,48 +1110,70 @@ function cabeca(emo, tam){
     </g></svg>`;
 }
 
-/* --- braços em poses, para a criança imitar --- */
+/* --- personagem (redesenhado em 01/12) ---------------------------
+   Rosto de emoji (a família prefere emoji aos rostos desenhados),
+   braços e pernas com volume, mãos redondas e roupa com degradê.
+   As coordenadas de cabeça, peito, barriga e pés continuam as mesmas
+   (o mapa do corpo da ilha 2 depende delas). -------------------- */
+const EMO_ROSTO = {alegria:"😄", raiva:"😠", tristeza:"😢", medo:"😨", calma:"😌"};
 const POSES = {
-  normal:  [[44,244],[156,244]],
-  forte:   [[64,152],[136,152]],
-  cima:    [[36,110],[164,110]],
-  coracao: [[86,218],[114,218]],
-  mao:     [[44,244],[188,190]],
-  ombros:  [[26,208],[174,208]]
+  normal:  [[50,246],[150,246]],
+  forte:   [[46,150],[154,150]],
+  cima:    [[34,104],[166,104]],
+  coracao: [[88,206],[112,206]],
+  mao:     [[50,246],[192,176]],
+  ombros:  [[30,212],[170,212]]
 };
-function bracos(pose){
-  const P = POSES[pose] || POSES.normal;
-  const braco = (x2,y2,x1)=>`<line x1="${x1}" y1="188" x2="${x2}" y2="${y2}" stroke="${S.pele}" stroke-width="17" stroke-linecap="round"/>`;
-  let ex = "";
-  if(pose === "forte")   ex = `<circle cx="${P[0][0]}" cy="${P[0][1]}" r="13" fill="${S.pele}"/><circle cx="${P[1][0]}" cy="${P[1][1]}" r="13" fill="${S.pele}"/>`;
-  if(pose === "coracao") ex = `<path d="M100,226 l-15,-15 a10.6,10.6 0 0115,-14 a10.6,10.6 0 0115,14z" fill="#FF5A6E"/>`;
-  if(pose === "cima")    ex = `<g fill="#FFC93C"><circle cx="24" cy="92" r="7"/><circle cx="176" cy="92" r="7"/></g>`;
-  return braco(P[0][0],P[0][1],62) + braco(P[1][0],P[1][1],138) + ex;
+function mistura(hex, f, alvo){
+  const h = hex.replace("#",""), a = alvo === "preto" ? 0 : 255;
+  const c = [0,2,4].map(i=>parseInt(h.substr(i,2),16));
+  return "#" + c.map(v=>Math.round(v + (a - v)*f).toString(16).padStart(2,"0")).join("");
 }
-
-/* --- boneca inteira --- */
+let idBoneca = 0;
 function boneca(emo, extra, pose){
-  const f = rosto(emo);
-  return `<svg viewBox="0 0 200 330" style="width:100%">
+  const id = "b" + (++idBoneca), V = S.vestido || "#FF5A8A", C = S.cabelo || "#5A3A2A";
+  const P = POSES[pose] || POSES.normal;
+  const claro = mistura(V,.45), escuro = mistura(V,.28,"preto"), cabEsc = mistura(C,.3,"preto"), cabClaro = mistura(C,.25);
+  /* braço: manga grossa em curva (volume, não traço) + mão redonda */
+  const braco = (ombroX, mx, my, lado)=>{
+    const cx = (ombroX + mx)/2 + lado*14, cy = (176 + my)/2 + 8;
+    return `<path d="M${ombroX},176 Q${cx},${cy} ${mx},${my}" stroke="url(#${id}m)" stroke-width="25" stroke-linecap="round" fill="none"/>
+      <path d="M${ombroX-lado*3},173 Q${cx-lado*4},${cy-3} ${mx},${my}" stroke="#fff" stroke-opacity=".28" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <circle cx="${mx}" cy="${my}" r="14" fill="url(#${id}h)"/>
+      <circle cx="${mx+lado*-9}" cy="${my-6}" r="6" fill="url(#${id}h)"/>`;
+  };
+  let ex = "";
+  if(pose === "coracao") ex = `<path d="M100,214 l-17,-17 a11,11 0 0117,-15 a11,11 0 0117,15z" fill="#FF4F6E" stroke="#fff" stroke-width="3"/>`;
+  if(pose === "cima")    ex = `<g fill="#FFC93C"><path d="M22,80 l4,9 10,1 -8,6 3,10 -9,-6 -9,6 3,-10 -8,-6 10,-1z"/><path d="M178,80 l4,9 10,1 -8,6 3,10 -9,-6 -9,6 3,-10 -8,-6 10,-1z"/></g>`;
+  if(pose === "forte")   ex = `<g fill="#FFC93C" opacity=".9"><circle cx="30" cy="132" r="5"/><circle cx="170" cy="132" r="5"/></g>`;
+  return `<div class="boneca-wrap"><svg viewBox="0 0 200 330" style="width:100%;overflow:visible;display:block">
+    <defs>
+      <linearGradient id="${id}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${claro}"/><stop offset="1" stop-color="${V}"/></linearGradient>
+      <linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${claro}"/><stop offset="1" stop-color="${escuro}"/></linearGradient>
+      <radialGradient id="${id}h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE68A"/><stop offset="1" stop-color="#F5B52E"/></radialGradient>
+      <linearGradient id="${id}p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E6CE0"/><stop offset="1" stop-color="#5B3FB0"/></linearGradient>
+      <radialGradient id="${id}s" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#FF9CC0"/><stop offset="1" stop-color="#E0457A"/></radialGradient>
+      <radialGradient id="${id}c" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="${cabClaro}"/><stop offset="1" stop-color="${cabEsc}"/></radialGradient>
+    </defs>
     <g id="corpo-g">
-      <rect x="82" y="252" width="14" height="34" rx="7" fill="${S.pele}"/>
-      <rect x="104" y="252" width="14" height="34" rx="7" fill="${S.pele}"/>
-      <ellipse cx="86" cy="292" rx="16" ry="10" fill="#6B4BB0"/>
-      <ellipse cx="114" cy="292" rx="16" ry="10" fill="#6B4BB0"/>
-      <path d="M100,168 L54,258 Q100,274 146,258 z" fill="${S.vestido}"/>
-      <path d="M54,258 Q100,274 146,258 L143,268 Q100,284 57,268 z" fill="#fff" opacity=".55"/>
-      ${bracos(pose)}
-      <rect x="92" y="146" width="16" height="26" fill="${S.pele}"/>
-      <g transform="translate(0,-6)">
-        <path d="M100,18 C48,18 26,58 26,102 C26,150 60,182 100,182 C140,182 174,150 174,102 C174,58 152,18 100,18z" fill="${S.cabelo}"/>
-        <circle cx="100" cy="102" r="66" fill="${S.pele}"/>
-        <path d="M34,80 C40,34 74,20 100,20 C126,20 160,34 166,80 C150,52 124,44 100,44 C76,44 50,52 34,80z" fill="${S.cabelo}"/>
-        <circle cx="30" cy="112" r="20" fill="${S.cabelo}"/><circle cx="170" cy="112" r="20" fill="${S.cabelo}"/>
-        <circle cx="30" cy="112" r="9" fill="${S.vestido}"/><circle cx="170" cy="112" r="9" fill="${S.vestido}"/>
-        ${f.bochecha}${f.sobr}${f.olhos}${f.boca}${f.extra}
+      <ellipse cx="100" cy="318" rx="58" ry="9" fill="#3A2B52" opacity=".12"/>
+      <rect x="79" y="244" width="18" height="52" rx="9" fill="url(#${id}p)"/>
+      <rect x="103" y="244" width="18" height="52" rx="9" fill="url(#${id}p)"/>
+      <ellipse cx="84" cy="300" rx="20" ry="12" fill="url(#${id}s)"/>
+      <ellipse cx="116" cy="300" rx="20" ry="12" fill="url(#${id}s)"/>
+      <ellipse cx="80" cy="296" rx="7" ry="3.5" fill="#fff" opacity=".45"/><ellipse cx="112" cy="296" rx="7" ry="3.5" fill="#fff" opacity=".45"/>
+      <path d="M72,168 Q100,156 128,168 L150,256 Q100,276 50,256 Z" fill="url(#${id}v)"/>
+      <path d="M50,256 Q100,276 150,256 L147,266 Q100,288 53,266 Z" fill="#fff" opacity=".7"/>
+      <g fill="#fff" opacity=".55"><circle cx="86" cy="208" r="4"/><circle cx="112" cy="222" r="4"/><circle cx="94" cy="238" r="4"/><circle cx="122" cy="246" r="3.5"/><circle cx="76" cy="248" r="3.5"/></g>
+      <path d="M84,164 Q100,178 116,164" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
+      ${braco(74, P[0][0], P[0][1], -1)}
+      ${braco(126, P[1][0], P[1][1], 1)}
+      <g>
+        <circle cx="60" cy="84" r="19" fill="url(#${id}c)"/><circle cx="140" cy="84" r="19" fill="url(#${id}c)"/>
+        <circle cx="72" cy="96" r="7" fill="${V}"/><circle cx="128" cy="96" r="7" fill="${V}"/>
       </g>
-      ${extra||""}
-    </g></svg>`;
+      ${ex}${extra||""}
+    </g></svg><span class="boneca-rosto" aria-hidden="true">${EMO_ROSTO[emo] || EMO_ROSTO.alegria}</span></div>`;
 }
 
 /* --- unicórnio guia --- */
@@ -1149,65 +1205,13 @@ function unicornio(){
 }
 
 /* --- ícones das etapas (mapa) --- */
-const ICONES = {
-  0:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/><circle cx="14" cy="17" r="2.6" fill="#3A2B52"/><circle cx="26" cy="17" r="2.6" fill="#3A2B52"/><path d="M13,25 q7,7 14,0" stroke="#3A2B52" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
-  1:`<svg viewBox="0 0 40 40"><circle cx="20" cy="9" r="6" fill="#fff"/><path d="M20,16 q-9,2 -9,12 v8 h18 v-8 q0,-10 -9,-12z" fill="#fff"/><path d="M20,26 l-3,-3 a2.1,2.1 0 013,-3 a2.1,2.1 0 013,3z" fill="#FF5A6E"/></svg>`,
-  2:`<svg viewBox="0 0 40 40"><path d="M6,34 L15,12 h10 l9,22z" fill="#fff"/><path d="M15,12 h10 l3,7 q-8,4 -16,0z" fill="#FF5A6E"/><circle cx="20" cy="8" r="3" fill="#FF9A3D"/></svg>`,
-  3:`<svg viewBox="0 0 40 40"><path d="M20,6 l4,10 h11 l-9,7 3,11 -9,-6.6 -9,6.6 3,-11 -9,-7 h11z" fill="#fff"/></svg>`,
-  4:`<svg viewBox="0 0 40 40"><path d="M8,8 h24 a4,4 0 014,4 v13 a4,4 0 01-4,4 H18 l-8,7 v-7 a4,4 0 01-4,-4 V12 a4,4 0 014,-4z" fill="#fff"/><circle cx="15" cy="19" r="2.3" fill="#3FA9F5"/><circle cx="21" cy="19" r="2.3" fill="#3FA9F5"/><circle cx="27" cy="19" r="2.3" fill="#3FA9F5"/></svg>`,
-  5:`<svg viewBox="0 0 40 40"><path d="M20,4 l4.6,11.4 12.4,.9 -9.5,8 3,12 -10.5,-6.6 -10.5,6.6 3,-12 -9.5,-8 12.4,-.9z" fill="#fff"/></svg>`
-};
+const ICONES = {0:"<span class='ic-emo'>🎈</span>",1:"<span class='ic-emo'>💓</span>",2:"<span class='ic-emo'>🌋</span>",3:"<span class='ic-emo'>🤔</span>",4:"<span class='ic-emo'>💬</span>",5:"<span class='ic-emo'>🌟</span>"};
 
-/* --- pequenas cenas de ação (etapa 4) --- */
-function acao(tipo){
-  const cab = (emo)=>{
-    const f = rosto(emo);
-    return `<g transform="translate(30,26) scale(.52)">
-      <path d="M100,18 C48,18 26,58 26,102 C26,150 60,182 100,182 C140,182 174,150 174,102 C174,58 152,18 100,18z" fill="${S.cabelo}"/>
-      <circle cx="100" cy="102" r="66" fill="${S.pele}"/>
-      <path d="M34,80 C40,34 74,20 100,20 C126,20 160,34 166,80 C150,52 124,44 100,44 C76,44 50,52 34,80z" fill="${S.cabelo}"/>
-      <circle cx="30" cy="112" r="20" fill="${S.cabelo}"/><circle cx="170" cy="112" r="20" fill="${S.cabelo}"/>
-      ${f.bochecha}${f.sobr}${f.olhos}${f.boca}
-    </g>`;
-  };
-  const P = {
-    flor: cab("calma") + `<g><circle cx="130" cy="105" r="9" fill="#FF7EB6"/><circle cx="146" cy="93" r="9" fill="#FFC93C"/><circle cx="146" cy="117" r="9" fill="#9B6BF2"/><circle cx="160" cy="105" r="9" fill="#3FA9F5"/><circle cx="145" cy="105" r="7" fill="#fff"/>
-      <path d="M116,72 q14,-10 26,2" stroke="#3FCB8E" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
-      <path d="M110,58 q18,-13 34,2" stroke="#3FCB8E" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/></g>`,
-    grito: cab("raiva") + `<g stroke="#FF5A6E" stroke-width="7" stroke-linecap="round">
-      <path d="M138,110 h20"/><path d="M136,90 l19,-9"/><path d="M136,130 l19,9"/></g>
-      <path d="M8,60 l12,10 -12,10" stroke="#FF5A6E" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-    jogar: cab("raiva") + `<g><rect x="128" y="34" width="26" height="26" rx="5" fill="#FF9A3D" transform="rotate(22 141 47)"/>
-      <rect x="146" y="76" width="22" height="22" rx="5" fill="#3FA9F5" transform="rotate(-18 157 87)"/>
-      <rect x="126" y="120" width="20" height="20" rx="5" fill="#9B6BF2" transform="rotate(34 136 130)"/>
-      <path d="M118,60 q16,-8 26,-18" stroke="#3A2B52" stroke-width="3.4" fill="none" opacity=".35" stroke-dasharray="5 6" stroke-linecap="round"/></g>`,
-    empurrar: cab("raiva") + `<g><rect x="128" y="70" width="34" height="34" rx="8" fill="#3FA9F5"/>
-      <path d="M120,72 h16 M120,88 h16 M120,104 h16" stroke="#FF5A6E" stroke-width="6" stroke-linecap="round"/>
-      <path d="M164,60 l14,14 -14,14" stroke="#FF5A6E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
-    pedir: cab("calma") + `<g><path d="M118,52 h58 a12,12 0 0112,12 v26 a12,12 0 01-12,12 h-34 l-14,12 v-12 a12,12 0 01-10,-12 V64 a12,12 0 0110,-12z" fill="#3FCB8E"/>
-      <path d="M147,88 l-9,-9 a5.6,5.6 0 018,-8 a5.6,5.6 0 018,8z" fill="#fff"/></g>`,
-    rasgar: cab("raiva") + `<g><path d="M124,44 l30,6 -6,28 -26,-8z" fill="#fff" stroke="#C9BEDD" stroke-width="3"/>
-      <path d="M132,86 l30,10 -10,30 -26,-12z" fill="#fff" stroke="#C9BEDD" stroke-width="3" transform="rotate(18 146 106)"/>
-      <path d="M154,50 l-8,14 8,12" stroke="#FF5A6E" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
-    ajuda: cab("tristeza") + `<g><path d="M150,132 q-8,-30 4,-42 q6,-6 9,2 l4,20 2,-26 q1,-9 8,-8 q7,1 7,9 l-1,26 4,-20 q2,-8 9,-5 q6,3 4,11 l-6,32 q-4,16 -22,16 q-16,0 -22,-15z" fill="${S.pele}" stroke="#C99A76" stroke-width="3"/></g>`
-  };
-  return `<svg viewBox="0 0 200 176">${P[tipo]||""}</svg>`;
-}
-
-/* --- balões de fala (etapa 5) --- */
-function simbolo(tipo){
-  const P = {
-    grito:`<path d="M50,14 l10,26 27,-10 -14,26 25,14 -28,7 8,27 -24,-16 -18,22 -3,-28 -28,3 17,-22 -22,-18 28,-3z" fill="#FF5A6E"/><text x="50" y="66" font-size="30" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo 2, sans-serif">!!!</text>`,
-    nomear:`<path d="M50,86 L22,58 a17,17 0 0128,-22 a17,17 0 0128,22z" fill="#FF5A6E"/><path d="M36,52 q14,14 28,0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="40" cy="40" r="4" fill="#fff"/><circle cx="60" cy="40" r="4" fill="#fff"/>`,
-    xingar:`<ellipse cx="50" cy="42" rx="34" ry="21" fill="#8A7CA0"/><ellipse cx="30" cy="46" rx="18" ry="14" fill="#8A7CA0"/><ellipse cx="70" cy="46" rx="18" ry="14" fill="#8A7CA0"/><path d="M54,58 l-16,22 h13 l-8,20 22,-26 h-13z" fill="#FFC93C"/>`,
-    ajudapf:`<path d="M32,88 q-8,-30 4,-42 q6,-6 9,2 l4,20 2,-26 q1,-9 8,-8 q7,1 7,9 l-1,26 4,-20 q2,-8 9,-5 q6,3 4,11 l-6,32z" fill="#F5C9A6" stroke="#C99A76" stroke-width="3"/><path d="M50,30 L38,18 a8,8 0 0112,-10 a8,8 0 0112,10z" fill="#FF5A6E"/>`,
-    nadaconsigo:`<ellipse cx="50" cy="36" rx="32" ry="20" fill="#8A7CA0"/><ellipse cx="30" cy="40" rx="16" ry="13" fill="#8A7CA0"/><ellipse cx="70" cy="40" rx="16" ry="13" fill="#8A7CA0"/><g stroke="#5B8FD6" stroke-width="6" stroke-linecap="round"><path d="M34,64 l-5,16"/><path d="M50,64 l-5,20"/><path d="M66,64 l-5,16"/></g>`,
-    desculpa:`<path d="M50,88 L20,58 a18,18 0 0130,-24 a18,18 0 0130,24z" fill="#FF5A6E"/><rect x="30" y="46" width="40" height="15" rx="7" fill="#FFE3B0" transform="rotate(-20 50 53)"/><g fill="#E0BC7C"><circle cx="46" cy="56" r="2"/><circle cx="54" cy="50" r="2"/></g>`,
-    quieta:`<circle cx="50" cy="44" r="30" fill="#F5C9A6"/><path d="M32,54 h36" stroke="#3A2B52" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="34" r="4" fill="#3A2B52"/><circle cx="60" cy="34" r="4" fill="#3A2B52"/><path d="M28,52 l44,4" stroke="#8A7CA0" stroke-width="5" stroke-dasharray="4 6" stroke-linecap="round"/>`,
-    negar:`<path d="M64,86 q10,-28 0,-42 q-6,-8 -11,0 l-6,18 -2,-24 q-1,-9 -8,-8 q-7,1 -7,9 l1,32 q1,20 16,22z" fill="#F5C9A6" stroke="#C99A76" stroke-width="3" transform="rotate(-24 50 50)"/><path d="M74,18 l14,14 M88,18 l-14,14" stroke="#FF5A6E" stroke-width="7" stroke-linecap="round"/>`
-  };
-  return `<svg viewBox="0 0 100 100" style="width:74%;margin:0 auto">${P[tipo]||""}</svg>`;
-}
+/* --- cartões das ilhas 4 e 5: emoji grandes (no lugar dos rostos desenhados) --- */
+const EMO_ACAO = {flor:"🌸😌", grito:"😱📢", jogar:"😠🧱", empurrar:"😠👐", pedir:"🙋‍♀️💬", rasgar:"😠📄", ajuda:"🙋‍♀️🤝"};
+const EMO_FALA = {grito:"😫💥", nomear:"😤🗣️", xingar:"😠🗯️", ajudapf:"🙏💛", nadaconsigo:"😩🌧️", desculpa:"🤗💛", quieta:"🤐", negar:"🙅‍♀️"};
+function acao(tipo){ return `<span class="emoji duplo" aria-hidden="true">${EMO_ACAO[tipo]||"🙂"}</span>`; }
+function simbolo(tipo){ return `<span class="emoji duplo" aria-hidden="true">${EMO_FALA[tipo]||"💬"}</span>`; }
 
 /* ==========================================================
    3. ARCO-ÍRIS DE PROGRESSO
@@ -1299,60 +1303,60 @@ function laco(){
 const N = ()=>S.nome;
 
 const ETAPAS = [
-  { nome:"Que carinha\né essa?", cor:0,
-    intro:()=>`Vamos olhar as carinhas! Eu falo um sentimento e você acha a carinha certinha.`,
+  { nome:"Estoura o\nbalão!", cor:0,
+    intro:()=>`Vamos estourar balões!`,
     rodadas:[
-      {alvo:"raiva",    ops:["alegria","raiva","tristeza"], depois:()=>`Isso! Essa é a carinha de RAIVA. Todo mundo sente raiva às vezes. Até eu!`},
-      {alvo:"alegria",  ops:["medo","tristeza","alegria"], depois:()=>`Achou! A ALEGRIA deixa a barriga quentinha.`},
-      {alvo:"tristeza", ops:["tristeza","calma","raiva"],  depois:()=>`Essa é a TRISTEZA. Quando ela chega, dá vontade de um colo.`},
-      {alvo:"medo",     ops:["alegria","medo","raiva"],    depois:()=>`É o MEDO! O medo é um amigo que avisa a gente pra tomar cuidado.`},
-      {alvo:"calma",    ops:["calma","raiva","tristeza"],  depois:()=>`A CALMA! É assim que o corpo fica depois que a gente respira.`}
+      {alvo:"raiva",    ops:["alegria","raiva","tristeza"], depois:()=>`Isso! É a RAIVA. Todo mundo sente.`},
+      {alvo:"alegria",  ops:["medo","tristeza","alegria"], depois:()=>`Achou! A ALEGRIA!`},
+      {alvo:"tristeza", ops:["tristeza","calma","raiva"],  depois:()=>`É a TRISTEZA. Dá vontade de colo.`},
+      {alvo:"medo",     ops:["alegria","medo","raiva"],    depois:()=>`É o MEDO! Ele avisa: cuidado!`},
+      {alvo:"calma",    ops:["calma","raiva","tristeza"],  depois:()=>`A CALMA! Igual depois de respirar.`}
     ]},
 
   { nome:"Onde eu\nsinto?", cor:1,
-    intro:()=>`Os sentimentos moram dentro do corpo. Vamos achar onde cada um mora?`,
+    intro:()=>`Os sentimentos moram no corpo!`,
     rodadas:[
-      {zona:"peito",   emo:"raiva",   pede:()=>`Quando ${N()} fica com RAIVA, o coração dela bate rápido: tum, tum, tum! Onde é que bate o coração?`, depois:()=>`Isso! No peito. Quando o coração acelera, é a raiva chegando.`},
-      {zona:"barriga", emo:"medo",    pede:()=>`Quando dá MEDO, dá um friozinho esquisito. Onde é que dá esse friozinho?`, depois:()=>`Na barriga! Frio na barriga é o medo dando oi.`},
-      {zona:"cabeca",  emo:"raiva",   pede:()=>`Quando a raiva fica bem grande, a cabeça esquenta feito um vulcão. Cadê a cabeça?`, depois:()=>`Isso! A cabeça esquenta. Aí é hora de parar e respirar.`},
-      {zona:"pes",     emo:"alegria", pede:()=>`A ALEGRIA dá vontade de pular! Com o que a gente pula?`, depois:()=>`Com os pés! A alegria faz o corpo querer dançar.`}
+      {zona:"peito",   emo:"raiva",   pede:()=>`Na RAIVA, o coração bate: tum, tum! Cadê o coração?`, depois:()=>`Isso! No peito.`},
+      {zona:"barriga", emo:"medo",    pede:()=>`O MEDO dá frio na barriga. Cadê a barriga?`, depois:()=>`Isso! Na barriga.`},
+      {zona:"cabeca",  emo:"raiva",   pede:()=>`A raiva esquenta a cabeça. Cadê a cabeça?`, depois:()=>`Isso! Hora de respirar.`},
+      {zona:"pes",     emo:"alegria", pede:()=>`A ALEGRIA dá vontade de pular! Cadê os pés?`, depois:()=>`Isso! Pula comigo!`}
     ]},
 
   { nome:"O vulcão\nda raiva", cor:2,
-    intro:()=>`Olha! A raiva de ${N()} virou um vulcão. Você me ajuda a acalmar ele?`,
+    intro:()=>`A raiva virou um vulcão!`,
     especial:"vulcao" },
 
   { nome:"O que eu\nfaço?", cor:3,
-    intro:()=>`Quando a raiva chega, a gente pode escolher o que fazer. Vamos escolher junto?`,
+    intro:()=>`O que ajuda quando a raiva chega?`,
     rodadas:[
-      { cena:()=>`A torre de ${N()} caiu no chão. Ela ficou BRAVA. O que ajuda ${N()} a se sentir melhor?`,
+      { cena:()=>`A torre caiu! ${N()} ficou BRAVA. O que ajuda?`,
         ops:[{t:"jogar",r:"Jogar as peças longe"},{t:"flor",r:"Respirar fundo",ok:1},{t:"grito",r:"Gritar bem alto"}],
-        depois:()=>`Respirar fundo! O ar entra e a raiva vai diminuindo. Aí dá pra montar de novo.`},
-      { cena:()=>`${N()} quer o brinquedo que a amiga está usando. O que ajuda?`,
+        depois:()=>`Respirar fundo! A raiva diminui.`},
+      { cena:()=>`${N()} quer o brinquedo da amiga. O que ajuda?`,
         ops:[{t:"empurrar",r:"Empurrar a amiga"},{t:"pedir",r:"Pedir: posso brincar também?",ok:1},{t:"grito",r:"Gritar com ela"}],
-        depois:()=>`Pedir com palavras! Quando a gente pede, a amiga entende. Quando a gente arranca, ela se assusta.`},
-      { cena:()=>`${N()} errou o desenho e ficou brava consigo mesma. O que ajuda?`,
+        depois:()=>`Pedir com palavras! Assim a amiga entende.`},
+      { cena:()=>`${N()} errou o desenho. O que ajuda?`,
         ops:[{t:"rasgar",r:"Rasgar o papel"},{t:"ajuda",r:"Pedir ajuda",ok:1},{t:"jogar",r:"Jogar o lápis longe"}],
-        depois:()=>`Pedir ajuda! Pedir ajuda não é ser fraca. É ser esperta.`}
+        depois:()=>`Pedir ajuda! Isso é ser esperta.`}
     ]},
 
   { nome:"O que eu\ndigo?", cor:4,
-    intro:()=>`Palavras são mágicas: elas tiram a raiva de dentro sem machucar ninguém. Escolhe a melhor?`,
+    intro:()=>`Palavras ajudam! Qual é a melhor?`,
     rodadas:[
-      { cena:()=>`${N()} está com muita raiva por dentro. O que ela pode DIZER?`,
+      { cena:()=>`${N()} está com muita raiva. O que ela DIZ?`,
         ops:[{t:"grito",f:"AAAAAH!"},{t:"nomear",f:"Eu tô com RAIVA!",ok:1},{t:"xingar",f:"Você é chata!"}],
-        depois:()=>`"Eu tô com raiva!" Falar o nome do sentimento faz ele ficar menorzinho. Isso é mágica de verdade.`},
-      { cena:()=>`${N()} não está conseguindo abrir o pote. O que ela pode DIZER?`,
+        depois:()=>`Falar o nome da raiva faz ela diminuir!`},
+      { cena:()=>`${N()} não consegue abrir o pote. O que ela DIZ?`,
         ops:[{t:"ajudapf",f:"Me ajuda, por favor?",ok:1},{t:"nadaconsigo",f:"Eu não consigo nada!"},{t:"grito",f:"Ahhh, que ódio!"}],
-        depois:()=>`"Me ajuda, por favor." Duas palavrinhas que abrem qualquer pote.`},
-      { cena:()=>`Sem querer, ${N()} machucou a amiga. O que ela pode DIZER?`,
+        depois:()=>`Pedir ajuda abre qualquer pote!`},
+      { cena:()=>`Sem querer, ${N()} machucou a amiga. O que ela DIZ?`,
         ops:[{t:"desculpa",f:"Desculpa! Você tá bem?",ok:1},{t:"quieta",f:"Ficar caladinha"},{t:"negar",f:"Não fui eu!"}],
-        depois:()=>`"Desculpa, você tá bem?" Consertar é de gente corajosa.`}
+        depois:()=>`Consertar é de gente corajosa.`}
     ]},
 
-  { nome:"Eu consigo...\nainda!", cor:5,
+  { nome:"Eu\nconsigo!", cor:5,
     especial:"ainda",
-    intro:()=>`Agora a palavra mais mágica de todas. Vem comigo!`}
+    intro:()=>`Vamos achar a frase mágica!`}
 ];
 
 /* ==========================================================
@@ -1430,7 +1434,7 @@ function montaMapa(){
       SFX.toque();
       if(i >= liberadas()){
         b.classList.remove("nega"); void b.offsetWidth; b.classList.add("nega");
-        falar(`Essa ilha ainda está dormindo. Termina a de antes que ela acorda!`);
+        falar(`Essa ilha está dormindo. Faz a de antes!`);
         return;
       }
       abreEtapa(i);
@@ -1450,11 +1454,10 @@ function irMapa(deFesta){
      na voz do navegador. Enquanto não for gravada, usa falas que já existem;
      quando o clipe existir no voz-pacote.js, ela volta sozinha. */
   const contagem = `Muito bem! Já são ${done} ${done===1?"ilha":"ilhas"}. Qual é a próxima?`;
-  falar(done===0 ? `Escolhe uma ilha pra gente começar!`
-       : done>=6 ? `Você já fez todas! Pode brincar de novo na que quiser.`
-       : temVoz(contagem) ? contagem
-       : deFesta ? `Muito bem!`
-       : `Escolhe uma ilha pra gente começar!`);
+  falar(done===0 ? `Escolhe uma ilha!`
+       : done>=6 ? `Você já fez todas! Escolhe uma.`
+       : deFesta ? `Muito bem! Escolhe a próxima.`
+       : `Escolhe uma ilha!`);
   /* adianta o download da voz da ilha que ela provavelmente vai abrir */
   const prox = ETAPAS[Math.min(liberadas(), 6) - 1];
   if(prox && prox.rodadas) preCarrega(prox.intro());
@@ -1512,9 +1515,9 @@ const ELOGIOS = [
   ()=>`Seu cérebro tá ficando fortão!`
 ];
 const DICAS_ERRO = [
-  ()=>`Quase! Vamos olhar de novo com calma.`,
-  ()=>`Ainda não é essa. Errar faz parte de aprender! Tenta outra.`,
-  ()=>`Hmm, não foi essa. Mas eu sei que você acha!`
+  ()=>`Quase! Tenta outra.`,
+  ()=>`Ops! Olha de novo.`,
+  ()=>`Hmm, não é essa.`
 ];
 const sorteia = a => a[(Math.random()*a.length)|0];
 
@@ -1529,37 +1532,51 @@ function rodada(){
 function preRodada(){
   const e = ETAPAS[etapaAtual]; if(!e || !e.rodadas) return;
   const r = e.rodadas[rodadaAtual]; if(!r) return;
-  if(etapaAtual === 0) preCarrega(`Cadê a carinha de ${NOMES_EMO[r.alvo]}?`, r.depois());
+  if(etapaAtual === 0) preCarrega(`Cadê ${ART_EMO[r.alvo]} ${NOMES_EMO[r.alvo]}?`, r.depois());
   else if(etapaAtual === 1) preCarrega(r.pede(), r.depois());
-  else preCarrega.apply(null, [r.cena()].concat(r.ops.map(o=>o.r||o.f), [`O que você escolhe?`, r.depois()]));
+  else preCarrega.apply(null, [r.cena()].concat(r.ops.map(o=>o.r||o.f), [r.depois()]));
 }
 
 /* ---------- ETAPA 1: reconhecer emoções ---------- */
 const EMOJI_EMO = {alegria:"😄", raiva:"😡", tristeza:"😢", medo:"😨", calma:"😌"};
 const NOMES_EMO = {alegria:"ALEGRIA", raiva:"RAIVA", tristeza:"TRISTEZA", medo:"MEDO", calma:"CALMA"};
+const ART_EMO = {alegria:"a", raiva:"a", tristeza:"a", medo:"o", calma:"a"};
+const COR_BALAO = {alegria:"#FFC93C", raiva:"#FF5A6E", tristeza:"#5FB4FF", medo:"#9B6BF2", calma:"#3FCB8E"};
+function balaoSVG(cor){
+  return `<svg viewBox="0 0 120 190" class="balao-svg" aria-hidden="true">
+    <path d="M60,138 q-8,22 4,36 q10,12 -2,16" stroke="#8A7CA0" stroke-width="2.5" fill="none"/>
+    <path d="M60,4 C26,4 6,32 6,62 C6,100 36,128 60,136 C84,128 114,100 114,62 C114,32 94,4 60,4z" fill="${cor}"/>
+    <path d="M60,136 l-8,8 h16z" fill="${cor}"/>
+    <ellipse cx="36" cy="38" rx="12" ry="20" fill="#fff" opacity=".35" transform="rotate(-24 36 38)"/>
+  </svg>`;
+}
 async function rodadaCaras(){
   const tk = novaCena(rodadaCaras);
   const r = ETAPAS[0].rodadas[rodadaAtual];
-  const cor = CORES[0];
   $("#palco").innerHTML =
-    `<p class="pergunta">Cadê a carinha de <em style="background:${cor}">${NOMES_EMO[r.alvo]}</em>?</p>
-     <div class="ops">${r.ops.map(e=>`<button class="op" data-e="${e}"><span class="emoji" aria-hidden="true">${EMOJI_EMO[e]}</span></button>`).join("")}</div>`;
-  const pergunta = `Cadê a carinha de ${NOMES_EMO[r.alvo]}?`;
-  const tom = {pitch: r.alvo==="raiva"?.95:1.25};
-  repete = ()=>falar(pergunta, tom);
-  $$("#palco .op").forEach(b=>{
+    `<p class="pergunta">Cadê ${ART_EMO[r.alvo]} <em style="background:${COR_BALAO[r.alvo]}">${NOMES_EMO[r.alvo]}</em>?</p>
+     <div class="ceu-baloes">${r.ops.map((e,i)=>`<button class="balao-bt" data-e="${e}" style="--d:${(i*.7).toFixed(1)}s;--t:${(2.6+i*.35).toFixed(2)}s" aria-label="${NOMES_EMO[e]}">
+        ${balaoSVG(COR_BALAO[e])}<span class="emoji-balao" aria-hidden="true">${EMOJI_EMO[e]}</span></button>`).join("")}</div>`;
+  const pergunta = `Cadê ${ART_EMO[r.alvo]} ${NOMES_EMO[r.alvo]}?`;
+  repete = ()=>falar(pergunta);
+  $$("#palco .balao-bt").forEach(b=>{
     b.addEventListener("click", ()=>{
       if(ocupado || !viva(tk)) return;
-      if(emIntro){ calar(); return; }
+      if(emIntro){ calar(); emIntro = false; }
       SFX.toque();
-      if(b.dataset.e === r.alvo){ b.classList.add("certa"); acertou(r.depois()); }
-      else errou(sorteia(DICAS_ERRO)() + ` Cadê a carinha de ${NOMES_EMO[r.alvo]}?`, b);
+      if(b.dataset.e === r.alvo){
+        const q = b.getBoundingClientRect();
+        b.classList.add("estoura"); SFX.pum();
+        confete(40, q.left + q.width/2, q.top + q.height*.35);
+        acertou(r.depois());
+      }
+      else{ b.classList.remove("balanca-no"); void b.offsetWidth; b.classList.add("balanca-no"); errou(sorteia(DICAS_ERRO)() + ` ` + pergunta); }
     });
   });
   preRodada();
   await abertura(tk);
   if(!viva(tk)) return;
-  falar(pergunta, tom);
+  falar(pergunta);
 }
 
 /* ---------- ETAPA 2: mapa corporal ---------- */
@@ -1586,7 +1603,7 @@ async function rodadaCorpo(){
   $$("#palco .zona").forEach(b=>{
     b.addEventListener("click", ()=>{
       if(ocupado || !viva(tk)) return;
-      if(emIntro){ calar(); return; }
+      if(emIntro){ calar(); emIntro = false; }
       SFX.toque();
       if(b.dataset.z === r.zona){
         b.classList.add("acertou");
@@ -1594,7 +1611,7 @@ async function rodadaCorpo(){
         animaZona(r.zona);
         acertou(r.depois());
       } else {
-        errou(`Aí é ${ZONAS[b.dataset.z].nome}. ` + r.pede(), b);
+        errou(`${b.dataset.z === "pes" ? "Aí são" : "Aí é"} ${ZONAS[b.dataset.z].nome}. ` + r.pede(), b);
       }
     });
   });
@@ -1655,11 +1672,11 @@ async function ligaEscolha(r, txt){
   cards.forEach(b=>{
     b.addEventListener("click", ()=>{
       if(ocupado || !viva(tk)) return;
-      if(emIntro){ calar(); return; }
+      if(emIntro){ calar(); emIntro = false; }
       const o = r.ops[+b.dataset.i];
       SFX.toque();
       if(o.ok){ b.classList.add("certa"); acertou(r.depois()); }
-      else errou(`Hmm... isso deixa a raiva ainda maior. Que tal outro jeito?`, b);
+      else errou(`Hmm, isso piora a raiva. Tenta outra!`, b);
     });
   });
   const narra = async ()=>{
@@ -1671,7 +1688,6 @@ async function ligaEscolha(r, txt){
       cards[i].classList.remove("falando");
       if(!ok || !viva(tk)) return;
     }
-    falar(`O que você escolhe?`);
   };
   repete = ()=>{ if(!ocupado && viva(tk)) narra(); };
   preRodada();
@@ -1691,27 +1707,40 @@ function paraRespiroVulcao(){
 
 function vulcaoSVG(nivel){
   const alt = 130 * (nivel/3);
-  return `<svg viewBox="0 0 320 260" id="vulc">
-    <defs><clipPath id="cratera"><path d="M60,240 L118,96 h84 l58,144z"/></clipPath></defs>
+  return `<svg viewBox="0 0 320 260" id="vulc" style="overflow:visible">
+    <defs>
+      <clipPath id="cratera"><path d="M132,238 Q126,160 122,98 h76 Q194,160 188,238z"/></clipPath>
+      <linearGradient id="vMonte" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B98A66"/><stop offset=".5" stop-color="#8E6447"/><stop offset="1" stop-color="#5E3F2C"/></linearGradient>
+      <linearGradient id="vLava" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE14A"/><stop offset=".25" stop-color="#FF8A2E"/><stop offset="1" stop-color="#E8243C"/></linearGradient>
+      <radialGradient id="vBrilho" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF8A2E" stop-opacity=".55"/><stop offset="1" stop-color="#FF8A2E" stop-opacity="0"/></radialGradient>
+      <linearGradient id="vVerde" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7EE0A8"/><stop offset=".5" stop-color="#3FCB8E"/><stop offset="1" stop-color="#23955F"/></linearGradient>
+    </defs>
     <ellipse cx="160" cy="244" rx="150" ry="16" fill="#3FCB8E" opacity=".35"/>
-    <path d="M60,240 L118,96 h84 l58,144z" fill="#8A6A54"/>
-    <path d="M118,96 h84 l16,40 q-58,22 -116,0z" fill="#6E5240"/>
+    ${nivel>0 ? `<ellipse cx="160" cy="96" rx="${60+nivel*22}" ry="${40+nivel*14}" fill="url(#vBrilho)"/>` : ""}
+    <path d="M60,240 L118,96 h84 l58,144z" fill="${nivel>0?"url(#vMonte)":"url(#vVerde)"}"/>
+    <path d="M118,96 h84 l16,40 q-58,22 -116,0z" fill="${nivel>0?"#6E5240":"#2AA372"}" opacity=".85"/>
+    <g fill="#fff" opacity=".18"><path d="M128,110 l-30,120 h14 l26,-120z"/></g>
     <g clip-path="url(#cratera)">
       <g id="lava" style="transform:translateY(${130-alt}px)">
-        <rect x="40" y="110" width="240" height="150" fill="#FF5A6E"/>
-        <rect x="40" y="110" width="240" height="14" fill="#FFC93C"/>
-        ${nivel>0?`<circle cx="140" cy="140" r="9" fill="#FF9A3D"><animate attributeName="cy" values="150;120;150" dur="1.6s" repeatCount="indefinite"/></circle>
+        <rect x="40" y="110" width="240" height="150" fill="url(#vLava)"/>
+        ${nivel>0?`<circle cx="140" cy="140" r="9" fill="#FFE14A"><animate attributeName="cy" values="150;120;150" dur="1.6s" repeatCount="indefinite"/></circle>
         <circle cx="190" cy="160" r="7" fill="#FFC93C"><animate attributeName="cy" values="170;134;170" dur="2.1s" repeatCount="indefinite"/></circle>`:""}
       </g>
     </g>
+    ${nivel>=2 ? `<g>
+      <path d="M132,98 q-6,24 -2,46" stroke="url(#vLava)" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M190,98 q8,30 4,58" stroke="url(#vLava)" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <circle cx="150" cy="70" r="8" fill="#FF8A2E"><animate attributeName="cy" values="96;20;96" dur="1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.3s" repeatCount="indefinite"/></circle>
+      <circle cx="176" cy="70" r="6" fill="#FFE14A"><animate attributeName="cy" values="96;34;96" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.7s" repeatCount="indefinite"/></circle>
+    </g>` : ""}
     ${nivel>0 ? `<g id="fumaca">
       <ellipse cx="150" cy="70" rx="20" ry="14" fill="#B9A9C9" opacity=".8"><animate attributeName="cy" values="80;24;80" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="3s" repeatCount="indefinite"/></ellipse>
       <ellipse cx="182" cy="60" rx="16" ry="11" fill="#B9A9C9" opacity=".7"><animate attributeName="cy" values="76;16;76" dur="3.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="3.8s" repeatCount="indefinite"/></ellipse>
     </g>` : `<g>
-      <circle cx="132" cy="72" r="9" fill="#FF7EB6"/><circle cx="150" cy="60" r="9" fill="#FFC93C"/>
-      <circle cx="168" cy="60" r="9" fill="#9B6BF2"/><circle cx="186" cy="72" r="9" fill="#3FA9F5"/>
-      <circle cx="159" cy="72" r="8" fill="#fff"/>
-      <path d="M60,240 L118,96 h84 l58,144z" fill="#3FCB8E" opacity=".28"/>
+      <circle cx="132" cy="76" r="10" fill="#FF7EB6"/><circle cx="150" cy="64" r="10" fill="#FFC93C"/>
+      <circle cx="168" cy="64" r="10" fill="#9B6BF2"/><circle cx="186" cy="76" r="10" fill="#3FA9F5"/>
+      <circle cx="159" cy="76" r="9" fill="#fff"/>
+      <text x="160" y="190" text-anchor="middle" font-size="44" style="font-family:'Apple Color Emoji','Noto Color Emoji',sans-serif">😌</text>
     </g>`}
   </svg>`;
 }
@@ -1755,11 +1784,10 @@ async function cenaRaiva(){
        PARAR
      </button>`;
   $("#btTartaruga").addEventListener("click", cenaTartaruga);
-  preCarrega(`Primeiro a gente faz igual a tartaruga: PARA! Aperta o botão!`,
-             `PAREI! Muito bem. A tartaruga entra no casquinho e para tudo.`);
+  preCarrega(`Faz igual a tartaruga: PARA! Aperta o botão!`, `PAREI! Muito bem.`);
   /* o botão já vale durante a fala: apertar corta a narração */
-  if(!(await falar(`Olha só! A raiva de ${N()} virou um vulcão. Ele tá quase explodindo!`, {pitch:.95})) || !viva(tk)) return;
-  falar(`Primeiro a gente faz igual a tartaruga: PARA! Aperta o botão!`);
+  if(!(await falar(`A raiva virou um vulcão!`, {pitch:.95})) || !viva(tk)) return;
+  falar(`Faz igual a tartaruga: PARA! Aperta o botão!`);
 }
 async function cenaTartaruga(){
   if(ocupado) return;
@@ -1768,8 +1796,8 @@ async function cenaTartaruga(){
   SFX.pum(); rumorDesliga();
   const v = $(".vulcao-cena"); if(v) v.classList.remove("balanca");
   const b = $("#btTartaruga"); if(b) b.classList.remove("pulsa");
-  preCarrega(`Agora vamos respirar. Segura o dedinho na flor e cheira o cheirinho dela… bem devagar.`);
-  await falar(`PAREI! Muito bem. A tartaruga entra no casquinho e para tudo.`);
+  preCarrega(`Segura na flor e cheira devagar.`);
+  await falar(`PAREI! Muito bem.`);
   if(!viva(tk)) return;
   cenaRespira();
 }
@@ -1786,12 +1814,8 @@ function cenaRespira(){
      </div>
      <div class="contador">${[0,1,2].map(i=>`<div class="gota ${i<respiros?"on":""}"></div>`).join("")}</div>`;
   ligaRespiro(tk);
-  preCarrega(`Agora solta o ar bem devagar na velinha!`,
-             `Quase! Segura mais um pouquinho, cheirando bem devagar.`,
-             `Olha! A lava desceu um pouquinho. Vamos de novo?`);
-  falar(respiros===0
-    ? `Agora vamos respirar. Segura o dedinho na flor e cheira o cheirinho dela… bem devagar.`
-    : `Muito bem! Mais uma vez. Segura na flor e cheira devagarinho.`);
+  preCarrega(`Agora sopra a velinha!`, `Segura mais um pouquinho!`, `A lava desceu! De novo?`);
+  falar(respiros===0 ? `Segura na flor e cheira devagar.` : `Mais uma! Segura na flor.`);
 }
 /* O ritmo da respiração (4 s puxando, 2,2 s soltando) é o conteúdo:
    não mexer nesses tempos. */
@@ -1811,7 +1835,7 @@ function ligaRespiro(tk){
       if(!viva(tk) || !segurando) return;
       faseResp = "cheio";
       SFX.brilho();
-      falar(`Agora solta o ar bem devagar na velinha!`);
+      falar(`Agora sopra a velinha!`);
     }, 4000);
   };
   const solta = ev=>{
@@ -1829,7 +1853,7 @@ function ligaRespiro(tk){
       faseResp = "espera";
       anel.classList.add("expira");
       SFX.tentar();
-      falar(`Quase! Segura mais um pouquinho, cheirando bem devagar.`);
+      falar(`Segura mais um pouquinho!`);
       return;
     }
     faseResp = "soltando";
@@ -1855,7 +1879,7 @@ function ligaRespiro(tk){
       faseResp = "espera";
       anel.classList.remove("expira");
       const c2 = $("#chama"); if(c2) c2.classList.remove("soprada");
-      falar(`Olha! A lava desceu um pouquinho. Vamos de novo?`);
+      falar(`A lava desceu! De novo?`);
     }, 2200);
   };
   bt.addEventListener("pointerdown", comeca);
@@ -1873,9 +1897,9 @@ async function cenaCalmo(){
   confete(50);
   marca(2, 1);
   preCarrega(FESTA_FALA[2]());
-  await falar(`Você conseguiu! O vulcão virou uma montanha calminha. O corpo de ${N()} tá tranquilo.`);
+  await falar(`Conseguiu! O vulcão dormiu.`);
   if(!viva(tk)) return;
-  await falar(`E olha o segredo: a raiva não some pra sempre. Ela só fica pequenininha e a gente consegue pensar de novo.`);
+  await falar(`A raiva ficou pequenininha.`);
   if(!viva(tk)) return;
   festa();
 }
@@ -1889,22 +1913,16 @@ async function cenaCalmo(){
 let passoAinda = 0;
 function primeiraLetra(){ return (S.nome.trim()[0] || "A").toUpperCase(); }
 
+/* "AINDA" não fez sentido para a Nina: cada história ganha uma frase concreta,
+   com gesto, que ela imita (eu faço -> você faz). */
 const AINDAS = [
-  { conta:()=>`Olha só. ${N()} tentou montar uma torre bem alta… e a torre caiu toda no chão.`,
-    pensa:"Eu não consigo…",
-    vitoria:()=>`E olha o que aconteceu! Ela tentou de um jeito diferente, e a torre ficou em pé. Foi de tanto tentar.`,
-    poseFim:"cima" },
-  { conta:()=>`${N()} está aprendendo a andar de bicicleta. Ela pedalou, pedalou… e caiu.`,
-    pensa:"Eu não consigo…",
-    vitoria:()=>`Ela levantou, subiu de novo e pedalou! Cair faz parte de aprender.`,
-    poseFim:"cima" },
-  /* o pensamento era "Eu não sei ler…", mas a fala seguinte (gravada) é
-     "eu não consigo… ainda!" — a tela mostrava uma frase e a voz dizia outra.
-     Fica igual às outras duas histórias, que é o que tem clipe. */
-  { conta:()=>`${N()} abriu um livro e ficou tristinha, porque ainda não sabe ler as palavras.`,
-    pensa:"Eu não consigo…",
-    vitoria:()=>`Mas olha que legal! Essa aqui é a letra ${primeiraLetra()}. É a primeira letra do nome ${N()}. Essa ela já conhece! E cada dia ela vai conhecendo mais uma.`,
-    poseFim:"mao", letra:true }
+  { conta:()=>`A torre de ${N()} caiu.`, frase:"Eu tento de novo!", pose:"cima",
+    vitoria:()=>`Ela tentou de novo e a torre ficou em pé!` },
+  { conta:()=>`${N()} caiu da bicicleta.`, frase:"Eu não desisto!", pose:"forte",
+    vitoria:()=>`Ela subiu de novo e pedalou!` },
+  { conta:()=>`${N()} não consegue abrir o pote.`, frase:"Eu peço ajuda!", pose:"mao",
+    vitoria:()=>`Pediu ajuda e o pote abriu!` }
+  /* (a 4ª história, "Eu vou devagar!", saiu para a ilha ficar curta) */
 ];
 
 function iniciaAinda(){ passoAinda = 0; telaAinda(); }
@@ -1915,40 +1933,35 @@ async function telaAinda(){
   const a = AINDAS[passoAinda];
   $("#palco").innerHTML =
     `<div class="fig-ainda" id="fig">${boneca("tristeza")}</div>
-     <div class="pensamento" id="pensa">${a.pensa} <span class="ainda" id="ainda-txt">AINDA!</span></div>
+     <div class="pensamento" id="pensa">Eu não consigo…</div>
      <div id="acao"></div>`;
-  preCarrega(`Aí ela pensou assim: ${a.pensa}`,
-             `Mas está faltando a palavra mágica no final! Aperta a estrela dourada pra ela aparecer.`,
-             `Ainda! Agora ela diz assim: eu não consigo… ainda!`);
+  preCarrega(`Toca na estrela mágica!`, a.frase, `Agora você! Fala bem alto:`);
   await falar(a.conta());
   if(!viva(tk)) return;
-  await falar(`Aí ela pensou assim: ${a.pensa}`, {pitch:.92, rate:.78});
-  if(!viva(tk)) return;
   const acao = $("#acao"); if(!acao) return;
-  /* a estrela aparece junto com o convite: apertar corta a fala */
   acao.innerHTML =
-    `<button class="aindabt pulsa" id="btAinda" aria-label="Palavra mágica ainda">
+    `<button class="aindabt pulsa" id="btAinda" aria-label="Estrela mágica">
        <svg viewBox="0 0 200 200" class="gira" style="width:100%"><path d="M100,8 l23,58 62,4 -48,40 16,60 -53,-34 -53,34 16,-60 -48,-40 62,-4z" fill="#FFC93C" stroke="#F0A800" stroke-width="6" stroke-linejoin="round"/></svg>
-       <span class="txt">AINDA</span>
      </button>`;
   $("#btAinda").addEventListener("click", ()=>apertaAinda(tk, a));
-  falar(`Mas está faltando a palavra mágica no final! Aperta a estrela dourada pra ela aparecer.`);
+  falar(`Toca na estrela mágica!`);
 }
 async function apertaAinda(tk, a){
   if(ocupado || !viva(tk)) return;
   ocupado = true;
-  SFX.estrela(); SFX.brilho();
-  const t = $("#ainda-txt"); if(t) t.classList.add("on");
-  const b = $("#btAinda"); if(b){ b.classList.remove("pulsa"); b.style.transition="opacity .3s"; b.style.opacity=".2"; }
-  preCarrega(`Agora é a sua vez. Fala bem alto comigo: eu não consigo… ainda! Quando terminar, aperta o botão verde.`,
-             `Eu ouvi daqui! Que voz forte.`, a.vitoria());
-  await falar(`Ainda! Agora ela diz assim: eu não consigo… ainda!`, {rate:.8});
+  SFX.estrela(); SFX.brilho(); confete(30, innerWidth/2, innerHeight*.45);
+  const pe = $("#pensa"); if(pe){ pe.textContent = a.frase; pe.classList.add("magica"); }
+  const fig = $("#fig"); if(fig){ fig.innerHTML = boneca("alegria","",a.pose); fig.classList.remove("fazGesto"); void fig.offsetWidth; fig.classList.add("fazGesto"); }
+  const b = $("#btAinda"); if(b) b.remove();
+  await falar(a.frase, {rate:.85});
   if(!viva(tk)) return;
   const ac = $("#acao"); if(!ac) return;
   ac.innerHTML = `<button class="bt esperando" id="btFalei" style="--bg:var(--c4);--dark:#2AA372">EU FALEI!</button>`;
   ocupado = false;
   $("#btFalei").addEventListener("click", ()=>apertaFalei(tk, a));
-  falar(`Agora é a sua vez. Fala bem alto comigo: eu não consigo… ainda! Quando terminar, aperta o botão verde.`);
+  await falar(`Agora você! Fala bem alto:`);
+  if(!viva(tk)) return;
+  falar(a.frase, {rate:.85});
 }
 async function apertaFalei(tk, a){
   if(ocupado || !viva(tk)) return;
@@ -1957,20 +1970,9 @@ async function apertaFalei(tk, a){
   SFX.acerto(); confete(36, innerWidth/2, innerHeight*.5);
   passoAinda++;
   marca(5, passoAinda/(AINDAS.length+1));
-  retoma = telaAinda;                      // se interromper agora, segue na próxima história
-  await falar(`Eu ouvi daqui! Que voz forte.`);
+  retoma = telaAinda;
+  await falar(`Que voz forte!`);
   if(!viva(tk)) return;
-  const fig = $("#fig");
-  if(fig){
-    fig.innerHTML = a.letra
-      ? `<div style="display:flex;align-items:center;justify-content:center;gap:8px">
-           <div style="width:52%">${boneca("alegria","",a.poseFim)}</div>
-           <div style="font-family:'Baloo 2';font-weight:800;font-size:clamp(64px,18vw,120px);color:var(--c6);line-height:1">${primeiraLetra()}</div>
-         </div>`
-      : boneca("alegria","",a.poseFim);
-    fig.classList.add("fazGesto");
-  }
-  SFX.brilho(); confete(26, innerWidth/2, innerHeight*.45);
   await falar(a.vitoria());
   if(!viva(tk)) return;
   telaAinda();
@@ -1980,15 +1982,14 @@ async function apertaFalei(tk, a){
 const AFIRMACOES = [
   {f:"Eu sou corajosa!",             pose:"forte",   gesto:"Faz os bracinhos bem fortes, igual a ela!"},
   {f:"Eu consigo tentar de novo!",   pose:"cima",    gesto:"Levanta os dois braços bem alto!"},
-  {f:"Eu sou muito amada!",          pose:"coracao", gesto:"Põe as duas mãos no coração!"},
-  {f:"Eu sou uma boa amiga!",        pose:"mao",     gesto:"Estende a mãozinha pra frente!"},
-  {f:"Errar faz parte de aprender!", pose:"ombros",  gesto:"Levanta os ombros e dá um sorriso!"}
+  {f:"Eu sou muito amada!",          pose:"coracao", gesto:"Põe as duas mãos no coração!"}
+
 ];
 const PARABENS = [
-  ()=>`Isso! Eu ouvi daqui. Você falou com o corpo todo!`,
-  ()=>`Que voz forte! O espelho brilhou inteirinho.`,
-  ()=>`Você fez o gesto e falou junto. É assim que a gente aprende de verdade!`,
-  ()=>`Perfeito! Seu corpo e sua voz falaram a mesma coisa.`
+  ()=>`Isso! Eu ouvi daqui.`,
+  ()=>`Que voz forte!`,
+  ()=>`O espelho brilhou!`,
+  ()=>`Perfeito!`
 ];
 let afIdx = 0, ritual = 0;
 
@@ -1999,10 +2000,8 @@ async function espelho(){
     `<p class="pergunta">O espelho mágico</p>
      <div class="moldura brilha"><div class="dentro">${boneca("alegria","","cima")}</div></div>
      <p class="sub">Primeiro você olha. Depois fala comigo. Depois fala sozinha.</p>`;
-  preCarrega(`Tempo um: só olhar. Você não precisa falar nada agora, só prestar atenção.`, AFIRMACOES[0].f);
-  await falar(`Chegou o espelho mágico! Esse é o jogo de imitar.`);
-  if(!viva(tk)) return;
-  await falar(`São três tempos. Primeiro você só olha a ${N()} fazer. Depois nós duas fazemos juntas. E no fim, você faz sozinha!`);
+  preCarrega(`Primeiro, só olha.`, AFIRMACOES[0].f);
+  await falar(`O espelho mágico! Vamos imitar.`);
   if(!viva(tk)) return;
   telaAfirmacao();
 }
@@ -2035,36 +2034,32 @@ function fazGesto(pose){
    mesmo clipe gravado — as cinco frases repetiam a explicação inteira.
    O botão de cada tempo aparece junto com a última fala (apertar corta). */
 async function rodaRitual(tk){
-  const a = AFIRMACOES[afIdx], curto = afIdx > 0;
+  const a = AFIRMACOES[afIdx];
   if(ritual === 0){
-    preCarrega(a.f, `Viu o gesto que ela fez? ${a.gesto}`, `Tempo dois: nós duas juntas. Faz o gesto e fala junto comigo, bem devagarinho.`);
-    await falar(curto ? `Tempo um: só olhar.`
-                      : `Tempo um: só olhar. Você não precisa falar nada agora, só prestar atenção.`);
+    preCarrega(a.f, a.gesto, `Agora juntas!`);
+    await falar(`Primeiro, só olha.`);
     if(!viva(tk)) return;
     fazGesto(a.pose); SFX.brilho();
-    await espera(300);
+    await espera(120);
     if(!viva(tk)) return;
     await falar(a.f, {pitch:1.42, rate:.78});
     if(!viva(tk)) return;
     botaoRitual(tk, "AGORA NÓS DUAS", "#9B6BF2", "#7A4CD1");
-    falar(`Viu o gesto que ela fez? ${a.gesto}`);
+    falar(a.gesto);
   } else if(ritual === 1){
     fazGesto(a.pose);
-    preCarrega(`Quando vocês terminarem, aperta o botão.`, `Tempo três: agora é só você! Faz o gesto e fala bem alto. Pode demorar o quanto quiser, eu espero aqui.`);
-    await falar(curto ? `Tempo dois: nós duas juntas.`
-                      : `Tempo dois: nós duas juntas. Faz o gesto e fala junto comigo, bem devagarinho.`);
+    preCarrega(`Agora só você!`);
+    await falar(`Agora juntas!`);
     if(!viva(tk)) return;
-    await espera(300);
+    await espera(120);
     if(!viva(tk)) return;
     await falar(a.f, {rate:.6, pitch:1.18});
     if(!viva(tk)) return;
     botaoRitual(tk, "AGORA SÓ EU", "#FF9A3D", "#DB7620");
-    falar(`Quando vocês terminarem, aperta o botão.`);
   } else {
     fazGesto(a.pose);
     botaoRitual(tk, "EU FALEI!", "#3FCB8E", "#2AA372", true);
-    falar(curto ? `Tempo três: agora é só você!`
-                : `Tempo três: agora é só você! Faz o gesto e fala bem alto. Pode demorar o quanto quiser, eu espero aqui.`);
+    falar(`Agora só você!`);
   }
 }
 function botaoRitual(tk, txt, bg, dark, esperando){
@@ -2089,7 +2084,7 @@ async function fimEspelho(){
   const tk = novaCena(fimEspelho);
   marca(5, 1);
   preCarrega(FESTA_FALA[5]());
-  await falar(`Você falou tudo sozinha! Guarda essas frases dentro de você. Elas são suas.`);
+  await falar(`Você falou tudo sozinha! Essas frases são suas.`);
   if(!viva(tk)) return;
   festa();
 }
@@ -2098,12 +2093,12 @@ async function fimEspelho(){
    9. FESTA E FINAL
    ========================================================== */
 const FESTA_FALA = [
-  ()=>`Você olhou com atenção em cada carinha! Agora você conhece o nome dos sentimentos.`,
-  ()=>`Você descobriu onde os sentimentos moram no corpo. Isso ajuda a perceber a raiva antes dela ficar grande.`,
-  ()=>`Você acalmou um vulcão inteirinho só respirando! Esse poder tá sempre com você.`,
-  ()=>`Você escolheu jeitos bons de resolver, mesmo com raiva. Escolher é coisa de gente grande!`,
-  ()=>`Você aprendeu que as palavras tiram a raiva de dentro sem machucar ninguém.`,
-  ()=>`Você aprendeu a palavra mais mágica do mundo: AINDA.`
+  ()=>`Você estourou todos os balões!`,
+  ()=>`Você achou os sentimentos no corpo!`,
+  ()=>`Você acalmou o vulcão respirando!`,
+  ()=>`Você escolheu jeitos bons!`,
+  ()=>`Você usou palavras boas!`,
+  ()=>`Você aprendeu as frases mágicas!`
 ];
 /* o diploma aparece sozinho só na vez em que o arco-íris fecha; quem já
    tinha tudo e joga uma ilha de novo volta direto para o mapa */
@@ -2166,7 +2161,7 @@ async function final(){
   }
   await falar(`Você pintou o arco-íris inteirinho, ${S.nome}! Olha ele lá em cima.`);
   if(!viva(tk)) return;
-  falar(`Você sabe o nome dos sentimentos, sabe acalmar o corpo e sabe usar as palavras. E o mais importante: quando alguma coisa é difícil, você lembra da palavra mágica… AINDA!`);
+  falar(`Quando for difícil, lembra: eu tento de novo!`);
 }
 
 /* ==========================================================
@@ -2443,6 +2438,8 @@ $("#btCasa").addEventListener("click", ()=>{
   location.href = MENU;
 });
 $("#btVoltar").addEventListener("click", ()=>{ SFX.toque(); irMapa(); });
+/* pular: corta a fala e o jogo segue na hora para o próximo passo */
+$("#btPular").addEventListener("click", ()=>{ SFX.toque(); calar(); });
 $("#btRepetir").addEventListener("click", ()=>{
   if(falaViva) return;                     // já está falando: não recomeça por cima
   if($("#ov-respiro").classList.contains("on")){ if(ultimaFala) falar(ultimaFala); return; }

@@ -238,8 +238,8 @@ svg{display:block}
   </div>
 </div>
 
-<script src="voz-pacote.js?v=fr2"></script>
-<script src="comum.js?v=fr2"></script>
+<script src="voz-pacote.js?v=fr3"></script>
+<script src="comum.js?v=fr3"></script>
 <script>
 "use strict";
 const {$, $$, le, grava, nota, SFX, falar, calar, prepara, confete} = Nina;
@@ -268,22 +268,23 @@ const PILOTOS = [
   {id:"dino", nome:"Dino", fala:"Dino!",   cor:"#3FCB8E", escuro:"#1F9463", claro:"#A6F0CF"}
 ];
 const PODERES = {
-  turbo:{fala:"Turbo!"}, escudo:{fala:"Escudo!"}, raio:{fala:"Raio!"}, balao:{fala:"Balão de água!"}
+  turbo:{fala:"Turbo!"}, escudo:{fala:"Escudo!"}, raio:{fala:"Raio!"}, balao:{fala:"Balão de água!"}, arcoiris:{fala:"Super arco-íris!"}
 };
+const ARCO = ["#FF4F5E","#FF9A3C","#FFD23F","#4ED37A","#3FA9F5","#8C6CFF"];
 /* trechos: [quantos pedaços, curva, morro] */
 const PISTAS = [
   {id:"praia", nome:"Praia do Sol", fala:"Praia do Sol!",
    ceu:["#2FA8F0","#8ED8FF","#DDF5FF"], chao:["#F6E2A4","#EFD68E"], asf:["#74747F","#6C6C77"], zebra:["#F2F2F2","#E8434F"], linha:"#FFFFFF",
    cen:["palmeira","guardasol","palmeira","pedra","arbusto"],
-   def:[[70,0,0],[120,1.6,0],[80,0,20],[140,-2,-20],[70,0,0,"p"],[100,2.2,30],[80,0,-30],[160,-1.4,0],[100,1.2,25],[120,-2.4,-25],[80,0,0,"t"],[140,2,0],[90,0,0]]},
+   def:[[70,0,0],[120,1.6,0],[80,0,20],[140,-2,0],[70,0,0,"p"],[60,0,-20],[100,2.2,30],[80,0,-30],[160,-1.4,0],[100,1.2,25],[120,-2.4,-25],[80,0,0,"t"],[140,2,0],[90,0,0]]},
   {id:"floresta", nome:"Floresta Encantada", fala:"Floresta Encantada!",
    ceu:["#3F9BE8","#A6DDF8","#E9F9FF"], chao:["#63C254","#58B549"], asf:["#70707A","#686872"], zebra:["#F2F2F2","#FFB52E"], linha:"#FFFFFF",
    cen:["pinheiro","arvore","cogumelo","pinheiro","arbusto","pedra"],
-   def:[[70,0,0],[100,-2.2,30],[70,0,-10,"p"],[120,2.8,-20],[90,-1.8,40],[70,0,-40],[130,2.4,0],[60,-2.6,30],[60,2.6,-30],[90,0,0,"t"],[140,-3,-35],[90,1.5,0],[120,-2,20],[100,2.6,-20],[80,0,0]]},
+   def:[[70,0,0],[100,-2.2,30],[70,0,-10,"p"],[120,2.8,-20],[90,-1.8,40],[70,0,-40],[130,2.4,0],[60,-2.6,30],[60,2.6,-30],[110,0,35],[140,-3,-35],[90,0,0,"t"],[90,1.5,0],[120,-2,20],[100,2.6,-20],[80,0,0]]},
   {id:"doces", nome:"Vale dos Doces", fala:"Vale dos Doces!",
    ceu:["#5B49C8","#F58CC0","#FFD9A0"], chao:["#F9A9D2","#F49AC8"], asf:["#7B6C92","#72648A"], zebra:["#FFFFFF","#7C5CF2"], linha:"#FFF4B8",
    cen:["pirulito","cupcake","bengala","pirulito","arbustorosa"],
-   def:[[70,0,0],[90,2.6,40],[90,-2.6,-40],[70,0,10,"p"],[120,3.2,-50],[60,-3,0],[60,3,30],[100,-2,-30],[90,0,0,"t"],[140,3.4,-60],[70,-3.2,0],[110,1.8,45],[130,-2.8,-45],[80,2.2,0],[80,0,0]]}
+   def:[[70,0,0],[90,2.6,40],[90,-2.6,-40],[70,0,50,"p"],[120,3.2,-50],[60,-3,0],[60,3,30],[100,-2,-30],[80,0,60],[140,3.4,-60],[90,0,0,"t"],[70,-3.2,0],[110,1.8,45],[130,-2.8,-45],[80,2.2,0],[80,0,0]]}
 ];
 window.TODAS_FALAS = ()=>({
   pt:[FALA.piloto,FALA.pista,FALA.preparar,FALA.vai,FALA.dica,FALA.dicaPoder,FALA.ultima,FALA.recorde,FALA.raiva,FALA.raivaCurta,FALA.passou,FALA.calma]
@@ -314,7 +315,9 @@ const som = {
   raiva(){ nota(70,0,1,"sawtooth",.15,150); nota(95,.1,.9,"square",.07,60); },
   puxa(){ nota(220,0,1.05,"sine",.13,440); },
   sopra(){ nota(440,0,1.05,"sine",.11,196); },
-  calma(){ [523,659,784,1046].forEach((f,i)=>nota(f,i*.11,.4,"sine",.13)); }
+  calma(){ [523,659,784,1046].forEach((f,i)=>nota(f,i*.11,.4,"sine",.13)); },
+  arco(){ [523,659,784,1046,1318,1568].forEach((f,i)=>nota(f,i*.06,.22,"triangle",.12)); nota(260,0,1.2,"sawtooth",.06,1300); },
+  zap(){ nota(2400,0,.08,"square",.07,600); }
 };
 /* motor: um oscilador só, que muda de tom com a velocidade */
 let motor = null;
@@ -584,7 +587,11 @@ function img(nome){
 /* ícones dos poderes (botão de 140x140) */
 function pintaPoder(c, tipo){
   c.clearRect(0,0,140,140); c.save(); c.lineJoin = "round"; c.lineCap = "round";
-  if(tipo === "turbo"){
+  if(tipo === "arcoiris"){
+    ARCO.forEach((cor,i)=>{ c.strokeStyle = cor; c.lineWidth = 9; c.beginPath(); c.arc(70,96,56-i*8.5,Math.PI,0); c.stroke(); });
+    c.fillStyle = "#fff"; bola(c,22,100,13); bola(c,36,104,11); bola(c,104,104,11); bola(c,118,100,13);
+    c.fillStyle = "#FFD23F"; estrela(c,70,40,15,5); c.fill();
+  }else if(tipo === "turbo"){
     c.translate(70,70); c.rotate(.6);
     c.fillStyle = gradV(c,10,62,"#FFD23F","#FF5A2E"); c.beginPath(); c.moveTo(-14,26); c.quadraticCurveTo(0,74,14,26); c.closePath(); c.fill();
     c.fillStyle = "#E0303F"; c.beginPath(); c.moveTo(-18,10); c.lineTo(-36,36); c.lineTo(-16,30); c.closePath(); c.fill(); c.beginPath(); c.moveTo(18,10); c.lineTo(36,36); c.lineTo(16,30); c.closePath(); c.fill();
@@ -692,6 +699,7 @@ let W = 0, H = 0, qual = 1;
 let J = null, cam = {alt:1000, hor:.44, raz:.95, dist:76}, rodando = false, rafId = 0, ultimo = 0, fase = "menu";
 const toques = new Map(); let teclaDir = 0;
 const fag = [];   /* faíscas na tela */
+let nevoa = null;
 
 function redimensiona(){
   const iw = innerWidth, ih = innerHeight;
@@ -710,7 +718,7 @@ function novaCorrida(){
   }));
   J = {pil, x:-.55, z:3*SEG, dist:(3-LINHA)*SEG, vel:0, dir:0, t:0, tempo:0, volta:1, pos:4, estrelas:0,
        turbo:0, escudo:0, gira:0, fora:false, poder:null, poderT:0, roleta:0, roletaI:0, clarao:0, fimT:0, posFinal:0,
-       rivais, baloes:[], ceuX:0, batida:0, treme:0,
+       rivais, baloes:[], ceuX:0, batida:0, treme:0, arco:0, raios:0, zoom:0, rastro:[],
        raiva:0, raivaN:0, resp:0, respN:0, imune:0, calmas:0, raivas:0};
   Object.assign(cam, CAMS[PROG.cam]);
   fag.length = 0;
@@ -741,7 +749,7 @@ let avisoT = 0;
 function aviso(txt, ms){ elAviso.textContent = txt; elAviso.classList.add("on"); clearTimeout(avisoT); avisoT = setTimeout(()=>elAviso.classList.remove("on"), ms||1100); }
 const pds = [$("#pdE"), $("#pdD")];
 function poePoder(){
-  const tipo = J.roleta > 0 ? ["turbo","escudo","raio","balao"][J.roletaI%4] : J.poder;
+  const tipo = J.roleta > 0 ? ["turbo","escudo","raio","balao","arcoiris"][J.roletaI%5] : J.poder;
   pds.forEach(b=>{
     b.classList.toggle("on", !!J.poder && J.roleta <= 0);
     b.classList.toggle("gira", J.roleta > 0);
@@ -780,16 +788,20 @@ function ganhaPoder(){
   J.roleta = 1.1; J.roletaI = 0; poePoder();
 }
 function sorteiaPoder(){
-  const lista = J.pos === 1 ? ["escudo","escudo","turbo","turbo","raio"] : ["turbo","turbo","balao","balao","raio","raio","escudo"];
+  /* quem está atrás ganha poder mais forte (o arco-íris só para quem não está em 1º) */
+  const lista = J.pos === 1 ? ["escudo","escudo","turbo","turbo","raio"]
+              : J.pos === 4 ? ["arcoiris","arcoiris","turbo","raio","balao"]
+              : ["turbo","turbo","balao","balao","raio","raio","escudo","arcoiris"];
   J.poder = lista[(Math.random()*lista.length)|0]; J.poderT = 8; poePoder(); som.caixa();
   if(!PROG.dicaPoder2){ PROG.dicaPoder2 = 1; salva(); falar(FALA.dicaPoder); }
 }
 function usaPoder(){
   if(!J || !J.poder || J.roleta > 0 || fase !== "corrida" || J.raivaN > 0) return;
   const p = J.poder; J.poder = null; poePoder(); falar(PODERES[p].fala);
-  if(p === "turbo"){ J.turbo = 2.8; som.turbo(); aviso("TURBO!"); }
-  else if(p === "escudo"){ J.escudo = 8; som.escudo(); }
-  else if(p === "raio"){ J.clarao = 1; som.raio(); J.rivais.forEach(r=>{ if(!r.fim){ r.lento = 2.8; r.efeito = "raio"; } }); }
+  if(p === "turbo"){ J.turbo = 2.8; J.zoom = 1; som.turbo(); aviso("TURBO!"); solta(W/2, H*.85, "#FFB52E", 16, 360); }
+  else if(p === "escudo"){ J.escudo = 8; som.escudo(); solta(W/2, H*.75, "#9FE0FF", 16, 300); }
+  else if(p === "raio"){ J.clarao = 1; J.raios = .55; som.raio(); J.rivais.forEach(r=>{ if(!r.fim){ r.lento = 2.8; r.efeito = "raio"; r.gira = Math.max(r.gira,.5); } }); }
+  else if(p === "arcoiris"){ J.arco = 4; J.turbo = 4; J.zoom = 1; J.imune = Math.max(J.imune,4); som.arco(); aviso("SUPER ARCO-ÍRIS!", 1400); confete(40); }
   else{
     let alvo = null, menor = 1e9;
     J.rivais.forEach(r=>{ const d = r.dist - J.dist; if(d > 0 && d < menor && !r.fim){ menor = d; alvo = r; } });
@@ -825,6 +837,7 @@ function pegaItens(q, i0, i1, ehJogador){
       }else if(it.t === "lama" && d < .33){
         if(ehJogador){
           if(J.gira > 0) continue;
+          if(J.arco > 0){ it.ate = J.t + 3; solta(W/2, H*.85, "#7A4E26", 8, 260); continue; }
           if(it.fim) it.fim = 1;
           if(J.escudo > 0){ J.escudo = 0; som.estoura(); solta(W/2, H*.75, "#9FE0FF", 12, 300); }
           else{ J.gira = .6; J.turbo = 0; som.lama(); solta(W/2, H*.85, "#7A4E26", 12, 280); }
@@ -876,6 +889,12 @@ function atualiza(dt){
   else if(J.vel < teto) J.vel = Math.min(teto, J.vel + ACEL*(J.turbo > 0 ? 3 : 1)*dt);
   else J.vel = Math.max(teto, J.vel - ACEL*1.4*dt);
   J.turbo -= dt; J.escudo -= dt; J.gira -= dt; J.batida -= dt;
+  J.arco -= dt; J.raios -= dt; J.zoom = Math.max(0, J.zoom - dt*.8); J.treme = Math.max(0, J.treme - dt);
+  /* faíscas nas rodas quando faz curva forte em velocidade */
+  if(fase === "corrida" && !preso && Math.abs(J.dir) > .55 && pv > .6 && Math.random() < dt*26){
+    const by = H*(cam.hor+cam.raz/2), lx = W/2 - J.dir*W*.05;
+    solta(lx + (Math.random() < .5 ? -1 : 1)*W*.08, by - 4, Math.random() < .5 ? "#FFE98A" : "#FFFFFF", 2, 140);
+  }
   if(J.fora && J.vel > VMAX*.3 && Math.random() < dt*20) solta(W/2+(Math.random()-.5)*W*.14, H*(cam.hor+cam.raz/2)-6, tema.chao[1], 1, 160);
   const d = J.vel*dt, i0 = (J.z/SEG)|0;
   J.z += d; J.dist += d;
@@ -905,12 +924,19 @@ function atualiza(dt){
     let dz = J.z - r.z; if(dz < -COMP/2) dz += COMP; else if(dz > COMP/2) dz -= COMP;
     if(dz > 0 && dz < 900 && Math.abs(J.x - r.alvo) < .4) r.alvo = J.x > 0 ? r.alvo - .62 : r.alvo + .62;
     r.alvo = clamp(r.alvo,-.8,.8);
-    r.off += clamp(r.alvo - r.off, -dt*.9, dt*.9);
-    /* encostou */
+    /* troca de faixa suave (sem tranco) */
+    r.off += clamp((r.alvo - r.off)*Math.min(1, dt*2.4), -dt*.9, dt*.9);
+    /* encostou: freia aos poucos e afasta de lado, sem tremer */
     if(Math.abs(dz) < 230 && Math.abs(J.x - r.off) < KART*.95 && fase === "corrida" && !preso){
-      if(dz < 0 && J.vel > r.vel){ J.vel = r.vel*.86; J.x += (J.x >= r.off ? 1 : -1)*.05; }
-      else if(dz >= 0 && r.vel > J.vel){ r.vel = J.vel*.88; r.alvo = r.off + (r.off >= J.x ? .5 : -.5); }
-      if(J.batida <= 0){ J.batida = .5; som.batida(); J.treme = .2; }
+      const lado = J.x >= r.off ? 1 : -1;
+      if(J.arco > 0){
+        if(r.gira <= 0){ r.gira = .9; r.lento = 1.2; r.efeito = ""; som.batida(); solta(r.sx || W/2, (r.sy || H*.7) - 20, ARCO[(Math.random()*6)|0], 12, 300); }
+      }else{
+        if(dz < 0 && J.vel > r.vel) J.vel += (r.vel*.9 - J.vel)*Math.min(1, dt*8);
+        else if(dz >= 0 && r.vel > J.vel){ r.vel += (J.vel*.9 - r.vel)*Math.min(1, dt*8); r.alvo = clamp(r.off - lado*.5, -.8, .8); }
+        J.x = clamp(J.x + lado*dt*.9, -BORDA, BORDA);
+        if(J.batida <= 0){ J.batida = .6; som.batida(); J.treme = .18; }
+      }
     }
     if(r.prox <= 0 && !r.fim){
       r.prox = 8 + Math.random()*8;
@@ -978,10 +1004,20 @@ function kartNaTela(pilId, x, base, larg, giro, incl, turbo, efeito){
     for(const s of [-1,1]){ cx.fillStyle = "#FFD23F"; cx.beginPath(); cx.moveTo(s*dw*.18-dw*.045,-dh*.17); cx.lineTo(s*dw*.18,-dh*.17+f); cx.lineTo(s*dw*.18+dw*.045,-dh*.17); cx.fill();
       cx.fillStyle = "#FF5A2E"; cx.beginPath(); cx.moveTo(s*dw*.18-dw*.025,-dh*.17); cx.lineTo(s*dw*.18,-dh*.17+f*.6); cx.lineTo(s*dw*.18+dw*.025,-dh*.17); cx.fill(); }
   }
+  if(efeito === "arco"){
+    /* halo de arco-íris pulsando atrás do carrinho */
+    const pul = 1 + Math.sin(J.t*10)*.05; cx.lineWidth = Math.max(2, dw*.035);
+    ARCO.forEach((cor,i)=>{ cx.strokeStyle = cor; cx.globalAlpha = .85; cx.beginPath(); cx.ellipse(0,-dh*.42,dw*(.6+i*.045)*pul,dh*(.5+i*.04)*pul,0,Math.PI*1.02,Math.PI*1.98); cx.stroke(); });
+    cx.globalAlpha = 1;
+  }
   cx.drawImage(im, -dw/2, -dh, dw, dh);
   if(efeito === "raio"){ cx.fillStyle = "#FFE23F"; cx.beginPath(); const u = dw*.1, yy = -dh*1.25; cx.moveTo(u*.6,yy); cx.lineTo(-u*1.2,yy+u*2.2); cx.lineTo(-u*.1,yy+u*2.2); cx.lineTo(-u*.7,yy+u*4); cx.lineTo(u*1.3,yy+u*1.5); cx.lineTo(u*.2,yy+u*1.5); cx.fill(); }
   else if(efeito === "agua"){ cx.fillStyle = "rgba(90,190,255,.75)"; for(let k=0;k<3;k++){ const a = J.t*6+k*2.1; cx.beginPath(); cx.arc(Math.cos(a)*dw*.4, -dh*.6+Math.sin(a*1.3)*dh*.3, dw*.07, 0, 7); cx.fill(); } }
   else if(efeito === "raiva"){ cx.fillStyle = "rgba(225,45,60,.85)"; cx.beginPath(); cx.moveTo(-dw*.75,0); for(let k=0;k<=8;k++) cx.lineTo(-dw*.75+dw*1.5*k/8, -dh*(.5+.14*Math.sin(J.t*7+k*1.7))); cx.lineTo(dw*.75,0); cx.fill(); }
+  else if(efeito === "arco"){
+    /* aura que troca de cor e estrelinhas girando em volta */
+    for(let k=0;k<5;k++){ const a = J.t*5 + k*1.26; cx.fillStyle = ARCO[k]; estrela(cx, Math.cos(a)*dw*.62, -dh*.5 + Math.sin(a)*dh*.5, dw*.05, 5); cx.fill(); }
+  }
   else if(efeito === "escudo"){
     const g = cx.createRadialGradient(0,-dh*.5,dw*.3,0,-dh*.5,dw*.8); g.addColorStop(0,"rgba(160,220,255,.08)"); g.addColorStop(.85,"rgba(120,190,255,.38)"); g.addColorStop(1,"rgba(255,255,255,.8)");
     cx.fillStyle = g; cx.beginPath(); cx.arc(0,-dh*.5,dw*.8,0,7); cx.fill();
@@ -1033,7 +1069,7 @@ function desenha(){
   let pos = J.z - zJog; if(pos < 0) pos += COMP;
   const base = segs[((pos/SEG)|0)%N], pct = (pos%SEG)/SEG;
   const sj = segDe(J.z), camY = lerp(sj.y1, sj.y2, (J.z%SEG)/SEG) + cam.alt, camX = J.x*PISTA;
-  const treme = J.treme > 0 ? (Math.random()-.5)*8 : 0; if(J.treme > 0) J.treme -= .016;
+  const treme = J.treme > 0 ? Math.sin(J.t*55)*J.treme*22 : 0;   /* balanço suave, não aleatório */
 
   /* céu */
   const fw = Math.max(w*1.5, h*1.2), fh = fw*fundo.height/fundo.width;
@@ -1043,7 +1079,8 @@ function desenha(){
   cx.fillStyle = tema.chao[0]; cx.fillRect(0,hor,w,h-hor);
 
   /* estrada, de perto para longe */
-  const DIST = cam.dist|0;
+  /* no tablet engasgando desenha menos pista lá longe */
+  const DIST = Math.min(cam.dist, qual < .95 ? 60 : 999)|0;
   let maxy = h, x = 0, dx = -(base.curva*pct);
   for(let n=0;n<DIST;n++){
     const s = segs[(base.i+n)%N], z1 = n*SEG - pct*SEG, z2 = z1 + SEG;
@@ -1073,11 +1110,14 @@ function desenha(){
     x += dx; dx += s.curva;
   }
   /* névoa leve no horizonte */
-  const nv = cx.createLinearGradient(0,hor-h*.02,0,hor+h*.07); nv.addColorStop(0,"rgba(255,255,255,0)"); nv.addColorStop(.4,"rgba(255,255,255,.4)"); nv.addColorStop(1,"rgba(255,255,255,0)");
-  cx.fillStyle = nv; cx.fillRect(0,hor-h*.02,w,h*.09);
+  /* (o degradê é criado uma vez por tamanho de tela, não a cada quadro: alivia o tablet) */
+  if(!nevoa || nevoa.k !== hor + "|" + h){ const nv = cx.createLinearGradient(0,hor-h*.02,0,hor+h*.07); nv.addColorStop(0,"rgba(255,255,255,0)"); nv.addColorStop(.4,"rgba(255,255,255,.4)"); nv.addColorStop(1,"rgba(255,255,255,0)"); nevoa = {k:hor + "|" + h, g:nv}; }
+  cx.fillStyle = nevoa.g; cx.fillRect(0,hor-h*.02,w,h*.09);
 
   /* onde está cada rival / balão (pedaço relativo à câmera) */
-  const relN = z=>{ let d = z - pos; if(d < 0) d += COMP; return d < DIST*SEG ? (d/SEG) : -1; };
+  /* medido a partir do começo do pedaço da câmera (não da câmera): era meio pedaço de erro e os rivais tremiam */
+  const z0 = base.i*SEG;
+  const relN = z=>{ let d = z - z0; if(d < 0) d += COMP; return d < DIST*SEG ? (d/SEG) : -1; };
   for(const r of J.rivais){ r.n = relN(r.z); r.se = 0; }
   for(const b of J.baloes) b.n = relN(b.z);
   const nJog = zJog/SEG + pct;
@@ -1088,8 +1128,20 @@ function desenha(){
     jogDesenhado = true;
     const larg = cam.raz/cam.alt*KART*PISTA*w/2, by = hor + cam.raz*h/2;
     const pula = J.gira > 0 ? 0 : Math.sin(J.t*38)*larg*.006*(J.vel/VMAX);
-    if(J.turbo > .32){ cx.strokeStyle = "rgba(255,255,255,.55)"; cx.lineWidth = 3; for(let k=0;k<7;k++){ const a = Math.random()*w, l = h*(.1+Math.random()*.2), yy = hor + Math.random()*(h-hor)*.7; cx.beginPath(); cx.moveTo(a,yy); cx.lineTo(a+(a-w/2)*.25,yy+l); cx.stroke(); } }
-    kartNaTela(J.pil.id, w/2 + treme, by + pula, larg, J.gira > 0 ? (0.9-J.gira)/.9*Math.PI*4 : 0, J.dir*.07, J.turbo > 0, J.escudo > 0 ? "escudo" : "");
+    /* rastro de arco-íris na pista, do carrinho até a beirada da tela */
+    if(J.arco > 0){
+      const a = Math.min(1, J.arco*1.5), lb = larg*.62, kx = w/2 + treme;
+      cx.globalAlpha = .8*a;
+      ARCO.forEach((cor,i)=>{ const f0 = -1 + i/3, f1 = f0 + 1/3;
+        poli(kx + lb*f0*.5, by - larg*.05, kx + lb*f1*.5, by - larg*.05, kx + lb*f1*2.6, h, kx + lb*f0*2.6, h, cor); });
+      cx.globalAlpha = 1;
+    }
+    if(J.turbo > .32){
+      cx.lineWidth = J.arco > 0 ? 5 : 3;
+      for(let k=0;k<(J.arco > 0 ? 12 : 7);k++){ const a = Math.random()*w, l = h*(.1+Math.random()*.2), yy = hor + Math.random()*(h-hor)*.7;
+        cx.strokeStyle = J.arco > 0 ? ARCO[k%6] : "rgba(255,255,255,.55)"; cx.beginPath(); cx.moveTo(a,yy); cx.lineTo(a+(a-w/2)*.25,yy+l); cx.stroke(); }
+    }
+    kartNaTela(J.pil.id, w/2 + treme, by + pula, larg, J.gira > 0 ? (0.9-J.gira)/.9*Math.PI*4 : 0, J.dir*.07, J.turbo > 0, J.arco > 0 ? "arco" : J.escudo > 0 ? "escudo" : "");
   };
   for(let n=DIST-1;n>0;n--){
     const s = segs[(base.i+n)%N]; if(!s.ok) continue;
@@ -1114,6 +1166,16 @@ function desenha(){
         poli(x1,s.Y1-g1*.55,x2,s.Y2-g2*.55,x2,s.Y2-g2,x1,s.Y1-g1,s.cor ? "#FFFFFF" : "#E8434F");
         if(s.i%3 === 0) poli(x1-s.W1*.03,s.Y1,x1+s.W1*.03,s.Y1,x1+s.W1*.03,s.Y1-g1*1.5,x1-s.W1*.03,s.Y1-g1*1.5,"#8A5A2B");
       }
+      /* pilares do viaduto, descendo até a água (cortados pelo que está mais perto) */
+      if(s.i%8 === 0){
+        const fundoY = Math.min(s.clip, s.Y1 + s.E1*(Math.max(0,s.y1) + 2600)*h/2);
+        if(fundoY > s.Y1 + 2) for(const sd of [-1,1]){
+          const px = s.X1 + sd*s.W1*.82, pw = s.W1*.11;
+          cx.fillStyle = "#D9D2C5"; cx.fillRect(px - pw/2, s.Y1, pw, fundoY - s.Y1);
+          cx.fillStyle = "rgba(0,0,0,.18)"; cx.fillRect(px + pw*.15, s.Y1, pw*.35, fundoY - s.Y1);
+        }
+        if(fundoY > s.Y1 + 2){ cx.fillStyle = "#BFB6A6"; cx.fillRect(s.X1 - s.W1*.9, s.Y1, s.W1*1.8, Math.min(fundoY - s.Y1, s.W1*.09)); }
+      }
     }
     if(s.cen) for(const e of s.cen){
       const im = img(e.n);
@@ -1128,20 +1190,37 @@ function desenha(){
     }
     for(const r of J.rivais){
       if(r.n < n || r.n >= n+1) continue;
-      const f = r.n - n, e = lerp(s.E1,s.E2,f), rx = lerp(s.X1,s.X2,f) + e*r.off*PISTA*w/2, ry = lerp(s.Y1,s.Y2,f), larg = e*KART*PISTA*w/2;
+      /* perspectiva certa dentro do pedaço (antes era uma reta e dava tranquinho a cada pedaço) */
+      const f = r.n - n, e = 1/lerp(1/s.E1, 1/s.E2, f), tt = s.E2 !== s.E1 ? (e - s.E1)/(s.E2 - s.E1) : f;
+      const rx = lerp(s.X1,s.X2,tt) + e*r.off*PISTA*w/2, ry = lerp(s.Y1,s.Y2,tt), larg = e*KART*PISTA*w/2;
       if(ry > s.clip + larg*.4) continue;
       r.sx = rx; r.sy = ry; r.se = e;
-      kartNaTela(r.pil.id, rx, ry, larg, r.gira > 0 ? (0.9-r.gira)/.9*Math.PI*4 : 0, 0, r.turbo > 0, r.lento > 0 ? r.efeito : "");
+      /* atingido pelo raio: fica pequenininho por um tempo */
+      const enc = r.lento > 0 && r.efeito === "raio" ? .62 : 1;
+      kartNaTela(r.pil.id, rx, ry, larg*enc, r.gira > 0 ? (0.9-r.gira)/.9*Math.PI*4 : 0, 0, r.turbo > 0, r.lento > 0 ? r.efeito : "");
     }
     for(const b of J.baloes){
       if(b.n < n || b.n >= n+1) continue;
-      const f = b.n - n, e = lerp(s.E1,s.E2,f);
-      figura(img("balao"), e, lerp(s.X1,s.X2,f) + e*b.x*PISTA*w/2, lerp(s.Y1,s.Y2,f) - e*260*h/2, h);
+      const f = b.n - n, e = 1/lerp(1/s.E1, 1/s.E2, f), tt = s.E2 !== s.E1 ? (e - s.E1)/(s.E2 - s.E1) : f;
+      figura(img("balao"), e, lerp(s.X1,s.X2,tt) + e*b.x*PISTA*w/2, lerp(s.Y1,s.Y2,tt) - e*260*h/2, h);
     }
     if(!jogDesenhado && n <= nJog) jogador();
   }
   if(!jogDesenhado) jogador();
 
+  /* raios caindo do céu em cada rival */
+  if(J.raios > 0){
+    cx.lineJoin = "round";
+    for(const r of J.rivais){
+      if(!r.se) continue;
+      const alvoY = r.sy - r.se*KART*PISTA*w/2*.6;
+      for(const [cor,lw] of [["rgba(255,240,150,.55)",18],["#FFF7C2",7],["#FFFFFF",3]]){
+        cx.strokeStyle = cor; cx.lineWidth = lw; cx.beginPath(); cx.moveTo(r.sx + 30, 0);
+        for(let k=1;k<=6;k++){ const yy = alvoY*k/6; cx.lineTo(r.sx + (k === 6 ? 0 : (k%2 ? -1 : 1)*(18 + ((k*37 + (J.t*40|0))%14))), yy); }
+        cx.stroke();
+      }
+    }
+  }
   if(J.raiva > .01) ondaRaiva(w, h, hor);
   for(const f of fag){ cx.globalAlpha = clamp(f.vida*2,0,1); cx.fillStyle = f.cor; cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fill(); }
   cx.globalAlpha = 1;
@@ -1155,7 +1234,7 @@ function passo(agora){
   const bruto = ultimo ? (agora-ultimo)/1000 : .016; ultimo = agora;
   const dt = Math.min(.05, bruto);
   /* tablet engasgando: baixa a nitidez uma ou duas vezes */
-  if(fase === "corrida"){ medidos++; if(bruto > .034) lentos++; if(medidos >= 150){ if(lentos > 75 && qual > .62){ qual *= .8; redimensiona(); } medidos = lentos = 0; } }
+  if(fase === "corrida"){ medidos++; if(bruto > .034) lentos++; if(medidos >= 90){ if(lentos > 30 && qual > .5){ qual *= .8; redimensiona(); } medidos = lentos = 0; } }
   atualiza(dt);
   if(fase !== "fim" || rodando) desenha();
   atualizaPlaca();

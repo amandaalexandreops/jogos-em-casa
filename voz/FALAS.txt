@@ -2061,3 +2061,135 @@ v3447.m4a	Cadê a sua carinha de tristeza?
 v3448.m4a	Cadê a sua carinha de raiva?
 v3449.m4a	Cadê a sua carinha de medo?
 v3450.m4a	Cadê a sua carinha de calma?
+v3451.m4a	Super arco-íris!
+v3452.m4a	Essa ilha está dormindo.
+v3453.m4a	Faz a de antes!
+v3454.m4a	Hmm, isso piora a raiva.
+v3455.m4a	Tenta outra!
+v3456.m4a	Faz igual a tartaruga:
+v3457.m4a	A raiva virou um vulcão!
+v3458.m4a	Segura na flor e cheira devagar.
+v3459.m4a	Agora sopra a velinha!
+v3460.m4a	Segura mais um pouquinho!
+v3461.m4a	A lava desceu! De novo?
+v3462.m4a	Conseguiu! O vulcão dormiu.
+v3463.m4a	A raiva ficou pequenininha.
+v3464.m4a	Toca na estrela mágica!
+v3465.m4a	Agora você! Fala bem alto:
+v3466.m4a	Primeiro, só olha.
+v3467.m4a	O espelho mágico!
+v3468.m4a	Vamos imitar.
+v3469.m4a	Agora só você!
+v3470.m4a	Agora juntas!
+v3471.m4a	Essas frases são suas.
+v3472.m4a	Quando for difícil,
+v3473.m4a	lembra: eu tento de novo!
+v3474.m4a	Vamos estourar balões!
+v3475.m4a	Isso! É a Raiva.
+v3476.m4a	Todo mundo sente.
+v3477.m4a	Achou! A Alegria!
+v3478.m4a	É a Tristeza. Dá vontade de colo.
+v3479.m4a	É o Medo! Ele avisa:
+v3480.m4a	cuidado!
+v3481.m4a	A Calma! Igual depois de respirar.
+v3482.m4a	Os sentimentos moram no corpo!
+v3483.m4a	Na Raiva, o coração bate:
+v3484.m4a	tum, tum! Cadê o coração?
+v3485.m4a	Isso! No peito.
+v3486.m4a	O Medo dá frio na barriga.
+v3487.m4a	Cadê a barriga?
+v3488.m4a	Isso! Na barriga.
+v3489.m4a	A raiva esquenta a cabeça.
+v3490.m4a	Isso! Hora de respirar.
+v3491.m4a	Cadê os pés?
+v3492.m4a	Isso! Pula comigo!
+v3493.m4a	O que ajuda quando a raiva chega?
+v3494.m4a	A torre caiu!
+v3495.m4a	ficou Brava. O que ajuda?
+v3496.m4a	Respirar fundo! A raiva diminui.
+v3497.m4a	quer o brinquedo da amiga.
+v3498.m4a	Assim a amiga entende.
+v3499.m4a	errou o desenho.
+v3500.m4a	Pedir ajuda! Isso é ser esperta.
+v3501.m4a	Palavras ajudam!
+v3502.m4a	Qual é a melhor?
+v3503.m4a	está com muita raiva.
+v3504.m4a	O que ela Diz?
+v3505.m4a	Falar o nome da raiva faz ela diminuir!
+v3506.m4a	não consegue abrir o pote.
+v3507.m4a	Pedir ajuda abre qualquer pote!
+v3508.m4a	Vamos achar a frase mágica!
+v3509.m4a	Quase! Tenta outra.
+v3510.m4a	Ops! Olha de novo.
+v3511.m4a	Hmm, não é essa.
+v3512.m4a	caiu.
+v3513.m4a	Ela tentou de novo e a torre ficou em pé!
+v3514.m4a	Ela subiu de novo e pedalou!
+v3515.m4a	Pediu ajuda e o pote abriu!
+v3516.m4a	O desenho de
+v3517.m4a	ficou torto.
+v3518.m4a	Devagarinho, ficou lindo!
+v3519.m4a	O espelho brilhou!
+v3520.m4a	Você estourou todos os balões!
+v3521.m4a	Você achou os sentimentos no corpo!
+v3522.m4a	Você acalmou o vulcão respirando!
+v3523.m4a	Você escolheu jeitos bons!
+v3524.m4a	Você usou palavras boas!
+v3525.m4a	Você aprendeu as frases mágicas!
+v3526.m4a	Cadê o Medo?
+v3527.m4a	Cadê a Alegria?
+v3528.m4a	Cadê a Raiva?
+v3529.m4a	Cadê a Tristeza?
+v3530.m4a	Cadê a Calma?
+v3531.m4a	Aí são os pés.
+v3532.m4a	Escolhe uma ilha!
+v3533.m4a	Escolhe uma.
+v3534.m4a	Muito bem! Escolhe a próxima.
+v3535.m4a	Faz igual ao Teddy!
+v3536.m4a	Escuta e repete!
+v3537.m4a	Toca na figura certa!
+v3538.m4a	O Teddy quer uma coisa.
+v3539.m4a	Dá pra ele!
+v3540.m4a	Acha os pares!
+v3541.m4a	Estoura o balão certo!
+v3542.m4a	Escuta a frase!
+v3543.m4a	Monta a frase!
+v3544.m4a	Você aprendeu palavras novas!
+v3545.m4a	Vamos lembrar!
+v3546.m4a	en:Thank you!
+v3547.m4a	en:Yummy!
+v3548.m4a	en:Give me the cat!
+v3549.m4a	en:Give me the dog!
+v3550.m4a	en:Give me the bird!
+v3551.m4a	en:Give me the fish!
+v3552.m4a	en:Give me the horse!
+v3553.m4a	en:Give me red!
+v3554.m4a	en:Give me blue!
+v3555.m4a	en:Give me yellow!
+v3556.m4a	en:Give me green!
+v3557.m4a	en:Give me pink!
+v3558.m4a	en:Give me the apple!
+v3559.m4a	en:Give me the banana!
+v3560.m4a	en:Give me the egg!
+v3561.m4a	en:Give me the cake!
+v3562.m4a	en:Give me the milk!
+v3563.m4a	en:Give me the ball!
+v3564.m4a	en:Give me the doll!
+v3565.m4a	en:Give me the car!
+v3566.m4a	en:Give me the book!
+v3567.m4a	en:Give me the teddy bear!
+v3568.m4a	en:Give me one!
+v3569.m4a	en:Give me two!
+v3570.m4a	en:Give me three!
+v3571.m4a	en:Give me four!
+v3572.m4a	en:Give me five!
+v3573.m4a	en:Give me the sun!
+v3574.m4a	en:Give me the moon!
+v3575.m4a	en:Give me the star!
+v3576.m4a	en:Give me the flower!
+v3577.m4a	en:Give me the tree!
+v3578.m4a	en:Give me the duck!
+v3579.m4a	en:Give me the rabbit!
+v3580.m4a	en:Give me the cow!
+v3581.m4a	en:Give me the monkey!
+v3582.m4a	en:Give me the giraffe!
